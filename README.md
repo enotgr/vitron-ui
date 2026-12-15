@@ -50,3 +50,16 @@ For a reactive form, import `ReactiveFormsModule` and bind `[formControl]` on th
 <label for="note">Note</label>
 <textarea vuiTextarea id="note" name="note" rows="4" maxlength="500"></textarea>
 ```
+
+## Select
+
+Import `VuiSelect` from `@enotgr/vitron-ui`. Native options support keyboard navigation,
+disabled choices and `multiple`. Use Angular's `[ngValue]` for typed values in a form.
+
+```html
+<label for="priority">Priority</label>
+<select vuiSelect id="priority" name="priority">
+  <option value="normal">Normal</option>
+  <option value="high">High</option>
+</select>
+```

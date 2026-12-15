@@ -1,0 +1,1 @@
+export { VuiSelect } from './select';

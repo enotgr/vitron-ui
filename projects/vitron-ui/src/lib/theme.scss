@@ -140,3 +140,18 @@
     opacity: 0.75;
   }
 }
+
+.vui-select {
+  &:enabled {
+    cursor: pointer;
+  }
+
+  option, optgroup {
+    color: CanvasText;
+    background-color: Canvas;
+
+    &:disabled {
+      color: GrayText;
+    }
+  }
+}

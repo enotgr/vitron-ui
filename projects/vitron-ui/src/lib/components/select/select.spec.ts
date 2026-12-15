@@ -1,0 +1,65 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+
+import { VuiSelect } from './select';
+
+@Component({
+  imports: [ReactiveFormsModule, VuiSelect],
+  template: `
+    <label for="priority">Priority</label>
+    <select vuiSelect id="priority" [formControl]="priority" required>
+      <option [ngValue]="null" disabled>Select a priority</option>
+      @for (level of levels; track level) {
+        <option [ngValue]="level">{{ level }}</option>
+      }
+    </select>
+    <select vuiSelect multiple aria-label="Tags" [formControl]="tags">
+      <option value="draft">Draft</option>
+      <option value="new">New</option>
+    </select>
+  `,
+})
+class ChoiceForm {
+  readonly levels = [1, 2];
+  readonly priority = new FormControl<number | null>(null);
+  readonly tags = new FormControl(['new']);
+}
+
+describe('VuiSelect', () => {
+  function setup() {
+    const fixture = TestBed.createComponent(ChoiceForm);
+    fixture.detectChanges();
+    const fields: NodeListOf<HTMLSelectElement> = fixture.nativeElement.querySelectorAll('select');
+    return { form: fixture.componentInstance, priority: fields[0], tags: fields[1] };
+  }
+
+  it('keeps typed option values, label, required state, blur and reset', () => {
+    const { form, priority } = setup();
+    expect(priority.classList).toContain('vui-select');
+    expect(priority.labels[0].textContent).toBe('Priority');
+    expect(priority.selectedIndex).toBe(0);
+    expect(form.priority.invalid).toBeTrue();
+    priority.selectedIndex = 2;
+    priority.dispatchEvent(new Event('change'));
+    expect(form.priority.value).toBe(2);
+    expect(form.priority.valid).toBeTrue();
+    priority.dispatchEvent(new Event('blur'));
+    expect(form.priority.touched).toBeTrue();
+    form.priority.reset();
+    expect(priority.selectedIndex).toBe(0);
+    form.priority.disable();
+    expect(priority.disabled).toBeTrue();
+  });
+
+  it('supports multiple selected options in both directions', () => {
+    const { form, tags } = setup();
+    expect(tags.selectedIndex).toBe(1);
+    tags.options[0].selected = true;
+    tags.dispatchEvent(new Event('change'));
+    expect(form.tags.value).toEqual(['draft', 'new']);
+    form.tags.setValue(['draft']);
+    expect(tags.selectedOptions.length).toBe(1);
+    expect(tags.selectedIndex).toBe(0);
+  });
+});
