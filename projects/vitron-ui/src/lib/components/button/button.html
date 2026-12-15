@@ -2,11 +2,12 @@
   class="vitron-glass vitron-button"
   [class]="[textColorClass, sizeClass]"
   [class.vitron-full-w]="wide()"
+  [class.solid]="variant() === 'solid'"
   [type]="type()"
   [disabled]="disabled() || loading()"
   [attr.aria-busy]="loading() || null"
 >
-  <vui-glass-content-wrapper>
+  <vui-glass-content-wrapper [liquid]="liquid()">
     @if (loading()) {
       <vui-spinner aria-hidden="true" />
     }

@@ -133,3 +133,18 @@ The indeterminate indicator respects reduced motion preferences.
 <vui-progress label="Uploading files" [value]="3" [max]="8" />
 <vui-progress label="Preparing preview" />
 ```
+
+## Themes and primary actions
+
+The default theme uses dark text on frosted light surfaces. Wrap a section in
+`.vui-dark` for dark glass or `.vui-light` to restore light surfaces inside it.
+Use `--vitron-text-primary` and `--vitron-text-secondary` for custom content inside cards.
+Buttons default to glass. Use `variant="solid"` for the primary action and
+`[liquid]="false"` to disable distortion on a button.
+
+```html
+<div class="vui-dark">
+  <vui-button [liquid]="false">Cancel</vui-button>
+  <vui-button variant="solid">Save</vui-button>
+</div>
+```

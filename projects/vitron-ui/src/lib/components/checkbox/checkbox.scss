@@ -1,5 +1,6 @@
 .vui-checkbox {
   display: inline-flex;
+  color: var(--vitron-text-primary);
   align-items: center;
 
   .label {
@@ -22,8 +23,14 @@
       stroke-dashoffset: 0;
     }
 
-    &:focus + label {
-      transform: scale(1.03);
+    &:checked + label {
+      background: var(--vitron-accent);
+      border-color: var(--vitron-accent);
+    }
+
+    &:focus-visible + label {
+      outline: 2px solid var(--vitron-focus);
+      outline-offset: 3px;
     }
   }
 
@@ -47,7 +54,7 @@
 
       path {
         fill: none;
-        stroke: var(--vitron-text-primary);
+        stroke: var(--vitron-white);
         stroke-width: 8px;
         stroke-linecap: round;
         stroke-linejoin: round;

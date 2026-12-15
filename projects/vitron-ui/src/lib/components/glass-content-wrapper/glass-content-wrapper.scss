@@ -6,6 +6,7 @@
 .vitron-glass-filter,
 .vitron-glass-overlay,
 .vitron-glass-specular {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -14,10 +15,11 @@
 .vitron-glass-filter {
   z-index: 1;
   backdrop-filter: blur(var(--vitron-blur));
-  filter: url(#glass-distortion) saturate(120%) brightness(1.03);
+  filter: url(#glass-distortion) saturate(112%);
 
   &.non-liquid {
-    filter: blur(var(--vitron-blur));
+    filter: none;
+    backdrop-filter: none;
     background-color: var(--vitron-non-glass-bg);
   }
 }

@@ -28,11 +28,11 @@ button {
   cursor: pointer;
 
   &:disabled {
-    opacity: 0.55;
+    color: var(--vitron-text-secondary);
     cursor: not-allowed;
   }
 
-  &:enabled:hover { background: var(--vitron-overlay-color); }
+  &:enabled:not([aria-selected=true]):hover { background: var(--vitron-overlay-color); }
 
   &[aria-selected='true'] {
     background: var(--vitron-accent);

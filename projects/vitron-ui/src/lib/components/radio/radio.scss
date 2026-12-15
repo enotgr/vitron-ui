@@ -1,11 +1,12 @@
 .vui-radio {
   display: flex;
+  color: var(--vitron-text-primary);
   align-items: center;
 
   input[type="radio"] {
     appearance: none;
     background-origin: border-box;
-    border: var(--vitron-border-width) solid var(--vitron-white);
+    border: var(--vitron-border-width) solid var(--vitron-text-primary);
     display: inline-block;
     flex-shrink: 0;
     padding: 0;
@@ -21,8 +22,8 @@
     margin: 0;
     cursor: pointer;
 
-    &:focus {
-      outline: var(--vitron-border-width) solid transparent;
+    &:focus-visible {
+      outline: var(--vitron-border-width) solid var(--vitron-focus);
       outline-offset: 2px;
     }
 

@@ -17,6 +17,15 @@ describe('Button', () => {
     fixture.detectChanges();
   });
 
+  it('supports a solid action and disabling glass distortion', () => {
+    fixture.componentRef.setInput('variant', 'solid');
+    fixture.componentRef.setInput('liquid', false);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('button.solid')).toBeTruthy();
+    expect(root.querySelector('.vitron-glass-filter.non-liquid')).toBeTruthy();
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });

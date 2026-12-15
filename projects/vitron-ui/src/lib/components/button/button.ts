@@ -13,6 +13,7 @@ import { VuiSpinner } from '../spinner';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VuiButton {
+  readonly variant = input<'glass' | 'solid'>('glass');
   readonly size = input<Size>('md');
   readonly textColor = input<string>('primary');
   readonly type = input<string>('button');

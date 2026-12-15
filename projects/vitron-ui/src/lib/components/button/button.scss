@@ -3,6 +3,15 @@
   border-radius: var(--vitron-border-radius);
   transition: transform 0.2s ease;
   cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  --vitron-overlay-color: var(--vitron-control);
+  box-shadow: inset 0 0 0 1px var(--vitron-stroke);
+
+  &.solid:enabled {
+    --vitron-overlay-color: var(--vitron-accent);
+    color: var(--vitron-white);
+  }
 
   &.vui-button-size--xs {
     padding: var(--vitron-offset-xs-s) var(--vitron-offset-xs);
@@ -42,18 +51,15 @@
     color: var(--vitron-text-secondary);
   }
 
-  &:not(:disabled) {
-    &:hover {
-      transform: scale(1.03);
-    }
-
-    &:active {
-      transform: scale(0.97);
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:disabled) {
+      &:hover { transform: translateY(-1px); }
+      &:active { transform: scale(0.98); }
     }
   }
 
   &:focus-visible {
-    outline: var(--vitron-border-width) solid var(--vitron-accent);
+    outline: var(--vitron-border-width) solid var(--vitron-focus);
     outline-offset: 2px;
   }
 
@@ -62,6 +68,7 @@
       pointer-events: none;
     }
 
+    --vitron-overlay-color: color-mix(in srgb, var(--vitron-non-glass-bg) 50%, transparent);
     cursor: not-allowed;
     color: var(--vitron-text-secondary);
   }

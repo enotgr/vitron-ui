@@ -1,16 +1,37 @@
+:root, .vui-light {
+  --vitron-overlay-color: rgb(249 251 255 / 74%);
+  --vitron-highlight: rgb(255 255 255 / 85%);
+  --vitron-non-glass-bg: #f6f8ff;
+  --vitron-text-primary: #111d36;
+  --vitron-text-secondary: #394967;
+  --vitron-control: rgb(255 255 255 / 82%);
+  --vitron-stroke: rgb(27 53 102 / 27%);
+  --vitron-focus: #184cd1;
+  --vitron-track: #c7d5ec;
+  --vitron-fill: #224ec7;
+  --vitron-dialog-background: rgb(249 251 255 / 97%);
+  --vitron-scheme: light;
+}
+
+.vui-dark {
+  --vitron-overlay-color: rgb(12 23 48 / 70%);
+  --vitron-highlight: rgb(229 239 255 / 22%);
+  --vitron-non-glass-bg: #111d36;
+  --vitron-text-primary: #f8faff;
+  --vitron-text-secondary: #c0cee6;
+  --vitron-control: rgb(25 42 74 / 86%);
+  --vitron-stroke: rgb(207 224 255 / 32%);
+  --vitron-focus: #a6dbff;
+  --vitron-track: #35486a;
+  --vitron-fill: #8cbbff;
+  --vitron-dialog-background: rgb(19 31 55 / 97%);
+  --vitron-scheme: dark;
+}
+
 :root {
-  /* Colors */
-  --vitron-overlay-color: #ffffff3d;
-  --vitron-highlight: #ffffffb8;
-  --vitron-non-glass-bg: #ffffff00;
-  --vitron-white: #ffffff;
-  --vitron-accent: #1c64f2;
-
-  /* text colors */
-  --vitron-text-primary: #ffffff;
-  --vitron-text-secondary: #979797;
-
-  --vitron-blur: 2px;
+  --vitron-white: #fff;
+  --vitron-accent: #2453d4;
+  --vitron-blur: 12px;
   --vitron-border-radius: 12px;
   --vitron-border-full-radius: 100%;
 
@@ -50,13 +71,6 @@
   /* border width */
   --vitron-border-width: 2px;
 }
-
-.vui-dark {
-  --vitron-overlay-color: #0000003d;
-  --vitron-highlight: #ffffff26;
-  --vitron-non-glass-bg: #1c1c1cb3;
-}
-
 /* Helpers */
 .vitron-glass {
   color: var(--vitron-text-primary);
@@ -115,18 +129,19 @@
   font: inherit;
   line-height: 1.5;
   color: var(--vitron-text-primary);
-  background-color: var(--vitron-overlay-color);
+  background-color: var(--vitron-control);
+  color-scheme: var(--vitron-scheme);
   backdrop-filter: blur(var(--vitron-blur));
-  border: 1px solid var(--vitron-highlight);
+  border: 1px solid var(--vitron-stroke);
   border-radius: var(--vitron-border-radius);
 
   &:focus-visible {
-    outline: var(--vitron-border-width) solid var(--vitron-accent);
+    outline: var(--vitron-border-width) solid var(--vitron-focus);
     outline-offset: 2px;
   }
 
   &:disabled {
-    opacity: 0.6;
+    color: var(--vitron-text-secondary);
     cursor: not-allowed;
   }
 }
@@ -136,8 +151,8 @@
   min-height: 3em;
 
   &::placeholder {
-    color: inherit;
-    opacity: 0.75;
+    color: var(--vitron-text-secondary);
+    opacity: 1;
   }
 }
 

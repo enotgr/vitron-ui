@@ -15,7 +15,14 @@
   font-family: inherit;
   border-radius: var(--vitron-border-radius);
 
-  // TODO: fix color
+  --vitron-overlay-color: var(--vitron-control);
+  border: 1px solid var(--vitron-stroke);
+
+  &:focus-within {
+    outline: 2px solid var(--vitron-focus);
+    outline-offset: 2px;
+  }
+
   label {
     position: absolute;
     left: var(--vitron-offset-sm-s);
@@ -31,10 +38,12 @@
     display: inline-block;
     width: var(--vitron-full-w);
     box-sizing: border-box;
-    padding: var(--vitron-offset-sm-s);
+    padding: var(--vitron-offset-xs-l) var(--vitron-offset-sm-s);
     border: none;
-    font-size: var(--vitron-font-size-md);
+    font: inherit;
     outline: none;
+
+    &::placeholder { color: var(--vitron-text-secondary); }
     background-color: #ffffff00;
     color: var(--vitron-text-primary);
   }

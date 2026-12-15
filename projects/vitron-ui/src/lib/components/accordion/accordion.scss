@@ -9,7 +9,7 @@ details {
   overflow-wrap: anywhere;
   background: var(--vitron-overlay-color);
   backdrop-filter: blur(var(--vitron-blur));
-  border: 1px solid var(--vitron-highlight);
+  border: 1px solid var(--vitron-stroke);
   border-radius: var(--vitron-border-radius);
 }
 
