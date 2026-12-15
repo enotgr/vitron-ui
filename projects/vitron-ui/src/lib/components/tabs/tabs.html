@@ -1,0 +1,27 @@
+<div role="tablist" [attr.aria-label]="label()">
+  @for (tab of tabs(); track tab; let i = $index) {
+    <button
+      #tabButton
+      type="button"
+      role="tab"
+      [id]="groupId() + '-tab-' + i"
+      [attr.aria-controls]="groupId() + '-panel-' + i"
+      [attr.aria-selected]="active() === i"
+      [tabIndex]="active() === i ? 0 : -1"
+      [disabled]="tab.disabled()"
+      (click)="selectedIndex.set(i)"
+      (keydown)="navigate($event, i)"
+    >{{ tab.label() }}</button>
+  }
+</div>
+@for (tab of tabs(); track tab; let i = $index) {
+  <div
+    role="tabpanel"
+    tabindex="0"
+    [id]="groupId() + '-panel-' + i"
+    [attr.aria-labelledby]="groupId() + '-tab-' + i"
+    [hidden]="active() !== i"
+  >
+    <ng-container [ngTemplateOutlet]="tab.template" />
+  </div>
+}

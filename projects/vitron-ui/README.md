@@ -95,3 +95,17 @@ Dismissal returns an empty string.
   <button type="button" (click)="confirm.close('discard')">Discard</button>
 </vui-dialog>
 ```
+
+## Tabs
+
+Import `VuiTabs` and `VuiTab`. Give each group a unique `groupId` and an accessible
+`label`. Bind `[(selectedIndex)]` to track the zero-based selection. Arrow keys,
+Home and End skip disabled tabs. Inactive panels stay mounted to preserve form values.
+
+```html
+<vui-tabs groupId="account" label="Account">
+  <ng-template vuiTab="Profile">Profile details</ng-template>
+  <ng-template vuiTab="Billing" disabled>Billing details</ng-template>
+  <ng-template vuiTab="History">Recent activity</ng-template>
+</vui-tabs>
+```

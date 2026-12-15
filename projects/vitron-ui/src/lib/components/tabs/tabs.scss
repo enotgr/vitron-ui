@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--vitron-text-primary);
+}
+
+[role='tablist'] {
+  display: flex;
+  gap: var(--vitron-offset-xs-s);
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  padding: var(--vitron-offset-xs-s);
+  border-radius: var(--vitron-border-radius);
+  background: var(--vitron-overlay-color);
+  backdrop-filter: blur(var(--vitron-blur));
+}
+
+button {
+  padding: var(--vitron-offset-xs) var(--vitron-offset-sm-s);
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--vitron-offset-xs);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &:enabled:hover { background: var(--vitron-overlay-color); }
+
+  &[aria-selected='true'] {
+    background: var(--vitron-accent);
+    color: var(--vitron-white);
+  }
+}
+
+[role='tabpanel'] {
+  margin-top: var(--vitron-offset-xs-l);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

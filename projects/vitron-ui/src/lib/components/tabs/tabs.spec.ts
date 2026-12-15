@@ -1,0 +1,70 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { VuiTab, VuiTabs } from './tabs';
+
+@Component({
+  imports: [VuiTabs, VuiTab],
+  template: `
+    <vui-tabs groupId="profile" label="Profile" [(selectedIndex)]="selected">
+      <ng-template vuiTab="Details" [disabled]="locked"><input /></ng-template>
+      <ng-template vuiTab="Private" disabled>Private</ng-template>
+      <ng-template vuiTab="History">History</ng-template>
+    </vui-tabs>
+  `,
+})
+class Profile {
+  selected = 0;
+  locked = false;
+}
+
+describe('VuiTabs', () => {
+  function setup() {
+    const fixture = TestBed.createComponent(Profile);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const buttons = root.querySelectorAll('button');
+    const panels = root.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+    function press(index: number, key: string) {
+      buttons[index].dispatchEvent(new KeyboardEvent('keydown', { key }));
+      fixture.detectChanges();
+    }
+    return { fixture, buttons, panels, press };
+  }
+
+  it('links tabs and panels, notifies the parent and preserves field state', () => {
+    const { buttons, panels, fixture } = setup();
+    expect(buttons[0].getAttribute('aria-controls')).toBe(panels[0].id);
+    expect(panels[0].getAttribute('aria-labelledby')).toBe(buttons[0].id);
+    panels[0].querySelector('input')!.value = 'Draft';
+    buttons[2].click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.selected).toBe(2);
+    expect(panels[0].hidden).toBeTrue();
+    expect(panels[2].hidden).toBeFalse();
+    fixture.componentInstance.selected = 0;
+    fixture.detectChanges();
+    expect(panels[0].querySelector('input')!.value).toBe('Draft');
+  });
+
+  it('moves focus, skips disabled tabs, wraps and handles Home and End', () => {
+    const { buttons, press } = setup();
+    press(0, 'ArrowRight');
+    expect(document.activeElement).toBe(buttons[2]);
+    expect(buttons[2].tabIndex).toBe(0);
+    expect(buttons[0].tabIndex).toBe(-1);
+    press(2, 'ArrowRight');
+    expect(document.activeElement).toBe(buttons[0]);
+    press(0, 'End');
+    expect(document.activeElement).toBe(buttons[2]);
+    press(2, 'Home');
+    expect(document.activeElement).toBe(buttons[0]);
+  });
+
+  it('falls back to an available panel when the selected tab is disabled', () => {
+    const { fixture, panels } = setup();
+    fixture.componentInstance.locked = true;
+    fixture.detectChanges();
+    expect(panels[0].hidden).toBeTrue();
+    expect(panels[2].hidden).toBeFalse();
+  });
+});
