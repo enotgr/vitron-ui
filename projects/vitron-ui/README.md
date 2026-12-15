@@ -35,3 +35,14 @@ import { VuiButton, VuiGlassFilter } from '@enotgr/vitron-ui';
 })
 export class App {}
 ```
+
+## Multiline text
+
+Import `VuiTextarea` from `@enotgr/vitron-ui` in your standalone component.
+Use the directive on a native textarea to keep labels, form validation and keyboard behavior.
+For a reactive form, import `ReactiveFormsModule` and bind `[formControl]` on the textarea.
+
+```html
+<label for="note">Note</label>
+<textarea vuiTextarea id="note" name="note" rows="4" maxlength="500"></textarea>
+```

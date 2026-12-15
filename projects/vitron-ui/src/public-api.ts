@@ -10,3 +10,4 @@ export { VuiCard } from './lib/components/card';
 export { VuiInput } from './lib/components/input';
 export { VuiCheckbox } from './lib/components/checkbox';
 export { VuiRadio } from './lib/components/radio';
+export { VuiTextarea } from './lib/components/textarea';

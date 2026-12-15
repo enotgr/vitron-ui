@@ -24,7 +24,9 @@
         "test": {
           "builder": "@angular/build:karma",
           "options": {
-            "tsConfig": "projects/vitron-ui/tsconfig.spec.json"
+            "tsConfig": "projects/vitron-ui/tsconfig.spec.json",
+            "polyfills": ["zone.js", "zone.js/testing"],
+            "styles": ["projects/vitron-ui/src/lib/theme.scss"]
           }
         },
         "storybook": {

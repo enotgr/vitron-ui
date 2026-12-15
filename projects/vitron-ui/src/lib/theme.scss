@@ -106,3 +106,37 @@
   justify-content: space-around;
   align-items: center;
 }
+
+.vui-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--vitron-offset-xs-l) var(--vitron-offset-sm-s);
+  font: inherit;
+  line-height: 1.5;
+  color: var(--vitron-text-primary);
+  background-color: var(--vitron-overlay-color);
+  backdrop-filter: blur(var(--vitron-blur));
+  border: 1px solid var(--vitron-highlight);
+  border-radius: var(--vitron-border-radius);
+
+  &:focus-visible {
+    outline: var(--vitron-border-width) solid var(--vitron-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.vui-textarea {
+  resize: vertical;
+  min-height: 3em;
+
+  &::placeholder {
+    color: inherit;
+    opacity: 0.75;
+  }
+}

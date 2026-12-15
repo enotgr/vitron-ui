@@ -1,0 +1,1 @@
+export { VuiTextarea } from './textarea';
