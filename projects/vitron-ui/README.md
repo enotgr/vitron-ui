@@ -109,3 +109,16 @@ Home and End skip disabled tabs. Inactive panels stay mounted to preserve form v
   <ng-template vuiTab="History">Recent activity</ng-template>
 </vui-tabs>
 ```
+
+## Accordion
+
+Import `VuiAccordion` and `VuiAccordionItem`. Native disclosure controls support
+Enter and Space. Add `multiple` on the group to allow several open sections.
+Bind `[(expanded)]` on an item to read or control its state.
+
+```html
+<vui-accordion>
+  <ng-template vuiAccordionItem="Delivery" [expanded]="true">Arrives in 3 days.</ng-template>
+  <ng-template vuiAccordionItem="Returns">Return within 30 days.</ng-template>
+</vui-accordion>
+```

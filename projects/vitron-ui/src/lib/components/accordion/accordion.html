@@ -1,0 +1,13 @@
+@for (item of items(); track item) {
+  <details
+    #section
+    [attr.name]="multiple() ? null : group"
+    [open]="item.expanded()"
+    (toggle)="item.expanded.set(section.open)"
+  >
+    <summary>{{ item.title() }}</summary>
+    <div class="content">
+      <ng-container [ngTemplateOutlet]="item.template" />
+    </div>
+  </details>
+}
