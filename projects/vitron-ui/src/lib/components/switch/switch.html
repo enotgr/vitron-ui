@@ -1,0 +1,13 @@
+<label>
+  <input
+    #control
+    type="checkbox"
+    role="switch"
+    [name]="name()"
+    [checked]="current()"
+    [disabled]="disabled() || formDisabled()"
+    (change)="toggle(control.checked)"
+    (blur)="onTouched()"
+  />
+  {{ label() }}
+</label>

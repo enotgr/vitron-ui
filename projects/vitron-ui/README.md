@@ -160,3 +160,13 @@ Use `control.disable()` and `control.enable()` to update the native fields.
 <vui-radio name="access" value="team" [formControl]="access" label="Team" />
 <vui-radio name="access" value="private" [formControl]="access" label="Private" />
 ```
+
+## Switch
+
+Import `VuiSwitch` for a setting that takes effect immediately. Supply a stable
+`label` and use either `[(checked)]` or Angular Forms. Press Space to toggle the setting.
+
+```html
+<vui-switch label="Automatic updates" [checked]="true" />
+<vui-switch label="Background sync" disabled />
+```

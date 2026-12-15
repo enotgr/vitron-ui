@@ -18,3 +18,4 @@ export { VuiDialog } from './lib/components/dialog';
 export { VuiTabs, VuiTab } from './lib/components/tabs';
 export { VuiAccordion, VuiAccordionItem } from './lib/components/accordion';
 export { VuiProgress } from './lib/components/progress';
+export { VuiSwitch } from './lib/components/switch';
