@@ -1,4 +1,15 @@
-import { Component, DestroyRef, forwardRef, inject, Injector, input, output, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  forwardRef,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 
@@ -18,6 +29,8 @@ import { generateElementId } from '../../utils';
   ]
 })
 export class VuiRadio implements ControlValueAccessor {
+  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
+
   private readonly injector = inject(Injector);
   readonly id = input<string>(generateElementId('vui-input'));
   readonly label = input<string>('');
@@ -43,6 +56,8 @@ export class VuiRadio implements ControlValueAccessor {
 
   writeValue(val: string | null): void {
     this.selected = val === this.value();
+    const input = this.control()?.nativeElement;
+    if (input) input.checked = this.selected;
   }
 
   setDisabledState(disabled: boolean): void {

@@ -80,10 +80,6 @@
       border-radius: 6px;
     }
 
-    svg path {
-      stroke: var(--vitron-text-secondary);
-      transition: none;
-      stroke-dashoffset: 101;
-    }
+    svg path { transition: none; }
   }
 }

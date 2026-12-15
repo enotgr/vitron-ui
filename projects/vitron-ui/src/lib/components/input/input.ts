@@ -3,10 +3,12 @@ import {
   Component,
   ChangeDetectorRef,
   inject,
+  ElementRef,
   forwardRef,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -29,6 +31,8 @@ import { generateElementId } from '../../utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VuiInput implements ControlValueAccessor {
+  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
+
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   readonly id = input<string>(generateElementId('vui-input'));
@@ -67,6 +71,11 @@ export class VuiInput implements ControlValueAccessor {
 
   writeValue(val: string | number | null): void {
     this.value = val == null ? '' : String(val);
+    // A synchronous rollback may leave Angular's previous binding unchanged.
+    const input = this.control()?.nativeElement;
+    if (input && (input.type !== 'file' || this.value === '')) {
+      input.value = this.value;
+    }
     this.changeDetector.markForCheck();
   }
 

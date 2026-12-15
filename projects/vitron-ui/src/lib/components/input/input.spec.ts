@@ -66,6 +66,31 @@ describe('Vitron form controls', () => {
     expect(form.access.touched).toBeTrue();
   });
 
+  it('keeps the check mark visible when the checked field is disabled', () => {
+    const { fixture, form, root } = setup();
+    form.notify.setValue(true);
+    form.notify.disable();
+    fixture.detectChanges();
+    const mark = root.querySelector('vui-checkbox svg path')!;
+    expect(parseFloat(getComputedStyle(mark).strokeDashoffset)).toBe(0);
+  });
+
+  it('restores the native controls after a synchronous rollback', () => {
+    const { fixture, form, name, notify, team, personal } = setup();
+    name.value = 'Rejected edit';
+    name.dispatchEvent(new Event('input'));
+    notify.click();
+    personal.click();
+    form.name.reset('Draft');
+    form.notify.reset(false);
+    form.access.reset('team');
+    fixture.detectChanges();
+    expect(name.value).toBe('Draft');
+    expect(notify.checked).toBeFalse();
+    expect(team.checked).toBeTrue();
+    expect(personal.checked).toBeFalse();
+  });
+
   it('selects the initial radio again after selecting another option', () => {
     const { fixture, form, team, personal } = setup();
     expect(team.checked).toBeTrue();

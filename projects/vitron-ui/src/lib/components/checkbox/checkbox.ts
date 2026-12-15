@@ -1,9 +1,11 @@
 import {
   Component,
+  ElementRef,
   forwardRef,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -26,6 +28,8 @@ import { generateElementId } from '../../utils';
   ]
 })
 export class VuiCheckbox implements ControlValueAccessor {
+  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
+
   readonly id = input<string>(generateElementId('vui-input'));
   readonly label = input<string>('');
   readonly disabled = input<boolean>(false);
@@ -39,6 +43,8 @@ export class VuiCheckbox implements ControlValueAccessor {
 
   writeValue(value: any): void {
     this.checked.set(!!value);
+    const input = this.control()?.nativeElement;
+    if (input) input.checked = this.checked();
   }
 
   setDisabledState(disabled: boolean): void {
