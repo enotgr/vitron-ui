@@ -1,0 +1,8 @@
+<span class="marker" aria-hidden="true">
+  @switch (tone()) {
+    @case ('success') { ✓ }
+    @case ('info') { i }
+    @default { ! }
+  }
+</span>
+<div class="message"><ng-content /></div>

@@ -1,0 +1,33 @@
+:host {
+  --marker-color: var(--vitron-accent);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vitron-offset-xs-l);
+  padding: var(--vitron-offset-sm-s);
+  color: var(--vitron-text-primary);
+  border: 1px solid var(--vitron-highlight);
+  border-inline-start: 4px solid var(--marker-color);
+  border-radius: var(--vitron-border-radius);
+  background: var(--vitron-overlay-color);
+  backdrop-filter: blur(var(--vitron-blur));
+  line-height: 1.5;
+}
+
+:host([data-tone='success']) { --marker-color: var(--vitron-success, #167548); }
+:host([data-tone='warning']) { --marker-color: var(--vitron-warning, #985400); }
+:host([data-tone='error']) { --marker-color: var(--vitron-error, #bb283e); }
+
+.marker {
+  flex: none;
+  width: 1.5em;
+  text-align: center;
+  color: var(--vitron-white);
+  background: var(--marker-color);
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

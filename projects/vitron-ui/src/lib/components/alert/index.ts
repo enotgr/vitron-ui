@@ -1,0 +1,1 @@
+export { VuiAlert } from './alert';

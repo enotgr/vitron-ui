@@ -13,3 +13,4 @@ export { VuiRadio } from './lib/components/radio';
 export { VuiTextarea } from './lib/components/textarea';
 export { VuiSelect } from './lib/components/select';
 export { VuiSpinner } from './lib/components/spinner';
+export { VuiAlert } from './lib/components/alert';

@@ -74,3 +74,13 @@ is in progress. The button keeps its label and exposes `aria-busy`.
 <vui-spinner label="Loading results" />
 <vui-button [loading]="saving">Save</vui-button>
 ```
+
+## Inline messages
+
+Import `VuiAlert`. Use `info` (default), `success` or `warning` for a polite status
+update and `error` for an urgent alert. Include the outcome in the message itself.
+
+```html
+<vui-alert tone="success">Your changes were saved.</vui-alert>
+<vui-alert tone="error">Could not save. Try again.</vui-alert>
+```
