@@ -1,5 +1,6 @@
-import { Component, forwardRef, input, output } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, DestroyRef, forwardRef, inject, Injector, input, output, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 
 import { generateElementId } from '../../utils';
 
@@ -17,13 +18,14 @@ import { generateElementId } from '../../utils';
   ]
 })
 export class VuiRadio implements ControlValueAccessor {
-  // TODO: Move id generation to utils
+  private readonly injector = inject(Injector);
   readonly id = input<string>(generateElementId('vui-input'));
   readonly label = input<string>('');
   readonly name = input<string>('');
   readonly value = input<string>('');
   readonly model = input<string>();
   readonly disabled = input<boolean>(false);
+  protected readonly formDisabled = signal(false);
 
   readonly change = output<string>();
 
@@ -32,8 +34,19 @@ export class VuiRadio implements ControlValueAccessor {
   onChange = (_: any) => {};
   onTouched = () => {};
 
-  writeValue(val: string): void {
+  ngOnInit(): void {
+    // Angular skips writeValue on sibling accessors during a view-originated change.
+    const control = this.injector.get(NgControl, null, { self: true });
+    control?.valueChanges?.pipe(takeUntilDestroyed(this.injector.get(DestroyRef)))
+      .subscribe(value => this.writeValue(value));
+  }
+
+  writeValue(val: string | null): void {
     this.selected = val === this.value();
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
   }
 
   registerOnChange(fn: any): void {
@@ -44,8 +57,8 @@ export class VuiRadio implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  select(): void {
-    if (this.disabled() || this.selected) return;
+  select(nativeChange = false): void {
+    if (this.disabled() || this.formDisabled() || (this.selected && !nativeChange)) return;
 
     this.selected = true;
     this.onChange(this.value());

@@ -148,3 +148,15 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
   <vui-button variant="solid">Save</vui-button>
 </div>
 ```
+
+## Reactive fields
+
+Import `ReactiveFormsModule` and bind a `FormControl` to `VuiInput`, `VuiCheckbox`
+or `VuiRadio`. Use the same form control and a shared `name` for a radio group.
+Use `control.disable()` and `control.enable()` to update the native fields.
+
+```html
+<vui-input label="Project" [formControl]="name" />
+<vui-radio name="access" value="team" [formControl]="access" label="Team" />
+<vui-radio name="access" value="private" [formControl]="access" label="Private" />
+```

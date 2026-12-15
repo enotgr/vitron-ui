@@ -4,12 +4,12 @@
       <label [for]="id()">{{ label() }}</label>
     }
     <input
-      #input
       [id]="id()"
       [name]="name()"
       [type]="type()"
+      [value]="type() === 'file' ? '' : value"
       [placeholder]="placeholder()"
-      [disabled]="disabled()"
+      [disabled]="disabled() || formDisabled()"
       [readonly]="readonly()"
       [size]="size()"
       [required]="required()"

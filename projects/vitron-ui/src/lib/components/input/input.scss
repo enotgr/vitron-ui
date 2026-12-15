@@ -24,14 +24,16 @@
   }
 
   label {
-    position: absolute;
-    left: var(--vitron-offset-sm-s);
-    top: 50%;
-    transform: translateY(-50%);
-    transition: 0.2s ease all;
+    display: block;
+    padding: var(--vitron-offset-xs) var(--vitron-offset-sm-s) 0;
     color: var(--vitron-text-secondary);
     font-size: var(--vitron-font-size-md);
-    pointer-events: none;
+    cursor: text;
+    font-weight: 500;
+  }
+
+  label + input {
+    padding-top: var(--vitron-offset-xs-s);
   }
 
   input {
@@ -48,9 +50,12 @@
     color: var(--vitron-text-primary);
   }
 
-  &.focused label,
-  &:has(input:not(:placeholder-shown)) label {
-    top: 0;
-    font-size: var(--vitron-font-size-sm);
+  &:has(input:disabled) {
+    border-style: dashed;
+
+    input {
+      cursor: not-allowed;
+      color: var(--vitron-text-secondary);
+    }
   }
 }

@@ -3,8 +3,9 @@
     [id]="id()"
     type="checkbox"
     [checked]="checked()"
-    [disabled]="disabled()"
+    [disabled]="disabled() || formDisabled()"
     (change)="toggle()"
+    (blur)="onTouched()"
   />
   <label [for]="id()">
     <svg viewBox="0,0,50,50">
@@ -12,6 +13,6 @@
     </svg>
   </label>
   @if (label()) {
-    <span class="label">{{ label() }}</span>
+    <label class="label" [for]="id()">{{ label() }}</label>
   }
 </div>

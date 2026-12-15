@@ -4,7 +4,8 @@
   align-items: center;
 
   .label {
-    margin-left: var(--vitron-offset-xs);
+    margin-inline-start: var(--vitron-offset-xs);
+    cursor: pointer;
   }
 
   *, *:after, *:before {

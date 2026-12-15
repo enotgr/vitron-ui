@@ -1,11 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
+  ChangeDetectorRef,
+  inject,
   forwardRef,
   input,
   output,
-  viewChild,
+  signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -28,10 +29,8 @@ import { generateElementId } from '../../utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VuiInput implements ControlValueAccessor {
-  private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('input');
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
-  // readonly value = input<string>('');
-  // TODO: Move id generation to utils
   readonly id = input<string>(generateElementId('vui-input'));
   readonly name = input<string>('');
   readonly label = input<string>('');
@@ -39,6 +38,7 @@ export class VuiInput implements ControlValueAccessor {
   // TODO: check all types and create InputType type
   readonly type = input<string>('text');
   readonly disabled = input<boolean>(false);
+  protected readonly formDisabled = signal(false);
   readonly readonly = input<boolean>(false);
   readonly size = input<string>('20');
   readonly maxlength = input<string>('');
@@ -65,8 +65,13 @@ export class VuiInput implements ControlValueAccessor {
   onChange = (_: any) => {};
   onTouched = () => {};
 
-  writeValue(val: any): void {
-    this.value = val;
+  writeValue(val: string | number | null): void {
+    this.value = val == null ? '' : String(val);
+    this.changeDetector.markForCheck();
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
   }
 
   registerOnChange(fn: any): void {

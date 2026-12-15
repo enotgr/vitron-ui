@@ -6,8 +6,9 @@
     [name]="name()"
     [value]="value()"
     [checked]="selected"
-    [disabled]="disabled()"
-    (change)="select()"
+    [disabled]="disabled() || formDisabled()"
+    (change)="select(true)"
+    (blur)="onTouched()"
   >
   @if (label()) {
     <label [for]="id()">{{ label() }}</label>

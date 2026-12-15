@@ -29,15 +29,20 @@ export class VuiCheckbox implements ControlValueAccessor {
   readonly id = input<string>(generateElementId('vui-input'));
   readonly label = input<string>('');
   readonly disabled = input<boolean>(false);
+  protected readonly formDisabled = signal(false);
   readonly checkedChange = output<boolean>();
 
   checked = signal(false);
 
   private onChange = (_: any) => {};
-  private onTouched = () => {};
+  protected onTouched = () => {};
 
   writeValue(value: any): void {
     this.checked.set(!!value);
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
   }
 
   registerOnChange(fn: any): void {
@@ -49,7 +54,7 @@ export class VuiCheckbox implements ControlValueAccessor {
   }
 
   toggle(): void {
-    if (this.disabled()) return;
+    if (this.disabled() || this.formDisabled()) return;
 
     const newValue = !this.checked();
     this.checked.set(newValue);
