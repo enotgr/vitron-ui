@@ -122,3 +122,14 @@ Bind `[(expanded)]` on an item to read or control its state.
   <ng-template vuiAccordionItem="Returns">Return within 30 days.</ng-template>
 </vui-accordion>
 ```
+
+## Progress
+
+Import `VuiProgress` and provide a visible `label`. Values are clamped between zero
+and `max` (default 100). Omit `value` or pass `null` while the total is unknown.
+The indeterminate indicator respects reduced motion preferences.
+
+```html
+<vui-progress label="Uploading files" [value]="3" [max]="8" />
+<vui-progress label="Preparing preview" />
+```

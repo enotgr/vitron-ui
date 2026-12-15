@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--vitron-text-primary);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--vitron-offset-xs);
+  margin-bottom: var(--vitron-offset-xs);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: var(--vitron-offset-xs);
+  overflow: hidden;
+  background: var(--vitron-overlay-color);
+  border-radius: var(--vitron-border-radius);
+}
+
+.fill {
+  height: 100%;
+  background: var(--vitron-accent);
+  border-radius: inherit;
+}
+
+.indeterminate {
+  width: 40%;
+  animation: vui-slide 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes vui-slide {
+  to { margin-inline-start: 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate {
+    animation: none;
+    width: 100%;
+    background: repeating-linear-gradient(
+      120deg, var(--vitron-accent) 0 6px, transparent 6px 12px
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  .track { outline: 1px solid CanvasText; }
+  .fill { background: Highlight; }
+}

@@ -17,3 +17,4 @@ export { VuiAlert } from './lib/components/alert';
 export { VuiDialog } from './lib/components/dialog';
 export { VuiTabs, VuiTab } from './lib/components/tabs';
 export { VuiAccordion, VuiAccordionItem } from './lib/components/accordion';
+export { VuiProgress } from './lib/components/progress';

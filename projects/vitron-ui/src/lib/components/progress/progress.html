@@ -1,0 +1,16 @@
+<div class="caption">
+  <span>{{ label() }}</span>
+  @if (percentage() !== null) {
+    <span aria-hidden="true">{{ percentage() }}%</span>
+  }
+</div>
+<div
+  class="track"
+  role="progressbar"
+  [attr.aria-label]="label()"
+  aria-valuemin="0"
+  [attr.aria-valuemax]="limit()"
+  [attr.aria-valuenow]="current()"
+>
+  <div class="fill" [class.indeterminate]="current() === null" [style.width.%]="percentage()"></div>
+</div>
