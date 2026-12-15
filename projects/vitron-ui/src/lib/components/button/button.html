@@ -3,17 +3,13 @@
   [class]="[textColorClass, sizeClass]"
   [class.vitron-full-w]="wide()"
   [type]="type()"
-  [disabled]="disabled()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading() || null"
 >
-  <!-- TODO: -->
-  <!-- @if (liquid()) {
-    <vui-glass-content-wrapper>
-      <ng-content></ng-content>
-    </vui-glass-content-wrapper>
-  } @else {
-    <ng-content></ng-content>
-  } -->
   <vui-glass-content-wrapper>
+    @if (loading()) {
+      <vui-spinner aria-hidden="true" />
+    }
     <ng-content></ng-content>
   </vui-glass-content-wrapper>
 </button>

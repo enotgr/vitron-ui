@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Size } from '../../models';
 import { VuiGlassContentWrapper } from '../glass-content-wrapper';
+import { VuiSpinner } from '../spinner';
 
 @Component({
   selector: 'vui-button',
   templateUrl: './button.html',
   styleUrl: './button.scss',
   standalone: true,
-  imports: [VuiGlassContentWrapper],
+  imports: [VuiGlassContentWrapper, VuiSpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VuiButton {
@@ -16,6 +17,7 @@ export class VuiButton {
   readonly textColor = input<string>('primary');
   readonly type = input<string>('button');
   readonly disabled = input<boolean>(false);
+  readonly loading = input(false);
   readonly wide = input<boolean>(false);
   readonly liquid = input<boolean>(true);
 

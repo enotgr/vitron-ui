@@ -52,8 +52,21 @@
     }
   }
 
+  &:focus-visible {
+    outline: var(--vitron-border-width) solid var(--vitron-accent);
+    outline-offset: 2px;
+  }
+
   &:disabled {
+    vui-glass-content-wrapper {
+      pointer-events: none;
+    }
+
     cursor: not-allowed;
     color: var(--vitron-text-secondary);
   }
+}
+
+vui-spinner {
+  margin-inline-end: var(--vitron-offset-xs);
 }

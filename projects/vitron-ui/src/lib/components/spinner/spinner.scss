@@ -1,0 +1,32 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  position: relative;
+}
+
+.ring {
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 0.14em solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: vui-spin 0.8s linear infinite;
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@keyframes vui-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: none; }
+}

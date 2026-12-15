@@ -21,3 +21,30 @@ describe('Button', () => {
     expect(component).toBeTruthy();
   });
 });
+
+describe('VuiButton loading state', () => {
+  it('blocks activation while busy and respects an independent disabled state', () => {
+    const fixture = TestBed.createComponent(VuiButton);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    const click = jasmine.createSpy();
+    button.addEventListener('click', click);
+    expect(button.disabled).toBeFalse();
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.querySelector('vui-spinner')).toBeTruthy();
+    button.click();
+    expect(click).not.toHaveBeenCalled();
+    fixture.componentRef.setInput('disabled', true);
+    fixture.componentRef.setInput('loading', false);
+    fixture.detectChanges();
+    expect(button.disabled).toBeTrue();
+    expect(button.hasAttribute('aria-busy')).toBeFalse();
+    expect(button.querySelector('vui-spinner')).toBeNull();
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
+    button.click();
+    expect(click).toHaveBeenCalledTimes(1);
+  });
+});

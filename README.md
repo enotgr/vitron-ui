@@ -63,3 +63,14 @@ disabled choices and `multiple`. Use Angular's `[ngValue]` for typed values in a
   <option value="high">High</option>
 </select>
 ```
+
+## Loading
+
+Import `VuiSpinner` for a standalone status indicator. Its size and color follow the
+surrounding text. Use `loading` on `VuiButton` to disable the action while a request
+is in progress. The button keeps its label and exposes `aria-busy`.
+
+```html
+<vui-spinner label="Loading results" />
+<vui-button [loading]="saving">Save</vui-button>
+```
