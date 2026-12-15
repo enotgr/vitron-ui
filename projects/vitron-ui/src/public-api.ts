@@ -19,3 +19,4 @@ export { VuiTabs, VuiTab } from './lib/components/tabs';
 export { VuiAccordion, VuiAccordionItem } from './lib/components/accordion';
 export { VuiProgress } from './lib/components/progress';
 export { VuiSwitch } from './lib/components/switch';
+export { VuiBadge } from './lib/components/badge';

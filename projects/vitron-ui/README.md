@@ -170,3 +170,14 @@ Import `VuiSwitch` for a setting that takes effect immediately. Supply a stable
 <vui-switch label="Automatic updates" [checked]="true" />
 <vui-switch label="Background sync" disabled />
 ```
+
+## Badge
+
+Import `VuiBadge` for short status labels or counts. Choose `neutral` (default),
+`info`, `success`, `warning` or `error`. Include the status in the text so it
+can be understood without color.
+
+```html
+<vui-badge>12 files</vui-badge>
+<vui-badge tone="success">Published</vui-badge>
+```

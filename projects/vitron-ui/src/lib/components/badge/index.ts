@@ -1,0 +1,1 @@
+export { VuiBadge } from './badge';

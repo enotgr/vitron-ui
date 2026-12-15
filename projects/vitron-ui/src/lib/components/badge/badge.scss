@@ -1,0 +1,27 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  vertical-align: middle;
+  padding: var(--vitron-offset-xs-s) var(--vitron-offset-xs-l);
+  border: 1px solid var(--vitron-stroke);
+  border-radius: 100px;
+  background: var(--vitron-control);
+  color: var(--vitron-text-primary);
+  font-size: var(--vitron-font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+:host([data-tone='info']) { --tone: var(--vitron-accent); }
+:host([data-tone='success']) { --tone: var(--vitron-success, #167548); }
+:host([data-tone='warning']) { --tone: var(--vitron-warning, #985400); }
+:host([data-tone='error']) { --tone: var(--vitron-error, #bb283e); }
+
+:host(:not([data-tone='neutral'])) {
+  border-color: transparent;
+  color: var(--vitron-white);
+  background: var(--tone);
+}
