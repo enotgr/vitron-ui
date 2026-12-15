@@ -1,0 +1,1 @@
+export { VuiDialog } from './dialog';

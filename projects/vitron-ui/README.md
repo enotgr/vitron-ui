@@ -80,3 +80,18 @@ update and `error` for an urgent alert. Include the outcome in the message itsel
 <vui-alert tone="success">Your changes were saved.</vui-alert>
 <vui-alert tone="error">Could not save. Try again.</vui-alert>
 ```
+
+## Modal dialog
+
+Import `VuiDialog` and call `showModal()` from the opening control. The native dialog
+handles modal focus and Escape. Set `closeLabel` to localize the close button.
+Handle `(closed)` to read the result from `close(value)` or a `method="dialog"` form.
+Dismissal returns an empty string.
+
+```html
+<button type="button" (click)="confirm.showModal()">Discard draft</button>
+<vui-dialog #confirm label="Discard draft?">
+  <button type="button" (click)="confirm.close()">Cancel</button>
+  <button type="button" (click)="confirm.close('discard')">Discard</button>
+</vui-dialog>
+```

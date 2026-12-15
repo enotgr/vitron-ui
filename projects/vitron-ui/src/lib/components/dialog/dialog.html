@@ -1,0 +1,7 @@
+<dialog #panel [attr.aria-label]="label()" (close)="closed.emit(panel.returnValue)">
+  <div class="header">
+    <h2>{{ label() }}</h2>
+    <button type="button" [attr.aria-label]="closeLabel()" (click)="close()">×</button>
+  </div>
+  <ng-content />
+</dialog>
