@@ -44,6 +44,24 @@ describe('Vitron form controls', () => {
     expect(name.value).toBe('');
   });
 
+  it('paints the border and focus ring above the refracted backdrop', () => {
+    const { root, name, form, fixture } = setup();
+    const wrapper = root.querySelector('.vui-input-wrapper')!;
+    const glass = wrapper.querySelector('.vitron-glass-filter')!;
+    const frame = getComputedStyle(wrapper, '::after');
+    expect(Number(frame.zIndex)).toBeGreaterThan(Number(getComputedStyle(glass).zIndex));
+    expect(frame.pointerEvents).toBe('none');
+    expect(frame.borderTopStyle).toBe('solid');
+    expect(frame.outlineStyle).toBe('none');
+    name.focus();
+    expect(getComputedStyle(wrapper).outlineStyle).toBe('none');
+    expect(frame.outlineWidth).toBe('2px');
+    form.name.disable();
+    fixture.detectChanges();
+    expect(frame.borderTopStyle).toBe('dashed');
+    expect(frame.outlineStyle).toBe('none');
+  });
+
   it('aligns floating labels with the text and preserves the native label', () => {
     const fixture = TestBed.createComponent(VuiInput);
     fixture.componentRef.setInput('label', 'Email');
@@ -76,6 +94,8 @@ describe('Vitron form controls', () => {
     expect(getComputedStyle(ring).display).toBe('none');
     field.focus();
     expect(getComputedStyle(ring).borderTopWidth).toBe('2px');
+    const glass = root.querySelector('.vitron-glass-filter')!;
+    expect(Number(getComputedStyle(ring).zIndex)).toBeGreaterThan(Number(getComputedStyle(glass).zIndex));
     expect(gap.textContent).toBe(field.labels![0].textContent);
     expect(gap.getBoundingClientRect().width).toBeGreaterThan(10);
     const label = field.labels![0];

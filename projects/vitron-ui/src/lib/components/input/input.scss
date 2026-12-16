@@ -16,9 +16,24 @@
   border-radius: var(--vitron-border-radius);
 
   --vitron-overlay-color: var(--vitron-control);
-  border: 1px solid var(--vitron-stroke);
+  border: 1px solid transparent;
 
-  &:not(.floating):focus-within {
+  // Paint the frame above the backdrop so the glass cannot refract its own edges.
+  &:not(.floating)::after,
+  &.floating fieldset {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  &:not(.floating)::after {
+    content: '';
+    inset: -1px;
+    border: 1px solid var(--vitron-stroke);
+    border-radius: inherit;
+  }
+
+  &:not(.floating):has(input:enabled:focus)::after {
     outline: 2px solid var(--vitron-focus);
     outline-offset: 2px;
   }
@@ -37,19 +52,15 @@
   }
 
   &.floating {
-    border-color: transparent;
-
     // The legend reserves a transparent gap matching the real label, even in RTL.
     fieldset {
       display: none;
-      position: absolute;
       inset: -5px;
       top: calc(-4px - .5em);
       text-align: start;
       min-inline-size: 0;
       margin: 0;
       padding: 0 calc(var(--vitron-offset-sm-s) - 2px);
-      pointer-events: none;
       border: 2px solid var(--vitron-focus);
       border-radius: calc(var(--vitron-border-radius) + 4px);
       font-size: var(--vitron-font-size-sm);
@@ -66,7 +77,7 @@
       font-weight: 500;
     }
 
-    &:focus-within {
+    &:has(input:enabled:focus) {
       --vitron-highlight: transparent;
 
       fieldset { display: block; }
@@ -106,7 +117,7 @@
   }
 
   &:has(input:disabled) {
-    border-style: dashed;
+    &::after { border-style: dashed; }
 
     input {
       cursor: not-allowed;
