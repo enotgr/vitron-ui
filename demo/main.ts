@@ -25,10 +25,22 @@ class Preview {
   readonly password = new FormControl('demo-placeholder');
   dark = signal(true);
   distortion = signal(true);
+  readonly syncing = signal(false);
+  readonly uploaded = signal(65);
   saving = signal(false);
   saved = signal(true);
   notify = new FormControl(true);
   access = new FormControl('team');
+
+  syncFiles() {
+    if (this.syncing()) return;
+    this.syncing.set(true);
+    this.uploaded.set(65);
+    setTimeout(() => {
+      this.uploaded.set(100);
+      this.syncing.set(false);
+    }, 3000);
+  }
 
   save() {
     if (this.saving()) return;

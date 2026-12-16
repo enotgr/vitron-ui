@@ -80,10 +80,16 @@
         <vui-card>
           <section class="feedback">
             <h2>Activity</h2>
-            <vui-progress label="File upload" [value]="65" />
+            <vui-progress label="File upload" [value]="uploaded()" />
             <div class="row">
-              <vui-button [loading]="true">Loading</vui-button>
-              <span class="spin"><vui-spinner label="Syncing" /> Syncing</span>
+              <vui-button [loading]="syncing()" (click)="syncFiles()">Sync files</vui-button>
+              <span class="spin" role="status">
+                @if (syncing()) {
+                  <vui-spinner aria-hidden="true" /> Syncing
+                } @else {
+                  {{ uploaded() === 100 ? 'Up to date' : 'Ready' }}
+                }
+              </span>
             </div>
             @if (saved()) {
               <vui-alert tone="success">Changes saved</vui-alert>

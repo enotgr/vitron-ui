@@ -9,6 +9,9 @@ The sign-in example uses local demo values and never sends credentials. Scroll d
 Toggle **Refraction** to compare the same photo with and without glass distortion.
 Switch between **Light mode** and **Dark mode** to compare the controls.
 
+Click **Sync files** to run the two spinners for three seconds. The sign-in form uses the live backdrop filter.
+The gallery applies the same displacement map to the background photo to keep animated controls out of the sampled image.
+
 Gallery photo by [Ars M on Unsplash](https://unsplash.com/photos/looking-up-at-a-modern-glass-skyscraper-against-blue-sky-slEuTClvGdw).
 
 ## Installation

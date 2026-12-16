@@ -51,16 +51,44 @@ body {
 }
 
 .gallery {
+  position: relative;
   min-height: 100svh;
   box-sizing: border-box;
-  background:
-    linear-gradient(to bottom, rgb(0 0 0 / 58%), rgb(0 0 0 / 26%) 30%),
-    url("./facade.jpg") center bottom / cover no-repeat;
+  padding: 34px max(44px, (100% - 1060px) / 2) 40px;
+  --shade: linear-gradient(to bottom, rgb(0 0 0 / 58%), rgb(0 0 0 / 26%) 30%);
   --vitron-blur: 2px;
 }
 
 .gallery.vui-dark {
-  background-image: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)), url("./facade.jpg");
+  --shade: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%));
+}
+
+// Each glass surface samples the same photograph, without sampling the
+// animated controls. The gallery is the containing block for all three copies.
+.gallery,
+.gallery vui-card::before {
+  background: var(--shade), url("./facade.jpg") center bottom / cover no-repeat;
+}
+
+.gallery vui-card {
+  align-self: start;
+  clip-path: inset(0 round var(--vitron-border-radius));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    filter: blur(var(--vitron-blur)) var(--vitron-refraction, url(#glass-distortion)) saturate(112%) blur(.7px);
+  }
+
+  .vitron-card > vui-glass-content-wrapper > .vitron-glass-filter {
+    backdrop-filter: none;
+  }
+}
+
+.feedback vui-spinner {
+  contain: paint;
 }
 
 .flat { --vitron-refraction: saturate(1); }
@@ -89,9 +117,6 @@ footer a {
 @media (max-width: 690px) {
   header { flex-wrap: wrap; }
   .tools { flex-wrap: wrap; gap: 8px; }
-}
-.gallery {
-  padding: 34px max(44px, (100% - 1060px) / 2) 40px;
 }
 header,.brand,.row,.spin {
   display: flex;
