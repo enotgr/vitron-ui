@@ -1,0 +1,139 @@
+@use '../projects/vitron-ui/src/lib/theme.scss';
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  background: #181818;
+  color: white;
+}
+// Use the same static forest image as the original sandbox.
+.hero {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 32px 16px;
+  display: grid;
+  place-items: center;
+  background: url("https://abrakadabra.fun/uploads/posts/2022-02/1644051063_18-abrakadabra-fun-p-doroga-vid-sverkhu-29.jpg") center 60% / cover no-repeat, url("./facade.jpg") center / cover;
+}
+
+.login {
+  width: min(100%, 638px);
+  min-width: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.25;
+  --vitron-control: var(--vitron-overlay-color);
+  --vitron-border-radius: 14px;
+  --vitron-font-size-sm: 14px;
+  --vitron-offset-sm-s: 18px;
+}
+
+.login-content {
+  padding: 38px clamp(22px, 9.2vw, 76px);
+}
+
+.login h1 {
+  font-size: 29px;
+  margin: 0 0 54px;
+}
+
+.login vui-input {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.login .vitron-button.vui-button-size--md {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 28px;
+  line-height: 20px;
+}
+
+.gallery {
+  min-height: 100svh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 58%), rgb(0 0 0 / 26%) 30%),
+    url("./facade.jpg") center bottom / cover no-repeat;
+  --vitron-blur: 2px;
+}
+
+.gallery.vui-dark {
+  background-image: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)), url("./facade.jpg");
+}
+
+.flat { --vitron-refraction: saturate(1); }
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tools vui-switch {
+  padding: 3px 14px;
+  background: var(--vitron-control);
+  border-radius: var(--vitron-border-radius);
+  font-size: 14px;
+}
+footer { text-align: right; margin-top: 20px; }
+footer a {
+  display: inline-block;
+  color: white;
+  font-size: 12px;
+  padding: 5px 10px;
+  background: rgb(0 0 0 / 65%);
+  border-radius: 8px;
+  text-decoration: none;
+}
+@media (max-width: 690px) {
+  header { flex-wrap: wrap; }
+  .tools { flex-wrap: wrap; gap: 8px; }
+}
+.gallery {
+  padding: 34px max(44px, (100% - 1060px) / 2) 40px;
+}
+header,.brand,.row,.spin {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header { justify-content: space-between; margin-bottom: 26px; }
+.brand { font-size: 32px; font-weight: 700; letter-spacing: -1.3px; }
+.brand small { font-size: 13px; font-weight: 500; letter-spacing: .25px; color: #eee; }
+.mark {
+  width: 26px;
+  height: 26px;
+  transform: rotate(45deg);
+  border: 1px solid #ffffffc7;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#b8fff9,#6789ffb0);
+  box-shadow: 5px 5px 0 #ae99ffac;
+  margin: 0 3px 4px 6px;
+}
+.grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
+.grid>* { min-width: 0; }
+.column { display: grid; align-content: start; gap: 22px; }
+section { padding: 26px 30px 30px; }
+h2 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.45px; }
+p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--vitron-text-secondary); }
+.form,.feedback,.field { display: grid; }
+.form { gap: 20.8px; }
+.heading { justify-content: space-between; }
+.field { gap: 8px; font-size: 14px; }
+.field>span,.field>div,.field>label { font-size: 15px; }
+.row { flex-wrap: wrap; font-size: 15px; gap: 20px; }
+.actions { padding-top: 6px; gap: 12px; }
+.feedback { gap: 22px; }
+.spin { gap: 10px; }
+vui-tabs { margin-top: 18px; }
+.modal { justify-content: flex-end; margin-top: 24px; gap: 12px; }
+@media (max-width: 760px) {
+  .gallery { padding: 20px 14px; }
+  .grid { grid-template-columns: 1fr; }
+  section { padding: 20px; }
+  .brand { font-size: 23px; gap: 9px; }
+  .mark { width: 18px; height: 18px; }
+  .row { gap: 12px; }
+  .brand small { display: none; }
+}

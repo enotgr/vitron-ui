@@ -4,6 +4,13 @@
 
 ![Vitron UI preview](./demo/example_001.png)
 
+Run `npm run demo` from the workspace root after installing dependencies.
+The sign-in example uses local demo values and never sends credentials. Scroll down or click **Sign In** to see the component gallery.
+Toggle **Refraction** to compare the same photo with and without glass distortion.
+Switch between **Light mode** and **Dark mode** to compare the controls.
+
+Gallery photo by [Ars M on Unsplash](https://unsplash.com/photos/looking-up-at-a-modern-glass-skyscraper-against-blue-sky-slEuTClvGdw).
+
 ## Installation
 
 Use Angular 20 with matching versions of `@angular/common`, `@angular/core` and `@angular/forms` (peer range `^20.0.0`).
@@ -39,6 +46,11 @@ import { VuiButton, VuiGlassFilter } from '@enotgr/vitron-ui';
 })
 export class App {}
 ```
+
+## Floating labels
+
+Use `<vui-input label="Email" [floatingLabel]="true" />` to place the label on the top edge.
+Leave space above the control for the label. The default label stays inside the field.
 
 ## Multiline text
 

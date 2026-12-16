@@ -14,11 +14,12 @@
 
 .vitron-glass-filter {
   z-index: 1;
+  // Sample the backdrop directly so the displacement map never moves the
+  // already clipped outline or the highlights of the current control.
   backdrop-filter: blur(var(--vitron-blur));
-  filter: url(#glass-distortion) saturate(112%);
+  backdrop-filter: blur(var(--vitron-blur)) var(--vitron-refraction, url(#glass-distortion)) saturate(112%) blur(.7px);
 
   &.non-liquid {
-    filter: none;
     backdrop-filter: none;
     background-color: var(--vitron-non-glass-bg);
   }

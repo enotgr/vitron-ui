@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/demo",
+    "types": [],
+    "resolveJsonModule": true
+  },
+  "files": ["main.ts"]
+}

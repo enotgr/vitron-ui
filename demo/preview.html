@@ -1,0 +1,106 @@
+<vui-glass-filter />
+<main [class.flat]="!distortion()">
+  <div class="hero vui-dark">
+    <vui-card class="login">
+      <div class="login-content">
+        <h1>Sign In</h1>
+        <vui-input label="Email" type="email" [floatingLabel]="true" [formControl]="email" />
+        <vui-input label="Password" type="password" [floatingLabel]="true" [formControl]="password" />
+        <vui-button (click)="gallery.scrollIntoView()">Sign In</vui-button>
+      </div>
+    </vui-card>
+  </div>
+  <div class="gallery" #gallery [class.vui-dark]="dark()">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span> Vitron UI <small>{{ version }}</small></div>
+      <div class="tools">
+        <vui-switch label="Refraction" [(checked)]="distortion" />
+        <vui-button size="sm" (click)="dark.set(!dark())">{{ dark() ? 'Light mode' : 'Dark mode' }}</vui-button>
+      </div>
+    </header>
+    <div class="grid">
+      <vui-card>
+        <section class="form">
+          <div class="row heading">
+            <h2>Project settings</h2>
+            <vui-badge [tone]="saving() ? 'warning' : 'success'">{{ saving() ? 'Saving' : 'Active' }}</vui-badge>
+          </div>
+          <div class="field">
+            <label for="project-name">Project name</label>
+            <vui-input [id]="'project-name'" name="name" [formControl]="title" />
+          </div>
+          <label class="field">Category
+            <select vuiSelect>
+              <option>Interface design</option>
+              <option>Web development</option>
+              <option>Mobile app</option>
+            </select>
+          </label>
+          <label class="field">Description
+            <textarea vuiTextarea rows="3">Build a dashboard prototype and test navigation on mobile devices.</textarea>
+          </label>
+          <div class="field"><span>Access</span>
+            <div class="row">
+              <vui-radio [formControl]="access" value="team" name="access" label="Team" />
+              <vui-radio [formControl]="access" value="personal" name="access" label="Only me" />
+            </div>
+          </div>
+          <vui-checkbox [formControl]="notify" label="Receive notifications" />
+          <vui-switch label="Share via link" [checked]="true" />
+          <div class="row actions">
+            <vui-button variant="solid" [loading]="saving()" (click)="confirm.showModal()">Save</vui-button>
+            <vui-button [disabled]="true">Cancel</vui-button>
+          </div>
+        </section>
+      </vui-card>
+      <div class="column">
+        <vui-card>
+          <section>
+            <h2>Project details</h2>
+            <vui-tabs groupId="project" label="Project sections">
+              <ng-template vuiTab="Overview">
+                <vui-accordion>
+                  <ng-template vuiAccordionItem="What’s included?" [expanded]="true">
+                    <p>A prototype, a component library, and layouts for desktop and mobile.</p>
+                  </ng-template>
+                  <ng-template vuiAccordionItem="Who can edit this project?">
+                    <p>The owner and team members with edit access.</p>
+                  </ng-template>
+                </vui-accordion>
+              </ng-template>
+              <ng-template vuiTab="Files">
+                <vui-progress label="3 of 5 files uploaded" [value]="3" [max]="5" />
+              </ng-template>
+              <ng-template vuiTab="History">
+                <vui-alert tone="info">The project description was updated today.</vui-alert>
+              </ng-template>
+            </vui-tabs>
+          </section>
+        </vui-card>
+        <vui-card>
+          <section class="feedback">
+            <h2>Activity</h2>
+            <vui-progress label="File upload" [value]="65" />
+            <div class="row">
+              <vui-button [loading]="true">Loading</vui-button>
+              <span class="spin"><vui-spinner label="Syncing" /> Syncing</span>
+            </div>
+            @if (saved()) {
+              <vui-alert tone="success">Changes saved</vui-alert>
+            } @else {
+              <vui-alert tone="info">Saving changes…</vui-alert>
+            }
+          </section>
+        </vui-card>
+      </div>
+    </div>
+    <vui-dialog #confirm label="Save changes?" closeLabel="Close" (closed)="$event === 'save' && save()">
+      <p>Your team will see the updated project details.</p>
+      <div class="row modal">
+        <vui-button (click)="confirm.close()">Cancel</vui-button>
+        <vui-button variant="solid" (click)="confirm.close('save')">Save</vui-button>
+      </div>
+    </vui-dialog>
+    <footer><a href="https://unsplash.com/photos/looking-up-at-a-modern-glass-skyscraper-against-blue-sky-slEuTClvGdw" target="_blank" rel="noopener">Photo by Ars M · Unsplash</a></footer>
+  </div>
+</main>

@@ -36,6 +36,11 @@ import { VuiButton, VuiGlassFilter } from '@enotgr/vitron-ui';
 export class App {}
 ```
 
+## Floating labels
+
+Use `<vui-input label="Email" [floatingLabel]="true" />` to place the label on the top edge.
+Leave space above the control for the label. The default label stays inside the field.
+
 ## Multiline text
 
 Import `VuiTextarea` from `@enotgr/vitron-ui` in your standalone component.

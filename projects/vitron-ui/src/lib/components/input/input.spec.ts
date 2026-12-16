@@ -44,6 +44,22 @@ describe('Vitron form controls', () => {
     expect(name.value).toBe('');
   });
 
+  it('aligns floating labels with the text and preserves the native label', () => {
+    const fixture = TestBed.createComponent(VuiInput);
+    fixture.componentRef.setInput('label', 'Email');
+    fixture.componentRef.setInput('floatingLabel', true);
+    fixture.detectChanges();
+    const field = fixture.nativeElement.querySelector('input');
+    const label = field.labels[0];
+    expect(label.textContent).toBe('Email');
+    expect(getComputedStyle(label).position).toBe('absolute');
+    const style = getComputedStyle(field);
+    expect(style.paddingTop).toBe(style.paddingBottom);
+    fixture.componentRef.setInput('floatingLabel', false);
+    fixture.detectChanges();
+    expect(getComputedStyle(label).position).toBe('static');
+  });
+
   it('mirrors disabled and enabled states for all native fields', () => {
     const { fixture, form, root } = setup();
     const fields = Array.from(root.querySelectorAll('input'));

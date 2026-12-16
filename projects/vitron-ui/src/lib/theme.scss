@@ -11,27 +11,28 @@
   --vitron-fill: #224ec7;
   --vitron-dialog-background: rgb(249 251 255 / 97%);
   --vitron-scheme: light;
+  --vitron-blur: 12px;
 }
 
 .vui-dark {
-  --vitron-overlay-color: rgb(12 23 48 / 70%);
-  --vitron-highlight: rgb(229 239 255 / 22%);
-  --vitron-non-glass-bg: #111d36;
-  --vitron-text-primary: #f8faff;
-  --vitron-text-secondary: #c0cee6;
-  --vitron-control: rgb(25 42 74 / 86%);
-  --vitron-stroke: rgb(207 224 255 / 32%);
-  --vitron-focus: #a6dbff;
-  --vitron-track: #35486a;
-  --vitron-fill: #8cbbff;
-  --vitron-dialog-background: rgb(19 31 55 / 97%);
+  --vitron-overlay-color: rgb(0 0 0 / 24%);
+  --vitron-highlight: rgb(255 255 255 / 15%);
+  --vitron-non-glass-bg: #1c1c1c;
+  --vitron-text-primary: #fff;
+  --vitron-text-secondary: #d4d4d4;
+  --vitron-control: rgb(0 0 0 / 30%);
+  --vitron-stroke: rgb(255 255 255 / 20%);
+  --vitron-focus: #fff;
+  --vitron-track: rgb(255 255 255 / 24%);
+  --vitron-fill: #fff;
+  --vitron-dialog-background: rgb(24 24 24 / 95%);
   --vitron-scheme: dark;
+  --vitron-blur: 2px;
 }
 
 :root {
   --vitron-white: #fff;
   --vitron-accent: #2453d4;
-  --vitron-blur: 12px;
   --vitron-border-radius: 12px;
   --vitron-border-full-radius: 100%;
 

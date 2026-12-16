@@ -61,6 +61,29 @@
         }
       }
     },
+    "demo": {
+      "projectType": "application",
+      "root": "demo",
+      "sourceRoot": "demo",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "demo/main.ts",
+            "index": "demo/index.html",
+            "outputPath": "dist/demo",
+            "tsConfig": "demo/tsconfig.json",
+            "styles": ["demo/styles.scss"]
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "demo:build"
+          }
+        }
+      }
+    },
     "sandbox": {
       "projectType": "application",
       "schematics": {

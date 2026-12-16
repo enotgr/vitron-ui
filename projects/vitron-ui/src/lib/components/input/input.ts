@@ -38,6 +38,7 @@ export class VuiInput implements ControlValueAccessor {
   readonly id = input<string>(generateElementId('vui-input'));
   readonly name = input<string>('');
   readonly label = input<string>('');
+  readonly floatingLabel = input(false);
   readonly placeholder = input<string>('');
   // TODO: check all types and create InputType type
   readonly type = input<string>('text');

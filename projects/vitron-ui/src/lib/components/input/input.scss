@@ -32,8 +32,29 @@
     font-weight: 500;
   }
 
-  label + input {
+  &:not(.floating) label + input {
     padding-top: var(--vitron-offset-xs-s);
+  }
+
+  &.floating {
+    border-color: transparent;
+
+    label {
+      position: absolute;
+      inset-inline: var(--vitron-offset-sm-s);
+      top: 0;
+      transform: translateY(-50%);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: start;
+      white-space: nowrap;
+      padding: 0;
+      font-size: var(--vitron-font-size-sm);
+    }
+
+    input {
+      padding-block: var(--vitron-offset-sm-s);
+    }
   }
 
   input {

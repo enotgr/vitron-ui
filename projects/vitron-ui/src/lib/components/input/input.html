@@ -1,4 +1,4 @@
-<div class="vui-input-wrapper">
+<div class="vui-input-wrapper" [class.floating]="floatingLabel() && label()">
   <vui-glass-content-wrapper>
     @if (label()) {
       <label [for]="id()">{{ label() }}</label>
