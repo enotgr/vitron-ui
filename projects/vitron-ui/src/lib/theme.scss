@@ -157,6 +157,29 @@
 }
 
 .vui-select {
+  // Keep native list boxes and the system arrow in forced colors.
+  @media (forced-colors: none) {
+    &:not([multiple]):is(:not([size]), [size='0'], [size='1']) {
+      appearance: none;
+      padding-inline-end: calc(var(--vitron-offset-sm-s) + 12px + var(--vitron-offset-xs-l));
+      text-overflow: ellipsis;
+      background-image:
+        linear-gradient(45deg, transparent 38%, currentColor 39% 61%, transparent 62%),
+        linear-gradient(135deg, transparent 38%, currentColor 39% 61%, transparent 62%);
+      background-size: 6px 6px;
+      background-repeat: no-repeat;
+      background-position:
+        right calc(var(--vitron-offset-sm-s) + 6px) center,
+        right var(--vitron-offset-sm-s) center;
+
+      &:dir(rtl) {
+        background-position:
+          left var(--vitron-offset-sm-s) center,
+          left calc(var(--vitron-offset-sm-s) + 6px) center;
+      }
+    }
+  }
+
   &:enabled {
     cursor: pointer;
   }

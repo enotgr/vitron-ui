@@ -52,6 +52,25 @@ describe('VuiSelect', () => {
     expect(priority.disabled).toBeTrue();
   });
 
+  it('reserves space for the inset arrow only on dropdowns', () => {
+    const { priority, tags } = setup();
+    const style = getComputedStyle(priority);
+    expect(getComputedStyle(tags).backgroundImage).toBe('none');
+    if (matchMedia('(forced-colors: active)').matches) {
+      expect(style.appearance).not.toBe('none');
+      return;
+    }
+    expect(style.appearance).toBe('none');
+    expect(style.backgroundPositionX).toContain('100% - 16px');
+    expect(parseFloat(style.paddingInlineEnd)).toBeGreaterThanOrEqual(36);
+    priority.dir = 'rtl';
+    expect(style.backgroundPositionX).toContain('16px');
+    expect(style.paddingLeft).toBe(style.paddingInlineEnd);
+    priority.size = 4;
+    expect(style.backgroundImage).toBe('none');
+    expect(style.appearance).not.toBe('none');
+  });
+
   it('supports multiple selected options in both directions', () => {
     const { form, tags } = setup();
     expect(tags.selectedIndex).toBe(1);
