@@ -1,4 +1,7 @@
 <div class="vui-input-wrapper" [class.floating]="floatingLabel() && label()">
+  @if (floatingLabel() && label()) {
+    <fieldset aria-hidden="true"><legend>{{ label() }}</legend></fieldset>
+  }
   <vui-glass-content-wrapper>
     @if (label()) {
       <label [for]="id()">{{ label() }}</label>

@@ -60,6 +60,32 @@ describe('Vitron form controls', () => {
     expect(getComputedStyle(label).position).toBe('static');
   });
 
+  it('leaves a gap in the focus ring for the floating label', () => {
+    const fixture = TestBed.createComponent(VuiInput);
+    fixture.componentRef.setInput('floatingLabel', true);
+    fixture.componentRef.setInput('label', 'Email address');
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const field = root.querySelector('input')!;
+    root.style.display = 'block';
+    root.style.textAlign = 'center';
+    const ring = root.querySelector('fieldset')!;
+    const gap = ring.querySelector('legend')!;
+    expect(ring.getAttribute('aria-hidden')).toBe('true');
+    expect(field.labels!.length).toBe(1);
+    expect(getComputedStyle(ring).display).toBe('none');
+    field.focus();
+    expect(getComputedStyle(ring).borderTopWidth).toBe('2px');
+    expect(gap.textContent).toBe(field.labels![0].textContent);
+    expect(gap.getBoundingClientRect().width).toBeGreaterThan(10);
+    const label = field.labels![0];
+    expect(gap.getBoundingClientRect().left).toBeCloseTo(label.getBoundingClientRect().left - 5, 0);
+    root.dir = 'rtl';
+    expect(gap.getBoundingClientRect().right).toBeCloseTo(label.getBoundingClientRect().right + 5, 0);
+    field.blur();
+    expect(getComputedStyle(ring).display).toBe('none');
+  });
+
   it('mirrors disabled and enabled states for all native fields', () => {
     const { fixture, form, root } = setup();
     const fields = Array.from(root.querySelectorAll('input'));

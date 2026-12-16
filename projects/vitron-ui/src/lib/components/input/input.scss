@@ -18,7 +18,7 @@
   --vitron-overlay-color: var(--vitron-control);
   border: 1px solid var(--vitron-stroke);
 
-  &:focus-within {
+  &:not(.floating):focus-within {
     outline: 2px solid var(--vitron-focus);
     outline-offset: 2px;
   }
@@ -38,6 +38,40 @@
 
   &.floating {
     border-color: transparent;
+
+    // The legend reserves a transparent gap matching the real label, even in RTL.
+    fieldset {
+      display: none;
+      position: absolute;
+      inset: -5px;
+      top: calc(-4px - .5em);
+      text-align: start;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0 calc(var(--vitron-offset-sm-s) - 2px);
+      pointer-events: none;
+      border: 2px solid var(--vitron-focus);
+      border-radius: calc(var(--vitron-border-radius) + 4px);
+      font-size: var(--vitron-font-size-sm);
+    }
+
+    legend {
+      box-sizing: border-box;
+      max-inline-size: 100%;
+      padding: 0 5px;
+      overflow: hidden;
+      white-space: nowrap;
+      visibility: hidden;
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    &:focus-within {
+      --vitron-highlight: transparent;
+
+      fieldset { display: block; }
+      label { color: var(--vitron-text-primary); }
+    }
 
     label {
       position: absolute;
