@@ -60,7 +60,12 @@ describe('VuiSelect', () => {
       expect(style.appearance).not.toBe('none');
       return;
     }
-    expect(style.appearance).toBe('none');
+    const customizable = CSS.supports('appearance: base-select') && CSS.supports('selector(::picker(select))');
+    expect(style.appearance).toBe(customizable ? 'base-select' : 'none');
+    if (customizable) {
+      expect(getComputedStyle(priority, '::picker(select)').appearance).toBe('base-select');
+      expect(getComputedStyle(tags).appearance).not.toBe('base-select');
+    }
     expect(style.backgroundPositionX).toContain('100% - 16px');
     expect(parseFloat(style.paddingInlineEnd)).toBeGreaterThanOrEqual(36);
     priority.dir = 'rtl';
@@ -69,6 +74,25 @@ describe('VuiSelect', () => {
     priority.size = 4;
     expect(style.backgroundImage).toBe('none');
     expect(style.appearance).not.toBe('none');
+    expect(style.appearance).not.toBe('base-select');
+  });
+
+  it('lets the browser mirror the value without adding a form action or a listbox trigger', async () => {
+    const { form, priority, tags } = setup();
+    expect(tags.querySelector('button')).toBeNull();
+    if (!('HTMLSelectedContentElement' in window) || !CSS.supports('appearance: base-select')
+        || !CSS.supports('selector(::picker(select))')) return;
+    const trigger = priority.querySelector('button')!;
+    expect(trigger.type).toBe('button');
+    const value = trigger.querySelector('selectedcontent')!;
+    form.priority.setValue(2);
+    expect(value.textContent).toBe('2');
+    priority.options[2].textContent = 'High';
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(value.textContent).toBe('High');
+    expect(form.priority.value).toBe(2);
+    form.priority.reset();
+    expect(value.textContent).toBe('Select a priority');
   });
 
   it('supports multiple selected options in both directions', () => {

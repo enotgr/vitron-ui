@@ -67,6 +67,8 @@ For a reactive form, import `ReactiveFormsModule` and bind `[formControl]` on th
 
 Import `VuiSelect` from `@enotgr/vitron-ui`. Native options support keyboard navigation,
 disabled choices and `multiple`. Use Angular's `[ngValue]` for typed values in a form.
+Browsers with `appearance: base-select` and `::picker(select)` show a themed popup for single selection.
+Other browsers, forced colors and multi-row lists keep the system picker.
 
 ```html
 <label for="priority">Priority</label>
