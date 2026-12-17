@@ -82,4 +82,17 @@
 
     svg path { transition: none; }
   }
+
+  @media (forced-colors: active) {
+    // Let the platform draw the check mark with the user's system palette.
+    input {
+      position: static;
+      opacity: 1;
+      width: var(--vitron-width-sm);
+      height: var(--vitron-height-sm);
+      flex-shrink: 0;
+    }
+
+    input + label { display: none; }
+  }
 }

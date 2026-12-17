@@ -33,6 +33,12 @@
       border-color: transparent;
     }
 
+    // Forced colors can remove the gradient that paints the selected dot.
+    @media (forced-colors: active) {
+      appearance: auto;
+      &:checked { background-image: none; }
+    }
+
     &:disabled {
       border-color: var(--vitron-text-secondary);
       cursor: default;

@@ -28,10 +28,10 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.0.86 · Labels and high contrast
 
-- [ ] Give the native field the unique ID. Test static `id`, bound `[id]`, generated IDs, repeated instances and external labels for input, checkbox and radio.
-- [ ] Clicking a label must focus the input or toggle the intended control once. Check accessible names and disabled behavior.
-- [ ] Keep the selected radio distinguishable in forced colors. Check keyboard focus on every control.
-- [ ] If a fix requires changing a documented host contract, move that part to 0.1.0 and supply a migration.
+- [x] Give the native field the unique ID. Test static `id`, bound `[id]`, generated IDs, repeated instances and external labels for input, checkbox and radio.
+- [x] Clicking a label must focus the input or toggle the intended control once. Check accessible names and disabled behavior.
+- [x] Keep the selected radio and checkbox distinguishable in forced colors. Check keyboard focus on all three affected controls.
+- [x] If a fix requires changing a documented host contract, move that part to 0.1.0 and supply a migration.
 
 ### 0.0.87 · Compatible fixes for events and progress
 

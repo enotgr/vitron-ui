@@ -20,6 +20,8 @@ import { generateElementId } from '../../utils';
   templateUrl: './input.html',
   styleUrl: './input.scss',
   standalone: true,
+  // A static id belongs to the native control so label[for] targets it.
+  host: { '[attr.id]': 'null' },
   imports: [VuiGlassContentWrapper],
   providers: [
     {

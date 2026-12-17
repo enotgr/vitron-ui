@@ -1,5 +1,11 @@
 # Upgrade guide
 
+## 0.0.86
+
+Keep using id or [id] on VuiInput, VuiCheckbox and VuiRadio. Each ID now exists only
+on the inner native control. If you styled the wrapper with an ID selector, use a
+class on the component instead. No inputs, outputs or form value types changed.
+
 ## Baseline 0.0.85
 
 Use an explicit target version. A dependency on `^0.0.85` stays below 0.0.86.

@@ -20,6 +20,8 @@ import { generateElementId } from '../../utils';
   templateUrl: './radio.html',
   styleUrl: './radio.scss',
   standalone: true,
+  // A static id belongs to the native control so label[for] targets it.
+  host: { '[attr.id]': 'null' },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

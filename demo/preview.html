@@ -42,7 +42,7 @@
           </div>
           <div class="field">
             <label for="project-name">Project name</label>
-            <vui-input [id]="'project-name'" name="name" [formControl]="title" />
+            <vui-input id="project-name" name="name" [formControl]="title" />
           </div>
           <label class="field">Category
             <select vuiSelect>
@@ -56,11 +56,11 @@
           </label>
           <div class="field"><span>Access</span>
             <div class="row">
-              <vui-radio [formControl]="access" value="team" name="access" label="Team" />
-              <vui-radio [formControl]="access" value="personal" name="access" label="Only me" />
+              <vui-radio [formControl]="access" id="team" value="team" name="access" label="Team" />
+              <vui-radio [formControl]="access" id="personal" value="personal" name="access" label="Only me" />
             </div>
           </div>
-          <vui-checkbox [formControl]="notify" label="Receive notifications" />
+          <vui-checkbox id="notifications" [formControl]="notify" label="Receive notifications" />
           <vui-switch label="Share via link" [checked]="true" />
           <div class="row actions">
             <vui-button variant="solid" [loading]="saving()" (click)="confirm.showModal()">Save</vui-button>
