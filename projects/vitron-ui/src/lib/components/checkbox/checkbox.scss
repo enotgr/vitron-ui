@@ -65,8 +65,8 @@ label {
 
 @media (prefers-reduced-motion: no-preference) {
   input:enabled + label .box {
-    transition: transform 0.2s ease;
-    path { transition: stroke-dashoffset 250ms cubic-bezier(1,0,.37,.91); }
+    transition: transform var(--vitron-motion) ease;
+    path { transition: stroke-dashoffset var(--vitron-motion) cubic-bezier(1,0,.37,.91); }
   }
   input:enabled + label:active .box { transform: scale(1.05); }
 }

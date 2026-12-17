@@ -35,7 +35,7 @@
 
 .vitron-glass-specular {
   z-index: 3;
-  box-shadow: inset 1px 1px 1px var(--vitron-highlight);
+  box-shadow: var(--_button-edge, inset 1px 1px 1px var(--vitron-highlight));
 }
 
 .vitron-glass-content {

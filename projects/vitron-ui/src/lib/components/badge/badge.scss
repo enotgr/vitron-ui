@@ -5,7 +5,7 @@
   vertical-align: middle;
   padding: var(--vitron-offset-xs-s) var(--vitron-offset-xs-l);
   border: 1px solid var(--vitron-stroke);
-  border-radius: 100px;
+  border-radius: var(--vitron-radius-pill, 100px);
   background: var(--_vitron-fill, var(--vitron-control));
   color: var(--vitron-text-primary);
   font-size: var(--vitron-font-size-sm);
@@ -21,7 +21,7 @@
 }
 :host([data-tone='success']) { --tone: var(--vitron-success, #167548); }
 :host([data-tone='warning']) { --tone: var(--vitron-warning, #985400); }
-:host([data-tone='error']) { --tone: var(--vitron-error, #bb283e); }
+:host([data-tone='error']) { --tone: var(--vitron-error); --_vitron-badge-text: var(--vitron-on-error); }
 
 :host(:not([data-tone='neutral'])) {
   border-color: transparent;

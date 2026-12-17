@@ -18,7 +18,7 @@
 }
 
 button {
-  padding: var(--vitron-offset-xs) var(--vitron-offset-sm-s);
+  padding: calc(var(--vitron-offset-xs) * clamp(.75, var(--vitron-density), 1.25)) var(--vitron-offset-sm-s);
   background: transparent;
   color: inherit;
   border: 0;

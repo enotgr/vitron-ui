@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Add density, motion, elevation and status tokens. Keep existing accent and spacing names. Adjust gallery density and radius from Appearance.
+- Improve contrast on error badges and alert markers, and distinguish solid controls from their parent card.
+- Make the Sass select feature query compatible with the Angular Storybook build. Add 17 Vitron stories, reference styles, screenshot coverage and contrast checks.
+
 ## 0.3.0
 
 - Add global and nested liquid, glass, translucent and solid rendering modes with the VuiMode directive or data-vui-mode. The default stays liquid. Missing SVG filters fall back to blur.

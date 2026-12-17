@@ -9,6 +9,7 @@ $accent: #2453d4 !default;
   --vitron-control: rgb(255 255 255 / 82%);
   --vitron-stroke: rgb(27 53 102 / 27%);
   --vitron-error: #a01629;
+  --vitron-on-error: #fff;
   --vitron-focus: initial;
   --vitron-track: #c7d5ec;
   --vitron-dialog-background: rgb(249 251 255 / 97%);
@@ -26,6 +27,7 @@ $accent: #2453d4 !default;
   --vitron-control: rgb(0 0 0 / 30%);
   --vitron-stroke: rgb(255 255 255 / 20%);
   --vitron-error: #ffbdc6;
+  --vitron-on-error: #191919;
   --vitron-focus: #fff;
   --vitron-track: rgb(255 255 255 / 24%);
   --vitron-dialog-background: rgb(24 24 24 / 95%);
@@ -36,6 +38,12 @@ $accent: #2453d4 !default;
 
 :root {
   --vitron-white: #fff;
+  --vitron-success: #167548;
+  --vitron-warning: #985400;
+  --vitron-density: 1;
+  --vitron-motion: 200ms;
+  --vitron-shadow-card: 0 12px 36px rgb(0 0 0 / 14%);
+  --vitron-shadow-dialog: 0 16px 64px rgb(0 0 0 / 25%);
   --vitron-accent: #{$accent};
   --vitron-border-radius: 12px;
   --vitron-border-full-radius: 100%;
@@ -111,6 +119,7 @@ $accent: #2453d4 !default;
 // An empty prefix enables an opaque fill. An unset prefix invalidates the
 // private fill and var() falls back to the original component color.
 :where(:root, .vui-light, .vui-dark, [data-vui-mode]) {
+  --_vitron-edge: var(--_vitron-solid) #818181;
   --_vitron-fill: var(--_vitron-solid) var(--vitron-non-glass-bg);
 }
 
@@ -177,14 +186,14 @@ $accent: #2453d4 !default;
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: var(--vitron-offset-xs-l) var(--vitron-offset-sm-s);
+  padding: calc(var(--vitron-offset-xs-l) * clamp(.75, var(--vitron-density), 1.25)) var(--vitron-offset-sm-s);
   font: inherit;
   line-height: 1.5;
   color: var(--vitron-text-primary);
   background-color: var(--_vitron-fill, var(--vitron-control));
   color-scheme: var(--vitron-scheme);
   backdrop-filter: var(--_vitron-filter, blur(var(--vitron-blur)));
-  border: 1px solid var(--vitron-stroke);
+  border: 1px solid var(--_vitron-edge, var(--vitron-stroke));
   border-radius: var(--vitron-border-radius);
 
   &:focus-visible {
@@ -231,7 +240,7 @@ $accent: #2453d4 !default;
       }
 
       // Keep the native picker, keyboard navigation and Angular value accessors.
-      @supports (appearance: base-select) and selector(::picker(select)) {
+      @supports (appearance: base-select) and selector(select::picker(select)) {
         white-space: nowrap;
         overflow: hidden;
 

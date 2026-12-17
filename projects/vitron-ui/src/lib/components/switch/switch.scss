@@ -31,7 +31,7 @@ input {
   padding: 3px;
   margin: 0;
   border: 0;
-  border-radius: 100px;
+  border-radius: var(--vitron-radius-pill, 100px);
   background: #737373;
   cursor: inherit;
 
@@ -62,8 +62,8 @@ input {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  input { transition: background-color 160ms ease; }
-  input::before { transition: margin-inline-start 160ms ease; }
+  input { transition: background-color var(--vitron-motion) ease; }
+  input::before { transition: margin-inline-start var(--vitron-motion) ease; }
 }
 
 @media (forced-colors: active) {

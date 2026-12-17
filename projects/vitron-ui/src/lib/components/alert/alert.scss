@@ -15,7 +15,7 @@
 
 :host([data-tone='success']) { --marker-color: var(--vitron-success, #167548); }
 :host([data-tone='warning']) { --marker-color: var(--vitron-warning, #985400); }
-:host([data-tone='error']) { --marker-color: var(--vitron-error, #bb283e); }
+:host([data-tone='error']) { --marker-color: var(--vitron-error); --_marker-text: var(--vitron-on-error); }
 
 :host([data-tone='info']) .marker { color: var(--_vitron-on-accent); }
 
@@ -23,7 +23,7 @@
   flex: none;
   width: 1.5em;
   text-align: center;
-  color: var(--vitron-white);
+  color: var(--_marker-text, var(--vitron-white));
   background: var(--marker-color);
   border-radius: 50%;
   font-weight: bold;

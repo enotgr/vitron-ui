@@ -4,6 +4,6 @@
 
 .vitron-card {
   min-width: 64px;
-  box-shadow: 0 12px 36px rgb(0 0 0 / 14%);
+  box-shadow: var(--vitron-shadow-card);
   border-radius: var(--vitron-border-radius);
 }

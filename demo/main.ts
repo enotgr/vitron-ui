@@ -26,6 +26,8 @@ class Preview {
   readonly defaultAccent = '#2453d4';
   readonly accent = signal(this.defaultAccent);
   dark = signal(true);
+  readonly density = new FormControl('1', { nonNullable: true });
+  readonly radius = signal(12);
   mode: VuiRenderMode = 'liquid';
   readonly syncing = signal(false);
   readonly uploaded = signal(65);

@@ -10,7 +10,8 @@
       </div>
     </vui-card>
   </div>
-  <div class="gallery" #gallery [class.vui-dark]="dark()">
+  <div class="gallery" #gallery [class.vui-dark]="dark()"
+       [style.--vitron-density]="density.value" [style.--vitron-border-radius]="radius() + 'px'">
     <header>
       <div class="brand"><span class="mark" aria-hidden="true"></span> Vitron UI <small>{{ version }}</small></div>
       <div class="tools">
@@ -174,6 +175,37 @@
             <span role="status">{{ invited ? 'Invitation ready' : '' }}</span>
           </div>
         </form>
+      </section>
+    </vui-card>
+    <vui-card class="appearance">
+      <section aria-labelledby="appearance-title">
+        <div class="row heading">
+          <h2 id="appearance-title">Appearance</h2>
+          <vui-button size="sm" (click)="density.reset(); radius.set(12)">Reset appearance</vui-button>
+        </div>
+        <div class="appearance-settings">
+          <div role="group" aria-labelledby="density-title">
+            <h3 id="density-title">Control density</h3>
+            <div class="row">
+              <vui-radio name="density" label="Compact" value="0.75" [formControl]="density" />
+              <vui-radio name="density" label="Default" value="1" [formControl]="density" />
+              <vui-radio name="density" label="Spacious" value="1.25" [formControl]="density" />
+            </div>
+          </div>
+          <label class="radius">
+            <span>Corner radius <strong>{{ radius() }} px</strong></span>
+            <input #slider type="range" min="4" max="24" step="2" [value]="radius()"
+                   (input)="radius.set(slider.valueAsNumber)" />
+          </label>
+        </div>
+        <div class="row appearance-samples">
+          <vui-input floatingLabel label="Project title" placeholder="Enter a title" />
+          <vui-badge>Draft</vui-badge>
+          <vui-badge tone="info">Review</vui-badge>
+          <vui-badge tone="success">Approved</vui-badge>
+          <vui-badge tone="warning">Pending</vui-badge>
+          <vui-badge tone="error">Failed</vui-badge>
+        </div>
       </section>
     </vui-card>
     <vui-dialog #confirm label="Save changes?" closeLabel="Close" (closed)="$event === 'save' && save()">

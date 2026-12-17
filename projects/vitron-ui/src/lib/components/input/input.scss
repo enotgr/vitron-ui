@@ -6,13 +6,11 @@
 }
 
 .vui-input-wrapper {
-  display: block;
-  width: auto;
   max-width: var(--vitron-full-w);
   box-sizing: border-box;
 
+  --_density: clamp(.75, var(--vitron-density), 1.25);
   position: relative;
-  font-family: inherit;
   border-radius: var(--vitron-border-radius);
 
   --vitron-overlay-color: var(--vitron-control);
@@ -29,12 +27,12 @@
   &:not(.floating)::after {
     content: '';
     inset: -1px;
-    border: 1px solid var(--vitron-stroke);
+    border: 1px solid var(--_vitron-edge, var(--vitron-stroke));
     border-radius: inherit;
   }
 
   &:has(input[aria-invalid="true"]) {
-    --vitron-stroke: var(--vitron-error);
+    --_vitron-edge: var(--vitron-error);
     --vitron-focus: var(--vitron-error);
   }
 
@@ -90,6 +88,18 @@
       label { color: var(--vitron-text-primary); }
     }
 
+    // Solid fields need a complete edge when the field and card share a fill.
+    &:has(input:placeholder-shown:not(:focus)) {
+      border-color: var(--_vitron-edge, transparent);
+    }
+
+    &:has(input:not(:placeholder-shown):not(:focus)) fieldset {
+      display: block;
+      inset: calc(-1px - .5em) -1px -1px;
+      border: 1px solid var(--_vitron-edge, transparent);
+      border-radius: inherit;
+    }
+
     label {
       position: absolute;
       inset-inline: var(--vitron-offset-sm-s);
@@ -107,23 +117,23 @@
 
     // Use the native value so resets and browser autofill work even without an input event.
     &:has(input:placeholder-shown:not(:focus)) label {
-      transform: translateY(var(--vitron-offset-sm-s));
+      transform: translateY(calc(var(--vitron-offset-sm-s) * var(--_density)));
       font-size: inherit;
     }
 
     input {
-      padding-block: var(--vitron-offset-sm-s);
+      padding-block: calc(var(--vitron-offset-sm-s) * var(--_density));
 
       &:not(:focus)::placeholder { opacity: 0; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
       &:has(input:placeholder-shown) label {
-        transition: transform 200ms ease, font-size 200ms ease;
+        transition: transform var(--vitron-motion) ease, font-size var(--vitron-motion) ease;
       }
 
       // Show the hint only once the label is clear of the text line.
-      input:focus::placeholder { transition: opacity 60ms ease 140ms; }
+      input:focus::placeholder { transition: opacity calc(var(--vitron-motion) * .3) ease calc(var(--vitron-motion) * .7); }
     }
   }
 
@@ -131,7 +141,7 @@
     display: inline-block;
     width: var(--vitron-full-w);
     box-sizing: border-box;
-    padding: var(--vitron-offset-xs-l) var(--vitron-offset-sm-s);
+    padding: calc(var(--vitron-offset-xs-l) * var(--_density)) var(--vitron-offset-sm-s);
     border: none;
     font: inherit;
     outline: none;

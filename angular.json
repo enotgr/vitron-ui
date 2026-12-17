@@ -34,12 +34,10 @@
           "options": {
             "configDir": "projects/vitron-ui/.storybook",
             "browserTarget": "vitron-ui:build",
-            "compodoc": true,
-            "compodocArgs": [
-              "-e",
-              "json",
-              "-d",
-              "projects/vitron-ui"
+            "compodoc": false,
+            "styles": [
+              "projects/vitron-ui/src/lib/theme.scss",
+              "projects/vitron-ui/src/stories/vitron/catalog.css"
             ],
             "port": 6006
           }
@@ -49,12 +47,10 @@
           "options": {
             "configDir": "projects/vitron-ui/.storybook",
             "browserTarget": "vitron-ui:build",
-            "compodoc": true,
-            "compodocArgs": [
-              "-e",
-              "json",
-              "-d",
-              "projects/vitron-ui"
+            "compodoc": false,
+            "styles": [
+              "projects/vitron-ui/src/lib/theme.scss",
+              "projects/vitron-ui/src/stories/vitron/catalog.css"
             ],
             "outputDir": "storybook-static"
           }

@@ -18,6 +18,31 @@ Add the theme to your application's global `src/styles.scss`:
 @use '@enotgr/vitron-ui/theme.scss';
 ```
 
+## Design tokens in 0.4.0
+
+Override public CSS properties on the closest theme or on a subtree inside it. Use numeric density values from 0.75 (compact) to 1.25 (spacious). The default is 1. Density scales vertical padding on buttons, tabs, text fields, selects and textareas. Text stays the same size. Floating labels move with their fields.
+
+```scss
+.workspace {
+  --vitron-density: .85;
+  --vitron-border-radius: 16px;
+  --vitron-motion: 140ms;
+  --vitron-shadow-card: 0 8px 24px rgb(0 0 0 / 12%);
+}
+```
+
+| Group | Public properties |
+| --- | --- |
+| Surface and foreground | `--vitron-overlay-color`, `--vitron-control`, `--vitron-non-glass-bg`, `--vitron-stroke`, `--vitron-text-primary`, `--vitron-text-secondary` |
+| Emphasis and status | `--vitron-accent`, `--vitron-on-accent`, `--vitron-focus`, `--vitron-success`, `--vitron-warning`, `--vitron-error`, `--vitron-on-error` |
+| Typography and space | Use `--vitron-font-size-xs` through `--vitron-font-size-2xl` for the six button sizes. The spacing scale runs from `--vitron-offset-xs-s` (4px) through `--vitron-offset-xl-l` (60px). |
+| Shape and depth | `--vitron-border-radius`, `--vitron-radius-pill`, `--vitron-shadow-card`, `--vitron-shadow-dialog` |
+| Interaction and glass | `--vitron-density`, `--vitron-motion` (control transitions), `--vitron-blur`, `--vitron-refraction`, `--vitron-highlight` |
+
+Properties starting with `--_` are internal. Existing Sass `$accent` and CSS accent overrides remain supported. Use `--vitron-on-error` for text on error badges and alert markers when customizing the error color. Success and warning fills need to work with white text.
+
+Glass contrast depends on the content behind it. For unpredictable images use `vuiMode="solid"` on a card around the text. Check labels, keyboard focus and selection markers against their adjacent colors. On a pale custom accent supply a dark `--vitron-on-accent` and a separate high-contrast `--vitron-focus`.
+
 ## Rendering modes in 0.3.0
 
 Set `data-vui-mode="glass"` on `<html>` for an application default. To scope a mode to a component or subtree, import `VuiMode` and use the standalone directive. The closest scope wins. Bind a `VuiRenderMode | null` to change it at runtime, with `null` restoring inheritance.

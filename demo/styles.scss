@@ -279,3 +279,31 @@ vui-tabs { margin-top: 18px; }
 @media (max-width: 760px) {
   .invite-card form { grid-template-columns: minmax(0, 1fr); }
 }
+
+.appearance { margin-top: 22px; }
+.appearance section { display: grid; gap: 26px; }
+.appearance-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.appearance h3, .radius span {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vitron-text-secondary);
+}
+.radius strong { color: var(--vitron-text-primary); font-variant-numeric: tabular-nums; }
+.radius input { margin: 0; width: 100%; height: 24px; accent-color: var(--vitron-accent); }
+.appearance-samples {
+  gap: 12px;
+  border-top: 1px solid var(--vitron-stroke);
+  padding-top: 24px;
+}
+.appearance-samples vui-input { flex: 1 1 15rem; min-width: 0; }
+@media (max-width: 820px) {
+  .appearance-settings { grid-template-columns: minmax(0, 1fr); }
+}

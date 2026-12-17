@@ -27,6 +27,9 @@ module.exports = async function frames(file, dir) {
       // Start the demo animation without scrolling the trigger into view.
       await page.getByRole('button', { name: 'Sync files' }).evaluate(el => el.click());
       await page.locator('.feedback .spin vui-spinner').waitFor({ state: 'attached' });
+      // Establish the baseline after Chrome has painted the newly mounted
+      // spinner. DOM attachment precedes the first composited frame.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const box = await field.boundingBox();
       const clip = { x: Math.floor(box.x + box.width - 116), y: Math.floor(box.y + box.height / 2 - 6),
         width: 88, height: 12 };

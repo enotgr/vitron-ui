@@ -1,7 +1,9 @@
 .vitron-button {
   padding: var(--vitron-offset-xs-s);
   border-radius: var(--vitron-border-radius);
-  transition: transform 0.2s ease;
+  --_density: clamp(.75, var(--vitron-density), 1.25);
+  min-height: 24px;
+  transition: transform var(--vitron-motion) ease;
   cursor: pointer;
   font-family: inherit;
   font-weight: 600;
@@ -15,33 +17,33 @@
   }
 
   &.vui-button-size--xs {
-    padding: var(--vitron-offset-xs-s) var(--vitron-offset-xs);
-    font-size: 10px;
+    padding: calc(var(--vitron-offset-xs-s) * var(--_density)) var(--vitron-offset-xs);
+    font-size: var(--vitron-font-size-xs);
   }
 
   &.vui-button-size--sm {
-    padding: var(--vitron-offset-xs) var(--vitron-offset-xs-l);
-    font-size: 12px;
+    padding: calc(var(--vitron-offset-xs) * var(--_density)) var(--vitron-offset-xs-l);
+    font-size: var(--vitron-font-size-sm);
   }
 
   &.vui-button-size--md {
-    padding: var(--vitron-offset-xs-l) var(--vitron-offset-sm-l);
-    font-size: 14px;
+    padding: calc(var(--vitron-offset-xs-l) * var(--_density)) var(--vitron-offset-sm-l);
+    font-size: var(--vitron-font-size-md);
   }
 
   &.vui-button-size--lg {
-    padding: var(--vitron-offset-sm-s) var(--vitron-offset-md-s);
-    font-size: 16px;
+    padding: calc(var(--vitron-offset-sm-s) * var(--_density)) var(--vitron-offset-md-s);
+    font-size: var(--vitron-font-size-lg);
   }
 
   &.vui-button-size--xl {
-    padding: var(--vitron-offset-sm) var(--vitron-offset-md-l);
-    font-size: 18px;
+    padding: calc(var(--vitron-offset-sm) * var(--_density)) var(--vitron-offset-md-l);
+    font-size: var(--vitron-font-size-xl);
   }
 
   &.vui-button-size--2xl {
-    padding: var(--vitron-offset-sm-l) var(--vitron-offset-lg);
-    font-size: 20px;
+    padding: calc(var(--vitron-offset-sm-l) * var(--_density)) var(--vitron-offset-lg);
+    font-size: var(--vitron-font-size-2xl);
   }
 
   &.vui-button-color--primary {
@@ -57,6 +59,10 @@
       &:hover { transform: translateY(-1px); }
       &:active { transform: scale(0.98); }
     }
+  }
+
+  &:not(.solid) {
+    --_button-edge: inset 0 0 0 1px var(--_vitron-edge);
   }
 
   &:focus-visible {

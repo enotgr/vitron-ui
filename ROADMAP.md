@@ -65,10 +65,12 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.4.0 · Design tokens and visual regression
 
-- [ ] Define public tokens for surfaces, foregrounds, semantic colors, typography, spacing, radii, shadows, motion, density and glass. Preserve `$accent` and `--vitron-accent`, with aliases and migration notes for renamed tokens.
-- [ ] Establish common size and state conventions. Add Storybook stories for every exported visual component. Cover default, hover, focus, active, disabled, readonly, loading and invalid states as applicable.
-- [ ] Review screenshots for both themes, default and custom accents, bright and dark backgrounds, mobile widths, zoom up to 400%, forced colors and reduced motion.
-- [ ] Target WCAG 2.2 AA for supported configurations. Check [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Document safe choices and overrides for arbitrary photos and custom colors.
+[Review scope and remaining manual checks](./ACCESSIBILITY.md#visual-review-in-040)
+
+- [x] Define public tokens for surfaces, foregrounds, semantic colors, typography, spacing, radii, shadows, motion, density and glass. Preserve `$accent` and `--vitron-accent`, with aliases and migration notes for renamed tokens.
+- [x] Establish common size and state conventions. Add Storybook stories for every exported visual component. Cover default, hover, focus, active, disabled, readonly, loading and invalid states as applicable.
+- [x] Review screenshots for both themes, default and custom accents, bright and dark backgrounds, mobile widths, zoom up to 400%, forced colors and reduced motion.
+- [x] Target WCAG 2.2 AA for supported configurations. Check [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Document safe choices and overrides for arbitrary photos and custom colors.
 
 ### 0.5.0 · Compatibility and API review
 

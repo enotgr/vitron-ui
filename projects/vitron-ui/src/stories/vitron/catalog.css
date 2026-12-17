@@ -1,0 +1,39 @@
+.catalog {
+  --canvas: #edf1f5;
+  --light: #b7d5cd;
+  --warm: #e9c8ad;
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 56px);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--vitron-text-primary);
+  background: radial-gradient(ellipse at 25% 25%, var(--light), transparent 52%),
+    linear-gradient(125deg, transparent 50%, var(--warm) 50% 64%, transparent 64%),
+    var(--canvas);
+}
+
+.catalog.vui-dark {
+  --canvas: #191919;
+  --light: #33504b;
+  --warm: #513627;
+}
+
+.catalog > section {
+  display: grid;
+  width: min(100%, 32rem);
+  min-width: 0;
+  gap: 24px;
+}
+
+.catalog > .inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.catalog label:has(> .vui-field) { display: grid; gap: 8px; }
+.catalog article { padding: 24px; }
+.catalog h2 { margin: 0; }
