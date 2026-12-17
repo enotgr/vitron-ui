@@ -4,7 +4,7 @@ dialog {
   max-height: calc(100dvh - 2rem);
   padding: var(--vitron-offset-sm-l);
   color: var(--vitron-text-primary);
-  background: var(--vitron-dialog-background, rgb(23 30 45 / 92%));
+  background: var(--_vitron-fill, var(--vitron-dialog-background, #181818));
   border: 1px solid var(--vitron-stroke);
   border-radius: var(--vitron-border-radius);
   box-shadow: 0 16px 64px rgb(0 0 0 / 25%);
@@ -12,7 +12,7 @@ dialog {
 
   &::backdrop {
     background: rgb(0 0 0 / 42%);
-    backdrop-filter: blur(var(--vitron-blur));
+    backdrop-filter: var(--_vitron-filter, blur(var(--vitron-blur)));
   }
 }
 
@@ -35,7 +35,7 @@ button {
   height: 2.5rem;
   border: none;
   border-radius: 50%;
-  background: var(--vitron-overlay-color);
+  background: var(--_vitron-fill, var(--vitron-overlay-color));
   color: inherit;
   cursor: pointer;
   display: grid;

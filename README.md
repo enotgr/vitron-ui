@@ -7,7 +7,7 @@
 Run `npm run demo` from the workspace root after installing dependencies.
 The sign-in example uses local demo values and never sends credentials. Scroll down or click **Sign In** to see the component gallery.
 Choose **Accent** to preview a custom color. The reset button restores the default blue.
-Toggle **Refraction** to compare the same photo with and without glass distortion.
+Use **Surface** to compare Liquid, Glass, Translucent and Solid on the same photo.
 Switch between **Light mode** and **Dark mode** to compare the controls.
 
 Click **Sync files** to watch the indeterminate progress bar and two spinners for three seconds. The bar then settles at 100%. With reduced motion enabled the moving bar becomes a static stripe pattern. The sign-in form uses the live backdrop filter.
@@ -32,6 +32,32 @@ Add the theme to your application's global `src/styles.scss`:
 ```scss
 @use '@enotgr/vitron-ui/theme.scss';
 ```
+
+## Rendering modes in 0.3.0
+
+Set `data-vui-mode="glass"` on `<html>` for an application default. To scope a mode to a component or subtree, import `VuiMode` and use the standalone directive. The closest scope wins. Bind a `VuiRenderMode | null` to change it at runtime, with `null` restoring inheritance.
+
+```html
+<main vuiMode="liquid">
+  <vui-card>
+    <section vuiMode="translucent">
+      <vui-input label="Project name" />
+      <vui-button vuiMode="solid">Save</vui-button>
+    </section>
+  </vui-card>
+</main>
+```
+
+| Mode | Result |
+| --- | --- |
+| `liquid` (default) | Blur and SVG displacement on cards, buttons and inputs where supported |
+| `glass` | Blur without displacement |
+| `translucent` | Tinted surfaces without backdrop filters |
+| `solid` | Opaque surfaces without backdrop filters |
+
+Render `<vui-glass-filter />` once for liquid mode. Without that filter the default falls back to blur. Without backdrop-filter support, liquid and glass use an opaque fill. Browser support for SVG displacement varies even when the syntax is accepted. For dense forms, try translucent or solid. Check text contrast on your actual background.
+
+The existing `--vitron-refraction` override only affects liquid mode. Use a valid filter function such as `saturate(1)` to neutralize displacement. A button with `[liquid]="false"` stays opaque in any scope. `variant="solid"` still controls the action's accent color independently.
 
 ## Accent color
 
@@ -166,7 +192,7 @@ Dismissal returns an empty string.
 
 Import `VuiTabs` and `VuiTab`. Give each group a unique `groupId` and an accessible
 `label`. Bind `[(selectedIndex)]` to track the zero-based selection. Arrow keys,
-Home and End skip disabled tabs. Inactive panels stay mounted to preserve form values.
+Home and End skip disabled tabs. Panels mount eagerly by default. Set `lazy` on `<vui-tabs>` to create each panel’s content on first activation. Visited panels stay mounted so unsaved values survive tab switches. This delays child initialization and keeps visited components alive.
 
 ```html
 <vui-tabs groupId="account" label="Account">

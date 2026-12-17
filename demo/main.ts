@@ -4,7 +4,7 @@ import { Component, signal, viewChild } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { ReactiveFormsModule, FormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import {
-  VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio, VuiTextarea,
+  VuiMode, type VuiRenderMode, VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio, VuiTextarea,
   VuiSelect, VuiSpinner, VuiAlert, VuiDialog, VuiTabs, VuiTab, VuiAccordion,
   VuiAccordionItem, VuiProgress, VuiBadge, VuiSwitch
 } from 'vitron-ui';
@@ -12,7 +12,7 @@ import {
 @Component({
   selector: 'demo-root',
   imports: [
-    ReactiveFormsModule, FormsModule, VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio,
+    ReactiveFormsModule, FormsModule, VuiMode, VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio,
     VuiTextarea, VuiSelect, VuiSpinner, VuiAlert, VuiDialog, VuiTabs, VuiTab, VuiAccordion,
     VuiAccordionItem, VuiProgress, VuiBadge, VuiSwitch
   ],
@@ -26,7 +26,7 @@ class Preview {
   readonly defaultAccent = '#2453d4';
   readonly accent = signal(this.defaultAccent);
   dark = signal(true);
-  distortion = signal(true);
+  mode: VuiRenderMode = 'liquid';
   readonly syncing = signal(false);
   readonly uploaded = signal(65);
   saving = signal(false);

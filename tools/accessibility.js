@@ -17,6 +17,72 @@ async function scan(page, state) {
   assert.deepEqual(failures, []);
 }
 
+async function rendering(page) {
+  const modes = page.getByRole('combobox', { name: 'Surface' });
+  const title = page.getByLabel('Project name');
+  await title.fill('Keep this draft');
+  for (const mode of ['glass', 'translucent', 'solid', 'liquid']) {
+    await modes.selectOption(mode);
+    await page.locator('main[data-vui-mode="' + mode + '"]').waitFor();
+    // WebKit can cache a hidden subtree's old computed style. Open each
+    // previously hidden surface to check its actual painted state as well.
+    const flat = mode === 'solid' || mode === 'translucent';
+    if (flat) {
+      await page.getByRole('tab', { name: 'History' }).press('Enter');
+      await page.getByRole('button', { name: 'Save', exact: true }).press('Enter');
+      await page.getByRole('dialog').waitFor();
+    }
+    const state = await page.evaluate(() => {
+      const style = (q, pseudo) => getComputedStyle(document.querySelector(q), pseudo);
+      const hasFilter = value => value && value !== 'none';
+      const active = [...document.querySelectorAll('main, main *')].filter(el =>
+        el.getClientRects().length && hasFilter(getComputedStyle(el).backdropFilter)).map(el => el.nodeName);
+      return {
+        active,
+        picker: style('.vui-select', '::picker(select)').backdropFilter || 'none',
+        dialog: style('dialog', '::backdrop').backdropFilter || 'none',
+        photo: style('.gallery vui-card', '::before').filter,
+        live: style('.login .vitron-glass-filter').backdropFilter || 'none',
+        panel: style('.login .vitron-glass-overlay').backgroundColor,
+        blur: CSS.supports('backdrop-filter', 'blur(1px)'),
+        svg: CSS.supports('backdrop-filter', 'url(#glass-distortion)'),
+      };
+    });
+    if (flat) {
+      assert.deepEqual(state.active, []);
+      assert.deepEqual([state.picker, state.dialog, state.photo], ['none', 'none', 'none']);
+      assert.equal(state.panel.startsWith('rgba('), mode === 'translucent');
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({ state: 'hidden' });
+      await page.getByRole('tab', { name: 'Overview' }).press('Enter');
+      assert(await page.locator('details').evaluateAll(items => items.length > 0 &&
+        items.every(item => getComputedStyle(item).backdropFilter === 'none')));
+    } else if (state.blur) {
+      assert.match(state.live, /blur/);
+      assert.equal(state.live.includes('glass-distortion'), mode === 'liquid' && state.svg);
+      assert.equal(state.photo.includes('glass-distortion'), mode === 'liquid');
+    }
+    assert.equal(await title.inputValue(), 'Keep this draft');
+  }
+  const select = page.locator('.invite-card select');
+  await select.selectOption('Viewer');
+  assert.equal(await select.inputValue(), 'Viewer');
+  await select.selectOption('Editor');
+  // Exercise the stylesheet fallback even on engines with native blur.
+  const fallback = await page.evaluate(() => {
+    const sheet = Array.from(document.querySelectorAll('style')).find(el =>
+      el.textContent.includes('@supports not (backdrop-filter: blur(1px))'));
+    if (!sheet) throw Error('Missing backdrop fallback in global theme');
+    sheet.textContent = sheet.textContent.replace('@supports not (backdrop-filter: blur(1px))',
+      '@supports not (unsupported-property: blur(1px))');
+    return getComputedStyle(document.querySelector('.login .vitron-glass-overlay')).backgroundColor;
+  });
+  assert.equal(fallback, 'rgb(28, 28, 28)');
+  await page.locator('#glass-distortion').evaluate(el => el.remove());
+  assert(!await page.locator('.login .vitron-glass-filter').first().evaluate(el =>
+    getComputedStyle(el).backdropFilter?.includes('glass-distortion')));
+}
+
 async function interactions(page) {
   const invite = page.getByRole('region', { name: 'Invite a teammate' });
   const email = invite.getByRole('textbox', { name: 'Work email' });
@@ -123,6 +189,7 @@ module.exports = async function accessibility(file) {
       await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
       await scan(page, 'dark theme');
       await interactions(page);
+      await rendering(page);
       assert.deepEqual(errors, []);
     } finally {
       await browser.close();

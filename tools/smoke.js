@@ -194,7 +194,7 @@ module.exports = async function smoke(file, version) {
     await page.getByRole('button', { name: 'Light mode' }).click();
     await testControls(page);
     await page.getByRole('button', { name: 'Dark mode' }).click();
-    await page.getByRole('switch', { name: 'Refraction' }).click();
+    await page.getByRole('combobox', { name: 'Surface' }).selectOption('glass');
     await testControls(page);
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
     await testControls(page);

@@ -22,7 +22,7 @@ function inlinePreview(app, output) {
 }
 
 // Build the same demo in an isolated workspace, without local TypeScript path mappings.
-module.exports = function buildConsumer(archive, version, output) {
+module.exports = function buildConsumer(archive, version, output, entry = 'demo/main.ts') {
   const app = fs.mkdtempSync(path.join(os.tmpdir(), 'vitron-consumer-'));
   const dest = file => path.join(app, file);
   const run = (cmd, args) => execFileSync(cmd, args, { cwd: app, stdio: 'inherit' });
@@ -39,7 +39,7 @@ module.exports = function buildConsumer(archive, version, output) {
     assert.equal(pkg.version, version);
     assert.equal(pkg.exports['./theme.scss'].sass, './theme.scss');
     for (const file of ['index.html', 'preview.html', 'facade.jpg']) fs.copyFileSync('demo/' + file, dest(file));
-    const main = fs.readFileSync('demo/main.ts', 'utf8')
+    const main = fs.readFileSync(entry, 'utf8')
       .replace('../projects/vitron-ui/package.json', '@enotgr/vitron-ui/package.json')
       .replace("from 'vitron-ui'", "from '@enotgr/vitron-ui'");
     const styles = fs.readFileSync('demo/styles.scss', 'utf8')

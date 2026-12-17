@@ -16,8 +16,11 @@
   z-index: 1;
   // Sample the backdrop directly so the displacement map never moves the
   // already clipped outline or the highlights of the current control.
-  backdrop-filter: blur(var(--vitron-blur));
-  backdrop-filter: blur(var(--vitron-blur)) var(--vitron-refraction, url(#glass-distortion)) saturate(112%) blur(.7px);
+  backdrop-filter: var(--_vitron-filter, blur(var(--vitron-blur)));
+  @supports (backdrop-filter: url(#glass-distortion)) {
+    --_refraction: var(--_vitron-displacement, var(--vitron-refraction, var(--_vitron-svg, saturate(1))));
+    backdrop-filter: var(--_vitron-filter, blur(var(--vitron-blur)) var(--_refraction) saturate(112%) blur(.7px));
+  }
 
   &.non-liquid {
     backdrop-filter: none;
@@ -27,7 +30,7 @@
 
 .vitron-glass-overlay {
   z-index: 2;
-  background: var(--vitron-overlay-color);
+  background: var(--_vitron-button-fill, var(--_vitron-fill, var(--vitron-overlay-color)));
 }
 
 .vitron-glass-specular {

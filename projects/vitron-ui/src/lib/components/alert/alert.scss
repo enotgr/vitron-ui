@@ -8,8 +8,8 @@
   border: 1px solid var(--vitron-stroke);
   border-inline-start: 4px solid var(--marker-color);
   border-radius: var(--vitron-border-radius);
-  background: var(--vitron-overlay-color);
-  backdrop-filter: blur(var(--vitron-blur));
+  background: var(--_vitron-fill, var(--vitron-overlay-color));
+  backdrop-filter: var(--_vitron-filter, blur(var(--vitron-blur)));
   line-height: 1.5;
 }
 

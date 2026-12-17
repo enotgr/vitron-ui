@@ -1,5 +1,5 @@
 <vui-glass-filter />
-<main [class.flat]="!distortion()" [style.--vitron-accent]="accent()">
+<main [vuiMode]="mode" [style.--vitron-accent]="accent()">
   <div class="hero vui-dark">
     <vui-card class="login">
       <div class="login-content">
@@ -29,7 +29,14 @@
             </svg>
           </button>
         </div>
-        <vui-switch label="Refraction" [(checked)]="distortion" />
+        <label class="surface-mode">Surface
+          <select vuiSelect [(ngModel)]="mode">
+            <option value="liquid">Liquid</option>
+            <option value="glass">Glass</option>
+            <option value="translucent">Translucent</option>
+            <option value="solid">Solid</option>
+          </select>
+        </label>
         <vui-button size="sm" (click)="dark.set(!dark())">{{ dark() ? 'Light mode' : 'Dark mode' }}</vui-button>
       </div>
     </header>
@@ -72,7 +79,7 @@
         <vui-card>
           <section>
             <h2>Project details</h2>
-            <vui-tabs groupId="project" label="Project sections">
+            <vui-tabs groupId="project" lazy label="Project sections">
               <ng-template vuiTab="Overview">
                 <vui-accordion>
                   <ng-template vuiAccordionItem="What’s included?" [expanded]="true">

@@ -55,11 +55,13 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.3.0 · Rendering modes and performance
 
-- [ ] Provide global and local `liquid`, `glass`, `translucent` and `solid` modes. Keep existing defaults and document how `liquid` and `--vitron-refraction` interact with new options.
-- [ ] Require zero backdrop filters in translucent and solid modes. Verify fallback behavior without SVG displacement or backdrop filtering. Preserve a usable native select where custom picker styling is unavailable.
-- [ ] Benchmark 1, 50 and 100 controls. Record device, browser, frame times, long tasks, memory after repeated mount/unmount and compressed bundle sizes. Set budgets from repeatable baselines and block unexplained regressions.
-- [ ] Compare live glass and the isolated demo backdrop while scrolling, typing, focusing fields and running spinners. Capture frame sequences with a fixed background. Include a real phone.
-- [ ] Profile hidden tab panels and change detection. Keep form values when switching tabs. Make lazy mounting opt-in where it would change lifecycle behavior.
+[Measurements, regression limits and mobile test scope](./PERFORMANCE.md)
+
+- [x] Provide global and local `liquid`, `glass`, `translucent` and `solid` modes. Keep existing defaults and document how `liquid` and `--vitron-refraction` interact with new options.
+- [x] Require zero backdrop filters in translucent and solid modes. Verify fallback behavior without SVG displacement or backdrop filtering. Preserve a usable native select where custom picker styling is unavailable.
+- [x] Benchmark 1, 50 and 100 controls. Record device, browser, frame times, long tasks, memory after repeated mount/unmount and compressed bundle sizes. Set budgets from repeatable baselines and block unexplained regressions.
+- [x] Compare live glass and the isolated demo backdrop while scrolling, typing, focusing fields and running spinners. Capture frame sequences with a fixed background. Include a real phone.
+- [x] Profile hidden tab panels and change detection. Keep form values when switching tabs. Make lazy mounting opt-in where it would change lifecycle behavior.
 
 ### 0.4.0 · Design tokens and visual regression
 

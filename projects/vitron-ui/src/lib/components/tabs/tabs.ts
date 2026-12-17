@@ -9,6 +9,7 @@ import {
   ElementRef,
   inject,
   input,
+  linkedSignal,
   model,
   TemplateRef,
   viewChildren,
@@ -33,6 +34,7 @@ export class VuiTabs {
   readonly groupId = input.required<string>();
   readonly label = input.required<string>();
   readonly selectedIndex = model(0);
+  readonly lazy = input(false, { transform: booleanAttribute });
 
   protected readonly tabs = contentChildren(VuiTab);
   private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
@@ -42,6 +44,16 @@ export class VuiTabs {
   protected readonly active = computed(() => {
     const index = this.selectedIndex();
     return this.enabled().includes(index) ? index : this.enabled()[0] ?? -1;
+  });
+
+  // Keep the panel and ARIA relationship stable. Once visited, the template
+  // stays mounted until its tab is removed, preserving forms and child state.
+  protected readonly mounted = linkedSignal<{ tabs: readonly VuiTab[]; active: number; lazy: boolean }, Set<VuiTab>>({
+    source: () => ({ tabs: this.tabs(), active: this.active(), lazy: this.lazy() }),
+    computation: ({ tabs, active, lazy }, previous): Set<VuiTab> => {
+      const seen = previous?.value;
+      return new Set(tabs.filter((tab, i) => !lazy || i === active || seen?.has(tab)));
+    },
   });
 
   protected navigate(event: KeyboardEvent, index: number): void {

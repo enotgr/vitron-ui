@@ -2,6 +2,8 @@
  * Public API Surface of vitron-ui
  */
 
+export { VuiMode, type VuiRenderMode } from './lib/mode';
+
 // components
 export { VuiGlassFilter } from './lib/components/glass-filter';
 

@@ -77,6 +77,43 @@ $accent: #2453d4 !default;
   --vitron-border-width: 2px;
 }
 
+// "initial" removes the inherited override, so the consuming component can
+// resolve blur, color and refraction against its own theme and local tokens.
+:root, [data-vui-mode='liquid'], [data-vui-mode='glass'] {
+  --_vitron-filter: initial;
+  --_vitron-displacement: initial;
+  --_vitron-solid: initial;
+}
+
+:root:has(#glass-distortion) {
+  --_vitron-svg: url(#glass-distortion);
+}
+
+[data-vui-mode='glass'] {
+  --_vitron-displacement: saturate(1);
+}
+
+[data-vui-mode='translucent'], [data-vui-mode='solid'] {
+  --_vitron-filter: none;
+  --_vitron-solid: initial;
+}
+
+[data-vui-mode='solid'] {
+  --_vitron-solid: var(--_vitron-empty,);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root, [data-vui-mode='liquid'], [data-vui-mode='glass'] {
+    --_vitron-solid: var(--_vitron-empty,);
+  }
+}
+
+// An empty prefix enables an opaque fill. An unset prefix invalidates the
+// private fill and var() falls back to the original component color.
+:where(:root, .vui-light, .vui-dark, [data-vui-mode]) {
+  --_vitron-fill: var(--_vitron-solid) var(--vitron-non-glass-bg);
+}
+
 // Resolve contrast at the component, where a local accent override is visible.
 :where(vui-button, vui-tabs, vui-checkbox, vui-radio, vui-switch, vui-alert, vui-badge) {
   --_vitron-on-accent: var(--vitron-on-accent, var(--vitron-white));
@@ -144,9 +181,9 @@ $accent: #2453d4 !default;
   font: inherit;
   line-height: 1.5;
   color: var(--vitron-text-primary);
-  background-color: var(--vitron-control);
+  background-color: var(--_vitron-fill, var(--vitron-control));
   color-scheme: var(--vitron-scheme);
-  backdrop-filter: blur(var(--vitron-blur));
+  backdrop-filter: var(--_vitron-filter, blur(var(--vitron-blur)));
   border: 1px solid var(--vitron-stroke);
   border-radius: var(--vitron-border-radius);
 
@@ -235,8 +272,8 @@ $accent: #2453d4 !default;
           border: 1px solid var(--vitron-stroke);
           border-radius: var(--vitron-border-radius);
           color: var(--vitron-text-primary);
-          background: var(--vitron-picker);
-          backdrop-filter: blur(20px) saturate(112%);
+          background: var(--_vitron-fill, var(--vitron-picker));
+          backdrop-filter: var(--_vitron-filter, blur(20px) saturate(112%));
           box-shadow: inset 0 1px var(--vitron-highlight), 0 10px 28px rgb(0 0 0 / 23%);
           font: inherit;
           overflow: auto;

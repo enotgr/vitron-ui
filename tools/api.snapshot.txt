@@ -2,6 +2,14 @@ import * as _angular_core from '@angular/core';
 import { ElementRef, ChangeDetectorRef, TemplateRef } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
 
+type VuiRenderMode = 'liquid' | 'glass' | 'translucent' | 'solid';
+/** Scope rendering to a subtree. Null restores inheritance. */
+declare class VuiMode {
+    readonly mode: _angular_core.InputSignal<VuiRenderMode | null>;
+    static ɵfac: _angular_core.ɵɵFactoryDeclaration<VuiMode, never>;
+    static ɵdir: _angular_core.ɵɵDirectiveDeclaration<VuiMode, "[vuiMode]", never, { "mode": { "alias": "vuiMode"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>;
+}
+
 declare class VuiGlassFilter {
     static ɵfac: _angular_core.ɵɵFactoryDeclaration<VuiGlassFilter, never>;
     static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiGlassFilter, "vui-glass-filter", never, {}, {}, never, never, true, never>;
@@ -179,13 +187,15 @@ declare class VuiTabs {
     readonly groupId: _angular_core.InputSignal<string>;
     readonly label: _angular_core.InputSignal<string>;
     readonly selectedIndex: _angular_core.ModelSignal<number>;
+    readonly lazy: _angular_core.InputSignalWithTransform<boolean, unknown>;
     protected readonly tabs: _angular_core.Signal<readonly VuiTab[]>;
     private readonly buttons;
     private readonly enabled;
     protected readonly active: _angular_core.Signal<number>;
+    protected readonly mounted: _angular_core.WritableSignal<Set<VuiTab>>;
     protected navigate(event: KeyboardEvent, index: number): void;
     static ɵfac: _angular_core.ɵɵFactoryDeclaration<VuiTabs, never>;
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiTabs, "vui-tabs", never, { "groupId": { "alias": "groupId"; "required": true; "isSignal": true; }; "label": { "alias": "label"; "required": true; "isSignal": true; }; "selectedIndex": { "alias": "selectedIndex"; "required": false; "isSignal": true; }; }, { "selectedIndex": "selectedIndexChange"; }, ["tabs"], never, true, never>;
+    static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiTabs, "vui-tabs", never, { "groupId": { "alias": "groupId"; "required": true; "isSignal": true; }; "label": { "alias": "label"; "required": true; "isSignal": true; }; "selectedIndex": { "alias": "selectedIndex"; "required": false; "isSignal": true; }; "lazy": { "alias": "lazy"; "required": false; "isSignal": true; }; }, { "selectedIndex": "selectedIndexChange"; }, ["tabs"], never, true, never>;
 }
 
 declare class VuiAccordionItem {
@@ -236,5 +246,5 @@ declare class VuiBadge {
     static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiBadge, "vui-badge", never, { "tone": { "alias": "tone"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, never>;
 }
 
-export { VuiAccordion, VuiAccordionItem, VuiAlert, VuiBadge, VuiButton, VuiCard, VuiCheckbox, VuiDialog, VuiGlassFilter, VuiInput, VuiProgress, VuiRadio, VuiSelect, VuiSpinner, VuiSwitch, VuiTab, VuiTabs, VuiTextarea };
-export type { VuiInputValue };
+export { VuiAccordion, VuiAccordionItem, VuiAlert, VuiBadge, VuiButton, VuiCard, VuiCheckbox, VuiDialog, VuiGlassFilter, VuiInput, VuiMode, VuiProgress, VuiRadio, VuiSelect, VuiSpinner, VuiSwitch, VuiTab, VuiTabs, VuiTextarea };
+export type { VuiInputValue, VuiRenderMode };

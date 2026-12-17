@@ -5,7 +5,7 @@ import { VuiTab, VuiTabs } from './tabs';
 @Component({
   imports: [VuiTabs, VuiTab],
   template: `
-    <vui-tabs groupId="profile" label="Profile" [(selectedIndex)]="selected">
+    <vui-tabs groupId="profile" label="Profile" [lazy]="lazy" [(selectedIndex)]="selected">
       <ng-template vuiTab="Details" [disabled]="locked"><input /></ng-template>
       <ng-template vuiTab="Private" disabled>Private</ng-template>
       <ng-template vuiTab="History">History</ng-template>
@@ -15,6 +15,7 @@ import { VuiTab, VuiTabs } from './tabs';
 class Profile {
   selected = 0;
   locked = false;
+  lazy = false;
 }
 
 describe('VuiTabs', () => {
@@ -30,6 +31,27 @@ describe('VuiTabs', () => {
     }
     return { fixture, buttons, panels, press };
   }
+
+  it('keeps the eager default and mounts lazy panels only once on first activation', () => {
+    expect(setup().panels[2].textContent).toContain('History');
+    const fixture = TestBed.createComponent(Profile);
+    const host = fixture.componentInstance;
+    host.lazy = true;
+    fixture.detectChanges();
+    const panels = fixture.nativeElement.querySelectorAll('[role="tabpanel"]');
+    const input = panels[0].querySelector('input');
+    input.value = 'Unsaved';
+    expect(panels[2].textContent).toBe('');
+    host.selected = 2;
+    fixture.detectChanges();
+    expect(panels[2].textContent).toContain('History');
+    expect(panels[1].textContent).toBe('');
+    host.selected = 0;
+    fixture.detectChanges();
+    expect(panels[0].querySelector('input')).toBe(input);
+    expect(input.value).toBe('Unsaved');
+    expect(panels[2].textContent).toContain('History');
+  });
 
   it('links tabs and panels, notifies the parent and preserves field state', () => {
     const { buttons, panels, fixture } = setup();

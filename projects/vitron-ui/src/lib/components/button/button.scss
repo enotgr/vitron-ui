@@ -5,11 +5,12 @@
   cursor: pointer;
   font-family: inherit;
   font-weight: 600;
+  --_vitron-button-fill: initial;
   --vitron-overlay-color: var(--vitron-control);
   box-shadow: inset 0 0 0 1px var(--vitron-stroke);
 
   &.solid:enabled {
-    --vitron-overlay-color: var(--vitron-accent);
+    --_vitron-button-fill: var(--vitron-accent);
     color: var(--_vitron-on-accent);
   }
 

@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const { version } = require('../projects/vitron-ui/package.json');
 const buildConsumer = require('./consumer');
 const smoke = require('./smoke');
+const frames = require('./frames');
+const { gzipSync } = require('node:zlib');
 const accessibility = require('./accessibility');
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
@@ -23,6 +25,11 @@ async function verify() {
   for (const project of ['vitron-ui', 'demo', 'sandbox']) ng('build', project);
   assert(fs.readFileSync('tools/api.snapshot.txt').equals(fs.readFileSync('dist/vitron-ui/index.d.ts')),
     'Review the declaration diff and update tools/api.snapshot.txt with migration notes.');
+  for (const [file, budget] of [['fesm2022/enotgr-vitron-ui.mjs', 14500], ['theme.scss', 2700]]) {
+    const bytes = gzipSync(fs.readFileSync('dist/vitron-ui/' + file), { level: 9 }).length;
+    console.log('Gzip bytes', file, bytes, 'limit', budget);
+    assert(bytes <= budget, 'Review the size regression and update PERFORMANCE.md before raising the budget');
+  }
   const [pkg] = JSON.parse(execFileSync('npm',
     ['pack', './dist/vitron-ui', '--json', '--pack-destination', 'dist/releases']));
   assert.equal(pkg.name, '@enotgr/vitron-ui');
@@ -32,6 +39,7 @@ async function verify() {
   buildConsumer(archive, version, demo);
   await smoke(demo, version);
   await accessibility(demo);
+  await frames(demo, dir);
   assert.equal('sha512-' + sha(archive), pkg.integrity);
   console.log('Review', demo, 'before publishing', archive);
   if (!clean || git('status', '--porcelain') || git('rev-parse', 'HEAD') !== commit) {

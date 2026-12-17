@@ -22,6 +22,8 @@
     [attr.aria-labelledby]="groupId() + '-tab-' + i"
     [hidden]="active() !== i"
   >
-    <ng-container [ngTemplateOutlet]="tab.template" />
+    @if (mounted().has(tab)) {
+      <ng-container [ngTemplateOutlet]="tab.template" />
+    }
   </div>
 }
