@@ -135,6 +135,16 @@
     color: var(--vitron-text-primary);
   }
 
+  input[type="number"] {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
   &:has(input:disabled) {
     &::after { border-style: dashed; }
 

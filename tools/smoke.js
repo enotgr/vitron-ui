@@ -96,6 +96,17 @@ async function testFormEvents(page) {
     assert.deepEqual(await results.allInnerTexts(), [number, title, schedule]);
   };
   await state('3 · number · Edits 0', 'On blur · Alex', 'daily · Changes 0');
+  assert.equal(await seats.evaluate(el => el.type), 'number');
+  assert.equal(await seats.evaluate(el => getComputedStyle(el).appearance), 'textfield');
+  const box = await seats.boundingBox();
+  // The upper half of the native stepper used to increment the number here.
+  await seats.click({ position: { x: box.width - 23, y: box.height / 2 - 5 } });
+  assert.equal(await seats.inputValue(), '3');
+  await seats.press('ArrowUp');
+  assert.equal(await seats.inputValue(), '4');
+  await seats.press('ArrowDown');
+  assert.equal(await seats.inputValue(), '3');
+  await examples.getByRole('button', { name: 'Reset examples' }).click();
   await seats.fill('0');
   await state('0 · number · Edits 1', 'On blur · Alex', 'daily · Changes 0');
   await seats.fill('');

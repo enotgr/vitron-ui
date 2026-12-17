@@ -8,6 +8,7 @@
 - **Breaking**. Radio `(change)` now receives a DOM event. Use `(valueChange)` for the selected string.
 - Separate native DOM bindings from Angular output names, preserve direct subscriptions and deduplicate label activation.
 - Emit typed edits from VuiInput, buffer composition and support bare boolean attributes on form controls.
+- Hide native number steppers in VuiInput while keeping keyboard increments.
 - Add a Form events demo and regression coverage for reactive forms and ngModel.
 
 ## 0.0.87
