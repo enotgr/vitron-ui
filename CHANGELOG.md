@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.87
+
+- Animate indeterminate progress with a transform in both directions. Keep the reduced-motion fallback.
+- Show indeterminate progress during Sync files in the demo, then report 100%.
+- Test direct subscriptions, native bubbling and form updates. Duplicate template notifications from native event and output name collisions remain open for 0.1.0.
+
 ## 0.0.86
 
 - Fixed static IDs on VuiInput, VuiCheckbox and VuiRadio. Internal and external labels now target the native field.

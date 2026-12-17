@@ -95,7 +95,7 @@
         <vui-card>
           <section class="feedback">
             <h2>Activity</h2>
-            <vui-progress label="File upload" [value]="uploaded()" />
+            <vui-progress label="File upload" [value]="syncing() ? null : uploaded()" />
             <div class="row">
               <vui-button [loading]="syncing()" (click)="syncFiles()">Sync files</vui-button>
               <span class="spin" role="status">

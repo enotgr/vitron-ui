@@ -10,7 +10,7 @@ Choose **Accent** to preview a custom color. The reset button restores the defau
 Toggle **Refraction** to compare the same photo with and without glass distortion.
 Switch between **Light mode** and **Dark mode** to compare the controls.
 
-Click **Sync files** to run the two spinners for three seconds. The sign-in form uses the live backdrop filter.
+Click **Sync files** to watch the indeterminate progress bar and two spinners for three seconds. The bar then settles at 100%. With reduced motion enabled the moving bar becomes a static stripe pattern. The sign-in form uses the live backdrop filter.
 The gallery applies the same displacement map to the background photo to keep animated controls out of the sampled image.
 
 Gallery photo by [Ars M on Unsplash](https://unsplash.com/photos/looking-up-at-a-modern-glass-skyscraper-against-blue-sky-slEuTClvGdw).

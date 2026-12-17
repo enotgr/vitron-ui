@@ -28,11 +28,16 @@
 
 .indeterminate {
   width: 40%;
+  // Travel the remaining 60% of the track in units of the 40% fill.
+  --_vui-travel: 150%;
+
   animation: vui-slide 1.3s ease-in-out infinite alternate;
+
+  &:dir(rtl) { --_vui-travel: -150%; }
 }
 
 @keyframes vui-slide {
-  to { margin-inline-start: 60%; }
+  to { transform: translateX(var(--_vui-travel)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

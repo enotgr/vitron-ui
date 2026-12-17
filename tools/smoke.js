@@ -29,6 +29,42 @@ async function testControls(page) {
   await notify.press('Space');
 }
 
+async function testProgress(page) {
+  const sync = page.getByRole('button', { name: 'Sync files' });
+  const track = page.getByRole('progressbar', { name: 'File upload' });
+  const moving = track.locator('.indeterminate');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await sync.click();
+  await moving.waitFor();
+  assert.equal(await track.getAttribute('aria-valuenow'), null);
+  for (const dir of ['ltr', 'rtl']) {
+    const result = await moving.evaluate((fill, direction) => {
+      const bar = fill.parentElement;
+      bar.dir = direction;
+      const animation = fill.getAnimations()[0];
+      animation.pause();
+      const duration = animation.effect.getComputedTiming().duration;
+      const bounds = bar.getBoundingClientRect();
+      const positions = [0, duration / 2, duration].map(time => {
+        animation.currentTime = time;
+        const rect = fill.getBoundingClientRect();
+        return (rect.left - bounds.left) / bounds.width;
+      });
+      return positions;
+    }, dir);
+    const expected = dir === 'ltr' ? [0, 0.3, 0.6] : [0.6, 0.3, 0];
+    assert(result.every((position, i) => Math.abs(position - expected[i]) < 0.01),
+      'Incorrect progress position ' + dir + ': ' + result);
+  }
+  await track.evaluate(el => el.removeAttribute('dir'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert(await moving.evaluate(el => el.getAnimations().length === 0 &&
+    el.offsetWidth === el.parentElement.offsetWidth));
+  await page.locator('.feedback [aria-valuenow="100"]').waitFor();
+  assert.equal(await moving.count(), 0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+}
+
 module.exports = async function smoke(file, version) {
   const browser = await chromium.launch(process.env.CHROME_BIN
     ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
@@ -59,6 +95,7 @@ module.exports = async function smoke(file, version) {
       }), 'Missing keyboard focus ring on ' + id);
     }
     await page.getByRole('button', { name: 'Sign In' }).click();
+    await testProgress(page);
     await testControls(page);
     await page.getByRole('button', { name: 'Light mode' }).click();
     await testControls(page);

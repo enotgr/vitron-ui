@@ -37,7 +37,6 @@ class Preview {
   syncFiles() {
     if (this.syncing()) return;
     this.syncing.set(true);
-    this.uploaded.set(65);
     setTimeout(() => {
       this.uploaded.set(100);
       this.syncing.set(false);

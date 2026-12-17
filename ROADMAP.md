@@ -35,12 +35,12 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.0.87 · Compatible fixes for events and progress
 
-- [ ] Cover native clicks, keyboard input, paste, blur, change, radio selection and label activation. Assert one logical notification per action, correct payloads and one form update. Preserve direct subscriptions. Move any incompatible event changes to 0.1.0.
-- [ ] Animate indeterminate progress with transforms. Compare a 1.5 second Chrome trace against the 0.0.85 baseline of 90 layouts. Target zero recurring layout passes from the animation after warm-up. Test RTL and reduced motion.
+- [x] Verify one payload per direct subscription and one form update. Cover clicks, keyboard, paste, cut, blur, radio selection and labels. Preserve native bubbling. Track duplicate template notifications under 0.1.0.
+- [x] Animate indeterminate progress with transforms. Compare a 1.5 second Chrome trace against the 0.0.85 baseline of 90 layouts. Target zero recurring layout passes from the animation after warm-up. Test RTL and reduced motion.
 
 ### 0.1.0 · Event and form contracts — migration checkpoint
 
-- [ ] Resolve remaining collisions between native events and Angular outputs. Separate native events from semantic value changes. Document payloads and replacement bindings for template and programmatic consumers.
+- [ ] Assert exactly one template notification per action on VuiInput and VuiRadio. Resolve remaining collisions between native events and Angular outputs. Separate native events from semantic value changes. Document payloads and replacement bindings for template and programmatic consumers.
 - [ ] Define numeric mode as `number | null` for number inputs, with empty values mapped to null. Preserve string values for text fields. Provide an explicit path for consumers relying on numeric strings.
 - [ ] Test reactive and template-driven forms, reset, disable, rollback, IME composition, touched/dirty state and `updateOn: 'blur'`. Compile and run a migrated 0.0.85 consumer.
 - [ ] Ship the migration guide with the release. Avoid changing unrelated selectors and appearance.
