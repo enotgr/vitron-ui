@@ -47,10 +47,11 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.2.0 · Accessible fields and interactions
 
-- [ ] Standardize label, hint, error, required, disabled and readonly behavior where applicable. Pass accessible names and descriptions to native controls. Merge application-provided descriptions with hint and error IDs.
-- [ ] Define when invalid state is exposed and announced. Check external validation errors and focus after a failed submit.
-- [ ] Add Playwright tests in Chromium, Firefox and WebKit plus axe checks. Cover keyboard-only navigation, focus restoration, Escape, disabled items, RTL, long labels and touch targets.
-- [ ] Test keyboard and screen-reader flows for form submission, tabs, accordion, modal and select. Record manual VoiceOver and NVDA results before 1.0.
+- [x] Standardize label, hint, error, required, disabled and readonly behavior where applicable. Pass accessible names and descriptions to native controls. Merge application-provided descriptions with hint and error IDs.
+- [x] Define when invalid state is exposed and announced. Check external validation errors and focus after a failed submit.
+- [x] Add Playwright tests in Chromium, Firefox and WebKit plus axe checks. Cover keyboard-only navigation, focus restoration, Escape, disabled items, RTL, long labels and touch targets.
+- [x] Test keyboard flows, control names and roles in the packed demo, including form submission, tabs, accordion, modal and native select interaction.
+- [ ] Record [manual VoiceOver, NVDA and contrast checks](./ACCESSIBILITY.md) before 1.0.
 
 ### 0.3.0 · Rendering modes and performance
 

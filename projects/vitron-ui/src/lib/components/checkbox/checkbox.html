@@ -2,18 +2,22 @@
   <input
     #control
     [id]="id()"
+    [required]="required()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="descriptionIds"
+    [attr.aria-invalid]="showInvalid || null"
     type="checkbox"
     [checked]="checked()"
     [disabled]="disabled() || formDisabled()"
     (change)="toggle()"
     (blur)="onTouched()"
   />
-  <label [for]="id()" (click)="$event.stopPropagation()">
-    <svg viewBox="0,0,50,50">
-      <path d="M5 30 L 20 45 L 45 5"></path>
-    </svg>
+  <label class="label" [for]="id()" (click)="$event.stopPropagation()">
+    <span class="box" aria-hidden="true">
+      <svg viewBox="0 0 50 50"><path d="M5 30 L 20 45 L 45 5"></path></svg>
+    </span>
+    {{ label() }}
   </label>
-  @if (label()) {
-    <label class="label" [for]="id()" (click)="$event.stopPropagation()">{{ label() }}</label>
-  }
 </div>
+<vui-field-messages [fieldId]="id()" [hint]="hint()" [error]="showInvalid ? error() : ''" />

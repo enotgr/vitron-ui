@@ -1,8 +1,23 @@
 # Upgrade guide
 
+## Upgrading to 0.2.0
+
+Follow the 0.1.0 changes below when upgrading from 0.0.x. Rebuild the global theme to include `--vitron-error`. Existing form value types and event bindings are unchanged.
+
+A switch ID now identifies the native input. If you used a switch ID to style the wrapper, put a class on the wrapper instead. Replace host attribute bindings such as `[attr.aria-describedby]="ids"` on Vitron fields with `[aria-describedby]="ids"` to describe the actual control.
+
+```html
+<!-- Before -->
+<vui-switch id="alerts" label="Alerts" [attr.aria-describedby]="ids" />
+<!-- After -->
+<vui-switch class="alerts-field" id="alerts" label="Alerts" [aria-describedby]="ids" />
+```
+
+If the application already displays validation feedback, keep one source of each message. Use `[invalid]="false"` to suppress built-in invalid state when managing it externally.
+
 ## Upgrading to 0.1.0
 
-The changes below apply to 0.0.85–0.0.87 applications. Test in a branch and install the exact release with `npm install @enotgr/vitron-ui@0.1.0` once published.
+The changes below apply to 0.0.85–0.0.87 applications. Test in a branch and install the exact release with `npm install @enotgr/vitron-ui@0.1.0`.
 
 ### Number fields
 

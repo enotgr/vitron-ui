@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Add hints, error messages, native ARIA bindings and focusControl() to input, checkbox, radio and switch. Connect validation feedback to Angular Forms.
+- **Migration**. Switch IDs now target the native control. See the [upgrade guide](./MIGRATION.md) for host styles and description bindings.
+- Increase label hit areas, keep checkbox activation on a single label and give the dialog close icon a localized accessible name.
+- Add a local invitation form and test the installed package with Playwright and axe in Chromium, Firefox and WebKit. See [manual checks](./ACCESSIBILITY.md).
+
 ## 0.1.0
 
 [Migration guide](./MIGRATION.md)

@@ -1,8 +1,8 @@
 import 'zone.js';
 import { version } from '../projects/vitron-ui/package.json';
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { ReactiveFormsModule, FormsModule, FormControl } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import {
   VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio, VuiTextarea,
   VuiSelect, VuiSpinner, VuiAlert, VuiDialog, VuiTabs, VuiTab, VuiAccordion,
@@ -39,6 +39,29 @@ class Preview {
   seatEdits = 0;
   digest = 'daily';
   digestEdits = 0;
+
+  readonly invitation = new FormGroup({
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    role: new FormControl('Editor', { nonNullable: true }),
+  });
+  private readonly inviteEmail = viewChild.required<VuiInput>('inviteEmail');
+  invited = false;
+
+  get emailError(): string {
+    const email = this.invitation.controls.email;
+    if (email.hasError('taken')) return 'This address already has an invitation.';
+    return email.hasError('required') ? 'Enter a work email.' : 'Enter a valid email address.';
+  }
+
+  invite(): void {
+    const email = this.invitation.controls.email;
+    if (email.value.toLowerCase() === 'taken@example.com') email.setErrors({ taken: true });
+    this.invited = this.invitation.valid;
+    if (!this.invited) {
+      this.invitation.markAllAsTouched();
+      this.inviteEmail().focusControl();
+    }
+  }
 
   resetEvents() {
     this.seats.reset(3);

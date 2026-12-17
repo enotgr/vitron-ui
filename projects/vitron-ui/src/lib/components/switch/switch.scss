@@ -1,12 +1,16 @@
 :host {
   display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
   color: var(--vitron-text-primary);
 }
 
 label {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   gap: var(--vitron-offset-xs-l);
+  align-self: flex-start;
   min-height: 2rem;
   cursor: pointer;
 

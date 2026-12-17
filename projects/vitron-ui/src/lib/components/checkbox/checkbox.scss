@@ -1,98 +1,84 @@
+:host { display: inline-block; max-width: 100%; }
+
 .vui-checkbox {
   display: inline-flex;
-  color: var(--vitron-text-primary);
   align-items: center;
+  max-width: 100%;
+  color: var(--vitron-text-primary);
+}
 
-  .label {
-    margin-inline-start: var(--vitron-offset-xs);
-    cursor: pointer;
+input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+
+  &:checked + label .box {
+    background: var(--vitron-accent);
+    border-color: var(--vitron-accent);
+    path { stroke-dashoffset: 0; }
   }
 
-  *, *:after, *:before {
-    box-sizing: border-box;
+  &:focus-visible + label .box {
+    outline: 2px solid var(--vitron-focus, var(--vitron-accent));
+    outline-offset: 3px;
   }
 
-  input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    margin: 0;
-    padding: 0;
-
-    &:checked + label svg path {
-      stroke-dashoffset: 0;
-    }
-
-    &:checked + label {
-      background: var(--vitron-accent);
-      border-color: var(--vitron-accent);
-    }
-
-    &:focus-visible + label {
-      outline: 2px solid var(--vitron-focus, var(--vitron-accent));
-      outline-offset: 3px;
-    }
-  }
-
-  input + label {
-    display: block;
-    border: var(--vitron-border-width) solid var(--vitron-text-primary);
-    height: var(--vitron-height-sm);
-    width: var(--vitron-width-sm);
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:active {
-      transform: scale(1.05);
-      border-radius: var(--vitron-border-radius);
-    }
-
-    svg {
-      pointer-events: none;
-      padding: 5%;
-
-      path {
-        fill: none;
-        stroke: var(--_vitron-on-accent);
-        stroke-width: 8px;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-dasharray: 100;
-        stroke-dashoffset: 101;
-        transition: stroke-dashoffset 250ms cubic-bezier(1,0,.37,.91);
-      }
-    }
-  }
-
-  input:disabled + label,
-  input:disabled ~ .label {
+  &:disabled + label {
     color: var(--vitron-text-secondary);
-    border-color: var(--vitron-text-secondary);
     cursor: default;
-
-    transition: none;
-    transform: none;
-
-    &:active {
-      transform: none;
-      border-radius: 6px;
-    }
-
-    svg path { transition: none; }
+    .box { border-color: currentColor; }
   }
+}
 
-  @media (forced-colors: active) {
-    // Let the platform draw the check mark with the user's system palette.
-    input {
-      position: static;
-      opacity: 1;
-      width: var(--vitron-width-sm);
-      height: var(--vitron-height-sm);
-      flex-shrink: 0;
-    }
+label {
+  display: inline-flex;
+  min-height: 24px;
+  min-width: 24px;
+  gap: var(--vitron-offset-xs);
+  align-items: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
 
-    input + label { display: none; }
+.box {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  border: var(--vitron-border-width) solid currentColor;
+  height: var(--vitron-height-sm);
+  width: var(--vitron-width-sm);
+  border-radius: 6px;
+
+  svg { display: block; box-sizing: border-box; width: 100%; padding: 5%; }
+  path {
+    fill: none;
+    stroke: var(--_vitron-on-accent);
+    stroke-width: 8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 101;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input:enabled + label .box {
+    transition: transform 0.2s ease;
+    path { transition: stroke-dashoffset 250ms cubic-bezier(1,0,.37,.91); }
+  }
+  input:enabled + label:active .box { transform: scale(1.05); }
+}
+
+@media (forced-colors: active) {
+  input {
+    position: static;
+    opacity: 1;
+    width: var(--vitron-width-sm);
+    height: var(--vitron-height-sm);
+    flex-shrink: 0;
+  }
+  .box { display: none; }
+  label { padding-inline-start: var(--vitron-offset-xs); }
 }

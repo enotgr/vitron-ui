@@ -54,7 +54,7 @@
           <label class="field">Description
             <textarea vuiTextarea rows="3">Build a dashboard prototype and test navigation on mobile devices.</textarea>
           </label>
-          <div class="field"><span>Access</span>
+          <div class="field" role="group" aria-labelledby="access-label"><span id="access-label">Access</span>
             <div class="row">
               <vui-radio [formControl]="access" id="team" value="team" name="access" label="Team" />
               <vui-radio [formControl]="access" id="personal" value="personal" name="access" label="Only me" />
@@ -86,6 +86,7 @@
               <ng-template vuiTab="Files">
                 <vui-progress label="3 of 5 files uploaded" [value]="3" [max]="5" />
               </ng-template>
+              <ng-template vuiTab="Archive" disabled />
               <ng-template vuiTab="History">
                 <vui-alert tone="info">The project description was updated today.</vui-alert>
               </ng-template>
@@ -144,6 +145,28 @@
             <output>{{ digest }} · Changes {{ digestEdits }}</output>
           </div>
         </div>
+      </section>
+    </vui-card>
+    <vui-card class="invite-card">
+      <section aria-labelledby="invite-title">
+        <h2 id="invite-title">Invite a teammate</h2>
+        <p id="invite-note">Demo only. No email is sent. Try taken&#64;example.com to simulate a rejected invite.</p>
+        <form [formGroup]="invitation" (ngSubmit)="invite()" (input)="invited = false" (change)="invited = false" (reset)="invited = false" novalidate>
+          <vui-input #inviteEmail id="invite-email" type="email" label="Work email" required
+            formControlName="email" placeholder="name@example.com" aria-describedby="invite-note"
+            hint="Use your teammate’s work address." [error]="emailError" />
+          <label class="field">Project role
+            <select vuiSelect formControlName="role">
+              <option>Editor</option>
+              <option>Viewer</option>
+            </select>
+          </label>
+          <div class="row actions">
+            <vui-button variant="solid" type="submit">Invite</vui-button>
+            <vui-button type="reset">Reset invite</vui-button>
+            <span role="status">{{ invited ? 'Invitation ready' : '' }}</span>
+          </div>
+        </form>
       </section>
     </vui-card>
     <vui-dialog #confirm label="Save changes?" closeLabel="Close" (closed)="$event === 'save' && save()">

@@ -1,7 +1,11 @@
 <dialog #panel [attr.aria-label]="label()" (close)="closed.emit(panel.returnValue)">
   <div class="header">
     <h2>{{ label() }}</h2>
-    <button type="button" [attr.aria-label]="closeLabel()" (click)="close()">×</button>
+    <button type="button" [attr.aria-label]="closeLabel()" (click)="close()">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+        <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
   </div>
   <ng-content />
 </dialog>

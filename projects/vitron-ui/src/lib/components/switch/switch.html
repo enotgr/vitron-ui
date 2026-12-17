@@ -1,6 +1,12 @@
 <label>
   <input
     #control
+    [id]="id()"
+    [required]="required()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="descriptionIds"
+    [attr.aria-invalid]="showInvalid || null"
     type="checkbox"
     role="switch"
     [name]="name()"
@@ -11,3 +17,4 @@
   />
   {{ label() }}
 </label>
+<vui-field-messages [fieldId]="id()" [hint]="hint()" [error]="showInvalid ? error() : ''" />

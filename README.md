@@ -23,6 +23,8 @@ Use Angular 20 with matching versions of `@angular/common`, `@angular/core` and 
 npm install @enotgr/vitron-ui
 ```
 
+The default install follows `latest`. Use `npm install @enotgr/vitron-ui@next` for the preview line and check the installed version before using preview APIs.
+
 ## Global theme
 
 Add the theme to your application's global `src/styles.scss`:
@@ -218,6 +220,24 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
 [Upgrade from 0.0.85–0.0.87](./MIGRATION.md) before switching. Number fields now send numbers or null to Angular Forms. Use `valueMode="string"` for the previous format. For the selected radio string, bind `(valueChange)` instead of `(change)`.
 
 In the demo, scroll to **Form events**. Clear **Seats** to see null, type a display name and press Tab to commit it, then change the digest frequency. **Reset examples** resets the counters.
+
+## Accessible fields in 0.2.0
+
+Use a visible `label` with `VuiInput`, `VuiCheckbox`, `VuiRadio` and `VuiSwitch`. All four support `hint`, `error`, `invalid`, `required`, `disabled` and `focusControl()`. For text you can read but cannot edit, use `readonly` on VuiInput.
+
+```html
+<p id="privacy">Only teammates can see this address.</p>
+<vui-input id="work" type="email" label="Work email" required
+  [formControl]="email" aria-describedby="privacy"
+  hint="Use your company address." error="Enter a valid work email." />
+```
+
+Import `ReactiveFormsModule` and `VuiInput` and declare `readonly email = new FormControl('', [Validators.required, Validators.email]);`. For a checkbox or switch that must be on, use `Validators.requiredTrue`. Disable reactive fields through the form control.
+
+- Angular Forms exposes invalid state after touch or form submission, including errors set with `setErrors()`. Call `focusControl()` on the first invalid component from your submit handler. Reset the form directive to clear its submitted state.
+- Outside Forms, a nonempty error activates invalid state. Use `[invalid]` to override either behavior. Disabled fields hide errors. Visible errors use a polite live region and the theme's `--vitron-error` color.
+- Use `aria-label`, `aria-labelledby` and `aria-describedby` directly or with property bindings such as `[aria-describedby]="ids"`. They target the native input. Description IDs are merged with the hint and visible error. Keep `<id>-hint` and `<id>-error` free for the component.
+- For `select[vuiSelect]` and `textarea[vuiTextarea]`, use native labels, validation attributes and associated descriptions directly.
 
 ## Reactive fields
 

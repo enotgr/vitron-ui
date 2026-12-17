@@ -1,20 +1,19 @@
 import {
-  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   forwardRef,
   input,
   linkedSignal,
   output,
-  signal,
-  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+import { FieldBase, FieldMessages } from '../field';
 
 @Component({
   selector: 'vui-switch',
   standalone: true,
+  imports: [FieldMessages],
   templateUrl: './switch.html',
   styleUrl: './switch.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,17 +23,14 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     multi: true,
   }],
 })
-export class VuiSwitch implements ControlValueAccessor {
+export class VuiSwitch extends FieldBase implements ControlValueAccessor {
   readonly label = input.required<string>();
   readonly name = input('');
-  readonly disabled = input(false, { transform: booleanAttribute });
   readonly checked = input(false);
   readonly checkedChange = output<boolean>();
 
   protected readonly current = linkedSignal(this.checked);
 
-  protected readonly formDisabled = signal(false);
-  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
   private onChange: (checked: boolean) => void = () => {};
   protected onTouched: () => void = () => {};
 
@@ -51,10 +47,6 @@ export class VuiSwitch implements ControlValueAccessor {
 
   registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
-  }
-
-  setDisabledState(disabled: boolean): void {
-    this.formDisabled.set(disabled);
   }
 
   protected toggle(checked: boolean): void {

@@ -9,6 +9,11 @@
     <input
       #control
       [id]="id()"
+      [required]="required()"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="labelledBy()"
+      [attr.aria-describedby]="descriptionIds"
+      [attr.aria-invalid]="showInvalid || null"
       [name]="name()"
       [type]="type()"
       [value]="type() === 'file' ? '' : value"
@@ -16,7 +21,6 @@
       [disabled]="disabled() || formDisabled()"
       [readonly]="readonly()"
       [size]="size()"
-      [required]="required()"
       [attr.maxlength]="maxlength() ? maxlength() : null"
       [attr.autofocus]="autofocus() ? autofocus() : null"
       [attr.autocomplete]="autocomplete() ? autocomplete() : null"
@@ -35,3 +39,4 @@
     />
   </vui-glass-content-wrapper>
 </div>
+<vui-field-messages [fieldId]="id()" [hint]="hint()" [error]="showInvalid ? error() : ''" />

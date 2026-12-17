@@ -201,7 +201,7 @@ header { justify-content: space-between; margin-bottom: 26px; }
 }
 .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; }
 .grid>* { min-width: 0; }
-.column { display: grid; align-content: start; gap: 22px; }
+.column { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; }
 section { padding: 26px 30px 30px; }
 h2 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.45px; }
 p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--vitron-text-secondary); }
@@ -250,4 +250,20 @@ vui-tabs { margin-top: 18px; }
 
 @media (max-width: 760px) {
   .examples { grid-template-columns: minmax(0, 1fr); }
+}
+
+.invite-card { margin-top: 22px; }
+.invite-card p { margin-top: 8px; }
+.invite-card form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px 26px;
+  align-items: start;
+  margin-top: 18px;
+}
+.invite-card .actions { grid-column: 1 / -1; }
+.invite-card .field { min-width: 0; }
+.invite-card select { width: 100%; }
+@media (max-width: 760px) {
+  .invite-card form { grid-template-columns: minmax(0, 1fr); }
 }

@@ -19,4 +19,5 @@ jobs:
         run: |
           if [ ! -d projects/sandbox ]; then cp -R tools/ci-sandbox projects/sandbox; fi
           echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node_modules/.bin/playwright-core install --with-deps firefox webkit
       - run: npm run verify

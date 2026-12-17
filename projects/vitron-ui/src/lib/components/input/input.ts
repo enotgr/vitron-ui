@@ -2,19 +2,14 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  ChangeDetectorRef,
-  inject,
-  ElementRef,
   forwardRef,
   input,
   output,
-  signal,
-  viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { VuiGlassContentWrapper } from '../glass-content-wrapper';
-import { generateElementId } from '../../utils';
+import { FieldBase, FieldMessages } from '../field';
 
 export type VuiInputValue = string | number | null;
 
@@ -23,9 +18,7 @@ export type VuiInputValue = string | number | null;
   templateUrl: './input.html',
   styleUrl: './input.scss',
   standalone: true,
-  // A static id belongs to the native control so label[for] targets it.
-  host: { '[attr.id]': 'null' },
-  imports: [VuiGlassContentWrapper],
+  imports: [VuiGlassContentWrapper, FieldMessages],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -35,24 +28,16 @@ export type VuiInputValue = string | number | null;
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VuiInput implements ControlValueAccessor {
-  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
-
-  private readonly changeDetector = inject(ChangeDetectorRef);
-
-  readonly id = input<string>(generateElementId('vui-input'));
+export class VuiInput extends FieldBase implements ControlValueAccessor {
   readonly name = input<string>('');
   readonly label = input<string>('');
   readonly floatingLabel = input(false, { transform: booleanAttribute });
   readonly placeholder = input<string>('');
   readonly type = input<string>('text');
   readonly valueMode = input<'auto' | 'string'>('auto');
-  readonly disabled = input(false, { transform: booleanAttribute });
-  protected readonly formDisabled = signal(false);
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly size = input<string>('20');
   readonly maxlength = input<string>('');
-  readonly required = input(false, { transform: booleanAttribute });
   readonly autofocus = input(false, { transform: booleanAttribute });
   readonly autocomplete = input<string>('off');
 
@@ -85,10 +70,6 @@ export class VuiInput implements ControlValueAccessor {
       input.value = this.value;
     }
     this.changeDetector.markForCheck();
-  }
-
-  setDisabledState(disabled: boolean): void {
-    this.formDisabled.set(disabled);
   }
 
   registerOnChange(fn: (value: VuiInputValue) => void): void {

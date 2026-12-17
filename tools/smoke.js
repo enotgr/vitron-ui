@@ -180,7 +180,7 @@ module.exports = async function smoke(file, version) {
       }
       assert(await field.evaluate(el => {
         if (document.activeElement !== el || !el.matches(':focus-visible')) return false;
-        const ring = el.type === 'checkbox' ? getComputedStyle(el.nextElementSibling)
+        const ring = el.type === 'checkbox' ? getComputedStyle(el.nextElementSibling.querySelector('.box'))
           : el.type === 'radio' ? getComputedStyle(el)
           : getComputedStyle(el.closest('.vui-input-wrapper'), '::after');
         return ring.outlineStyle !== 'none' && parseFloat(ring.outlineWidth) > 0;

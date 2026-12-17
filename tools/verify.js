@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const { version } = require('../projects/vitron-ui/package.json');
 const buildConsumer = require('./consumer');
 const smoke = require('./smoke');
+const accessibility = require('./accessibility');
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const ng = (...args) => execFileSync('node_modules/.bin/ng', args, { stdio: 'inherit' });
@@ -30,6 +31,7 @@ async function verify() {
   const demo = dir + '/index.html';
   buildConsumer(archive, version, demo);
   await smoke(demo, version);
+  await accessibility(demo);
   assert.equal('sha512-' + sha(archive), pkg.integrity);
   console.log('Review', demo, 'before publishing', archive);
   if (!clean || git('status', '--porcelain') || git('rev-parse', 'HEAD') !== commit) {

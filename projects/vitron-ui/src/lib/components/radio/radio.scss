@@ -50,6 +50,10 @@
   }
 
   label {
+    display: flex;
+    min-height: 24px;
+    align-items: center;
+    overflow-wrap: anywhere;
     padding-inline-start: var(--vitron-offset-xs);
   }
 }
