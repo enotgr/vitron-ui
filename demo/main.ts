@@ -2,7 +2,7 @@ import 'zone.js';
 import { version } from '../projects/vitron-ui/package.json';
 import { Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { ReactiveFormsModule, FormControl } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule, FormControl } from '@angular/forms';
 import {
   VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio, VuiTextarea,
   VuiSelect, VuiSpinner, VuiAlert, VuiDialog, VuiTabs, VuiTab, VuiAccordion,
@@ -12,7 +12,7 @@ import {
 @Component({
   selector: 'demo-root',
   imports: [
-    ReactiveFormsModule, VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio,
+    ReactiveFormsModule, FormsModule, VuiGlassFilter, VuiCard, VuiButton, VuiInput, VuiCheckbox, VuiRadio,
     VuiTextarea, VuiSelect, VuiSpinner, VuiAlert, VuiDialog, VuiTabs, VuiTab, VuiAccordion,
     VuiAccordionItem, VuiProgress, VuiBadge, VuiSwitch
   ],
@@ -33,6 +33,19 @@ class Preview {
   saved = signal(true);
   notify = new FormControl(true);
   access = new FormControl('team');
+
+  readonly seats = new FormControl<number | null>(3);
+  readonly alias = new FormControl('Alex', { updateOn: 'blur' });
+  seatEdits = 0;
+  digest = 'daily';
+  digestEdits = 0;
+
+  resetEvents() {
+    this.seats.reset(3);
+    this.alias.reset('Alex');
+    this.digest = 'daily';
+    this.seatEdits = this.digestEdits = 0;
+  }
 
   syncFiles() {
     if (this.syncing()) return;

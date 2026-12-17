@@ -4,7 +4,7 @@
   }
   <vui-glass-content-wrapper>
     @if (label()) {
-      <label [for]="id()">{{ label() }}</label>
+      <label [for]="id()" (click)="$event.stopPropagation()">{{ label() }}</label>
     }
     <input
       #control
@@ -20,6 +20,8 @@
       [attr.maxlength]="maxlength() ? maxlength() : null"
       [attr.autofocus]="autofocus() ? autofocus() : null"
       [attr.autocomplete]="autocomplete() ? autocomplete() : null"
+      (compositionstart)="composing = true"
+      (compositionend)="endComposition(control)"
       (input)="handleInput($event)"
       (change)="change.emit($event)"
       (focus)="handleFocus()"

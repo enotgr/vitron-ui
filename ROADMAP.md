@@ -40,10 +40,10 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.1.0 · Event and form contracts — migration checkpoint
 
-- [ ] Assert exactly one template notification per action on VuiInput and VuiRadio. Resolve remaining collisions between native events and Angular outputs. Separate native events from semantic value changes. Document payloads and replacement bindings for template and programmatic consumers.
-- [ ] Define numeric mode as `number | null` for number inputs, with empty values mapped to null. Preserve string values for text fields. Provide an explicit path for consumers relying on numeric strings.
-- [ ] Test reactive and template-driven forms, reset, disable, rollback, IME composition, touched/dirty state and `updateOn: 'blur'`. Compile and run a migrated 0.0.85 consumer.
-- [ ] Ship the migration guide with the release. Avoid changing unrelated selectors and appearance.
+- [x] Assert exactly one template notification per action on VuiInput and VuiRadio. Resolve remaining collisions between native events and Angular outputs. Separate native events from semantic value changes. Document payloads and replacement bindings for template and programmatic consumers.
+- [x] Define numeric mode as `number | null` for number inputs, with empty values mapped to null. Preserve string values for text fields. Provide an explicit path for consumers relying on numeric strings.
+- [x] Test reactive and template-driven forms, reset, disable, rollback, IME composition, touched/dirty state and `updateOn: 'blur'`. Compile and run a migrated 0.0.85 consumer.
+- [x] Ship the migration guide with the release. Avoid changing unrelated selectors and appearance.
 
 ### 0.2.0 · Accessible fields and interactions
 

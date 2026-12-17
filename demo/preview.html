@@ -115,6 +115,37 @@
         </vui-card>
       </div>
     </div>
+    <vui-card class="event-card">
+      <section aria-labelledby="events-title">
+        <div class="row heading">
+          <h2 id="events-title">Form events</h2>
+          <vui-button size="sm" (click)="resetEvents()">Reset examples</vui-button>
+        </div>
+        <div class="examples">
+          <div class="example">
+            <label for="seats">Seats</label>
+            <vui-input id="seats" type="number" placeholder="Enter a number"
+              [formControl]="seats" (valueChange)="seatEdits = seatEdits + 1" />
+            <output for="seats">{{ seats.value === null ? 'null' : seats.value + ' · number' }} · Edits {{ seatEdits }}</output>
+          </div>
+          <div class="example">
+            <label for="alias">Display name</label>
+            <vui-input id="alias" [formControl]="alias" placeholder="Type and press Tab" />
+            <output for="alias">On blur · {{ alias.value || 'Empty' }}</output>
+          </div>
+          <div class="example" role="group" aria-labelledby="schedule-label">
+            <span id="schedule-label">Digest frequency</span>
+            <div class="row">
+              <vui-radio name="digest" label="Daily" value="daily" [(ngModel)]="digest"
+                (valueChange)="digestEdits = digestEdits + 1" />
+              <vui-radio name="digest" label="Weekly" value="weekly" [(ngModel)]="digest"
+                (valueChange)="digestEdits = digestEdits + 1" />
+            </div>
+            <output>{{ digest }} · Changes {{ digestEdits }}</output>
+          </div>
+        </div>
+      </section>
+    </vui-card>
     <vui-dialog #confirm label="Save changes?" closeLabel="Close" (closed)="$event === 'save' && save()">
       <p>Your team will see the updated project details.</p>
       <div class="row modal">

@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   Component,
   ElementRef,
   forwardRef,
@@ -34,16 +35,16 @@ export class VuiCheckbox implements ControlValueAccessor {
 
   readonly id = input<string>(generateElementId('vui-input'));
   readonly label = input<string>('');
-  readonly disabled = input<boolean>(false);
+  readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly formDisabled = signal(false);
   readonly checkedChange = output<boolean>();
 
   checked = signal(false);
 
-  private onChange = (_: any) => {};
+  private onChange: (value: boolean) => void = () => {};
   protected onTouched = () => {};
 
-  writeValue(value: any): void {
+  writeValue(value: boolean | null): void {
     this.checked.set(!!value);
     const input = this.control()?.nativeElement;
     if (input) input.checked = this.checked();
@@ -53,11 +54,11 @@ export class VuiCheckbox implements ControlValueAccessor {
     this.formDisabled.set(disabled);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: boolean) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 

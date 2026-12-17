@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0
+
+[Migration guide](./MIGRATION.md)
+
+- **Breaking**. Numeric inputs emit numbers or null by default. Set `valueMode="string"` to opt into the previous format.
+- **Breaking**. Radio `(change)` now receives a DOM event. Use `(valueChange)` for the selected string.
+- Separate native DOM bindings from Angular output names, preserve direct subscriptions and deduplicate label activation.
+- Emit typed edits from VuiInput, buffer composition and support bare boolean attributes on form controls.
+- Add a Form events demo and regression coverage for reactive forms and ngModel.
+
 ## 0.0.87
 
 - Restore floating labels on empty text fields. Show the placeholder on focus without overlapping the label.

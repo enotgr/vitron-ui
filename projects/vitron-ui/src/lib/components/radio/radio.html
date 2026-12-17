@@ -12,6 +12,6 @@
     (blur)="onTouched()"
   >
   @if (label()) {
-    <label [for]="id()">{{ label() }}</label>
+    <label [for]="id()" (click)="$event.stopPropagation()">{{ label() }}</label>
   }
 </div>

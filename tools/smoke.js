@@ -87,6 +87,29 @@ async function testControls(page) {
   await notify.press('Space');
 }
 
+async function testFormEvents(page) {
+  const examples = page.getByRole('region', { name: 'Form events' });
+  const seats = examples.getByLabel('Seats');
+  const name = examples.getByLabel('Display name');
+  const results = examples.locator('output');
+  const state = async (number, title, schedule) => {
+    assert.deepEqual(await results.allInnerTexts(), [number, title, schedule]);
+  };
+  await state('3 · number · Edits 0', 'On blur · Alex', 'daily · Changes 0');
+  await seats.fill('0');
+  await state('0 · number · Edits 1', 'On blur · Alex', 'daily · Changes 0');
+  await seats.fill('');
+  await name.fill('Sam');
+  await state('null · Edits 2', 'On blur · Alex', 'daily · Changes 0');
+  await name.press('Tab');
+  await examples.getByText('Weekly', { exact: true }).click();
+  await examples.getByText('Weekly', { exact: true }).click();
+  await state('null · Edits 2', 'On blur · Sam', 'weekly · Changes 1');
+  await examples.getByRole('button', { name: 'Reset examples' }).click();
+  await state('3 · number · Edits 0', 'On blur · Alex', 'daily · Changes 0');
+  assert(await examples.getByLabel('Daily').isChecked());
+}
+
 async function testProgress(page) {
   const sync = page.getByRole('button', { name: 'Sync files' });
   const track = page.getByRole('progressbar', { name: 'File upload' });
@@ -154,6 +177,7 @@ module.exports = async function smoke(file, version) {
     }
     await testFloatingLabels(page);
     await page.getByRole('button', { name: 'Sign In' }).click();
+    await testFormEvents(page);
     await testProgress(page);
     await testControls(page);
     await page.getByRole('button', { name: 'Light mode' }).click();
@@ -166,13 +190,14 @@ module.exports = async function smoke(file, version) {
     const checkbox = page.getByRole('checkbox', { name: 'Receive notifications' });
     assert(await checkbox.isChecked());
     assert(await checkbox.evaluate(el => getComputedStyle(el).opacity === '1' && el.offsetWidth > 0));
-    const radios = page.getByRole('radio');
+    const radios = page.locator('.form').getByRole('radio');
     assert.deepEqual(await radios.evaluateAll(els => els.map(el => getComputedStyle(el).appearance)),
       ['auto', 'auto']);
     await page.locator('.form').screenshot({ path: path.join(path.dirname(file), 'forced-colors.png') });
     await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 375, height: 812 });
     await testControls(page);
+    await testFormEvents(page);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
     console.log('Passed Chrome smoke test for the installed package', version);

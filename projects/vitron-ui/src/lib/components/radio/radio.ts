@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   Component,
   DestroyRef,
   ElementRef,
@@ -39,14 +40,16 @@ export class VuiRadio implements ControlValueAccessor {
   readonly name = input<string>('');
   readonly value = input<string>('');
   readonly model = input<string>();
-  readonly disabled = input<boolean>(false);
+  readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly formDisabled = signal(false);
 
-  readonly change = output<string>();
+  readonly valueChange = output<string>();
+  /** @deprecated Subscribe to valueChange for the selected string. */
+  readonly change = this.valueChange;
 
   selected = false;
 
-  onChange = (_: any) => {};
+  onChange: (value: string) => void = () => {};
   onTouched = () => {};
 
   ngOnInit(): void {
@@ -66,11 +69,11 @@ export class VuiRadio implements ControlValueAccessor {
     this.formDisabled.set(disabled);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
@@ -79,6 +82,6 @@ export class VuiRadio implements ControlValueAccessor {
 
     this.selected = true;
     this.onChange(this.value());
-    this.change.emit(this.value());
+    this.valueChange.emit(this.value());
   }
 }

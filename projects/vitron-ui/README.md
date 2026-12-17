@@ -198,6 +198,46 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
 </div>
 ```
 
+## Upgrading to 0.1.0
+
+The changes below apply to 0.0.85–0.0.87 applications. Test in a branch and install the exact release with `npm install @enotgr/vitron-ui@0.1.0` once published.
+
+### Number fields
+
+A user edit in `type="number"` now sends a number to Angular Forms or `null` when cleared. Text fields still send strings. Update the model and handle zero separately from null.
+
+```ts
+readonly seats = new FormControl<number | null>(3);
+```
+
+```html
+<vui-input type="number" label="Seats" [formControl]="seats" />
+```
+
+For a backend that expects numeric strings, keep the old string control and add `valueMode="string"`. Clearing this field sends an empty string. Programmatic writes retain the type you supply.
+
+```html
+<vui-input type="number" valueMode="string" label="Code" [formControl]="code" />
+```
+
+### Events
+
+For the selected radio string, change the template binding.
+
+```html
+<!-- Before -->
+<vui-radio name="access" value="team" label="Team" (change)="select($event)" />
+
+<!-- After -->
+<vui-radio name="access" value="team" label="Team" (valueChange)="select($event)" />
+```
+
+- `VuiRadio` now delivers the native DOM Event to `(change)`. Use `(valueChange)` for the string. In TypeScript, migrate `radio.change.subscribe(...)` to `radio.valueChange.subscribe(...)`. The old direct subscription is deprecated and still works.
+- `VuiInput` emits a `VuiInputValue` (`string | number | null`) via `(valueChange)` on edits. Programmatic writes and resets do not emit this output. With `updateOn: 'blur'`, use `control.valueChanges` for the committed form value. During IME composition, the form and value output wait for the committed text.
+- Native `(input)`, `(change)`, `(click)`, keyboard and clipboard listeners receive bubbling DOM events once. A click on a built-in label forwards the activation to the field. Listen on the field for that click. Focus and blur outputs remain available.
+- For explicit Angular output bindings on `VuiInput`, use `fieldInput`, `fieldChange`, `fieldClick`, `fieldKeyDown`, `fieldKeyUp`, `fieldKeyPress`, `fieldPaste` and `fieldCut`. The existing TypeScript properties such as `inputInstance.input.subscribe(...)` retain their names and event payloads. Pick one binding per action to avoid handling the same edit twice.
+- Boolean attributes such as `disabled`, `required`, `readonly` and `floatingLabel` support bare syntax on controls exposing them. For reactive forms, prefer `control.disable()` and `control.enable()`.
+
 ## Reactive fields
 
 Import `ReactiveFormsModule` and bind a `FormControl` to `VuiInput`, `VuiCheckbox`

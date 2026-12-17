@@ -29,23 +29,26 @@ declare class VuiCard {
     static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiCard, "vui-card", never, {}, {}, never, ["*"], true, never>;
 }
 
+type VuiInputValue = string | number | null;
 declare class VuiInput implements ControlValueAccessor {
     private readonly control;
     private readonly changeDetector;
     readonly id: _angular_core.InputSignal<string>;
     readonly name: _angular_core.InputSignal<string>;
     readonly label: _angular_core.InputSignal<string>;
-    readonly floatingLabel: _angular_core.InputSignal<boolean>;
+    readonly floatingLabel: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly placeholder: _angular_core.InputSignal<string>;
     readonly type: _angular_core.InputSignal<string>;
-    readonly disabled: _angular_core.InputSignal<boolean>;
+    readonly valueMode: _angular_core.InputSignal<"string" | "auto">;
+    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
     protected readonly formDisabled: _angular_core.WritableSignal<boolean>;
-    readonly readonly: _angular_core.InputSignal<boolean>;
+    readonly readonly: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly size: _angular_core.InputSignal<string>;
     readonly maxlength: _angular_core.InputSignal<string>;
-    readonly required: _angular_core.InputSignal<boolean>;
-    readonly autofocus: _angular_core.InputSignal<boolean>;
+    readonly required: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly autofocus: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly autocomplete: _angular_core.InputSignal<string>;
+    readonly valueChange: _angular_core.OutputEmitterRef<VuiInputValue>;
     readonly input: _angular_core.OutputEmitterRef<Event>;
     readonly change: _angular_core.OutputEmitterRef<Event>;
     readonly focus: _angular_core.OutputEmitterRef<void>;
@@ -58,33 +61,37 @@ declare class VuiInput implements ControlValueAccessor {
     readonly cut: _angular_core.OutputEmitterRef<ClipboardEvent>;
     value: string;
     focused: boolean;
-    onChange: (_: any) => void;
+    onChange: (value: VuiInputValue) => void;
     onTouched: () => void;
-    writeValue(val: string | number | null): void;
+    writeValue(val: VuiInputValue): void;
     setDisabledState(disabled: boolean): void;
-    registerOnChange(fn: any): void;
-    registerOnTouched(fn: any): void;
+    registerOnChange(fn: (value: VuiInputValue) => void): void;
+    registerOnTouched(fn: () => void): void;
+    protected composing: boolean;
+    private compositionEcho;
     handleInput(event: Event): void;
+    protected endComposition(field: HTMLInputElement): void;
+    private commitValue;
     handleFocus(): void;
     handleBlur(): void;
     static ɵfac: _angular_core.ɵɵFactoryDeclaration<VuiInput, never>;
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiInput, "vui-input", never, { "id": { "alias": "id"; "required": false; "isSignal": true; }; "name": { "alias": "name"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "floatingLabel": { "alias": "floatingLabel"; "required": false; "isSignal": true; }; "placeholder": { "alias": "placeholder"; "required": false; "isSignal": true; }; "type": { "alias": "type"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "readonly": { "alias": "readonly"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "maxlength": { "alias": "maxlength"; "required": false; "isSignal": true; }; "required": { "alias": "required"; "required": false; "isSignal": true; }; "autofocus": { "alias": "autofocus"; "required": false; "isSignal": true; }; "autocomplete": { "alias": "autocomplete"; "required": false; "isSignal": true; }; }, { "input": "input"; "change": "change"; "focus": "focus"; "blur": "blur"; "click": "click"; "keydown": "keydown"; "keyup": "keyup"; "keypress": "keypress"; "paste": "paste"; "cut": "cut"; }, never, never, true, never>;
+    static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiInput, "vui-input", never, { "id": { "alias": "id"; "required": false; "isSignal": true; }; "name": { "alias": "name"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "floatingLabel": { "alias": "floatingLabel"; "required": false; "isSignal": true; }; "placeholder": { "alias": "placeholder"; "required": false; "isSignal": true; }; "type": { "alias": "type"; "required": false; "isSignal": true; }; "valueMode": { "alias": "valueMode"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "readonly": { "alias": "readonly"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "maxlength": { "alias": "maxlength"; "required": false; "isSignal": true; }; "required": { "alias": "required"; "required": false; "isSignal": true; }; "autofocus": { "alias": "autofocus"; "required": false; "isSignal": true; }; "autocomplete": { "alias": "autocomplete"; "required": false; "isSignal": true; }; }, { "valueChange": "valueChange"; "input": "fieldInput"; "change": "fieldChange"; "focus": "focus"; "blur": "blur"; "click": "fieldClick"; "keydown": "fieldKeyDown"; "keyup": "fieldKeyUp"; "keypress": "fieldKeyPress"; "paste": "fieldPaste"; "cut": "fieldCut"; }, never, never, true, never>;
 }
 
 declare class VuiCheckbox implements ControlValueAccessor {
     private readonly control;
     readonly id: _angular_core.InputSignal<string>;
     readonly label: _angular_core.InputSignal<string>;
-    readonly disabled: _angular_core.InputSignal<boolean>;
+    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
     protected readonly formDisabled: _angular_core.WritableSignal<boolean>;
     readonly checkedChange: _angular_core.OutputEmitterRef<boolean>;
     checked: _angular_core.WritableSignal<boolean>;
     private onChange;
     protected onTouched: () => void;
-    writeValue(value: any): void;
+    writeValue(value: boolean | null): void;
     setDisabledState(disabled: boolean): void;
-    registerOnChange(fn: any): void;
-    registerOnTouched(fn: any): void;
+    registerOnChange(fn: (value: boolean) => void): void;
+    registerOnTouched(fn: () => void): void;
     toggle(): void;
     static ɵfac: _angular_core.ɵɵFactoryDeclaration<VuiCheckbox, never>;
     static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiCheckbox, "vui-checkbox", never, { "id": { "alias": "id"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; }, { "checkedChange": "checkedChange"; }, never, never, true, never>;
@@ -98,20 +105,22 @@ declare class VuiRadio implements ControlValueAccessor {
     readonly name: _angular_core.InputSignal<string>;
     readonly value: _angular_core.InputSignal<string>;
     readonly model: _angular_core.InputSignal<string | undefined>;
-    readonly disabled: _angular_core.InputSignal<boolean>;
+    readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
     protected readonly formDisabled: _angular_core.WritableSignal<boolean>;
+    readonly valueChange: _angular_core.OutputEmitterRef<string>;
+    /** @deprecated Subscribe to valueChange for the selected string. */
     readonly change: _angular_core.OutputEmitterRef<string>;
     selected: boolean;
-    onChange: (_: any) => void;
+    onChange: (value: string) => void;
     onTouched: () => void;
     ngOnInit(): void;
     writeValue(val: string | null): void;
     setDisabledState(disabled: boolean): void;
-    registerOnChange(fn: any): void;
-    registerOnTouched(fn: any): void;
+    registerOnChange(fn: (value: string) => void): void;
+    registerOnTouched(fn: () => void): void;
     select(nativeChange?: boolean): void;
     static ɵfac: _angular_core.ɵɵFactoryDeclaration<VuiRadio, never>;
-    static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiRadio, "vui-radio", never, { "id": { "alias": "id"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "name": { "alias": "name"; "required": false; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "model": { "alias": "model"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; }, { "change": "change"; }, never, never, true, never>;
+    static ɵcmp: _angular_core.ɵɵComponentDeclaration<VuiRadio, "vui-radio", never, { "id": { "alias": "id"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "name": { "alias": "name"; "required": false; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "model": { "alias": "model"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; }, { "valueChange": "valueChange"; }, never, never, true, never>;
 }
 
 declare class VuiTextarea {
@@ -221,3 +230,4 @@ declare class VuiBadge {
 }
 
 export { VuiAccordion, VuiAccordionItem, VuiAlert, VuiBadge, VuiButton, VuiCard, VuiCheckbox, VuiDialog, VuiGlassFilter, VuiInput, VuiProgress, VuiRadio, VuiSelect, VuiSpinner, VuiSwitch, VuiTab, VuiTabs, VuiTextarea };
+export type { VuiInputValue };

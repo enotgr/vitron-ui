@@ -213,6 +213,12 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
 </div>
 ```
 
+## Forms in 0.1.0
+
+[Upgrade from 0.0.85–0.0.87](./MIGRATION.md) before switching. Number fields now send numbers or null to Angular Forms. Use `valueMode="string"` for the previous format. For the selected radio string, bind `(valueChange)` instead of `(change)`.
+
+In the demo, scroll to **Form events**. Clear **Seats** to see null, type a display name and press Tab to commit it, then change the digest frequency. **Reset examples** resets the counters.
+
 ## Reactive fields
 
 Import `ReactiveFormsModule` and bind a `FormControl` to `VuiInput`, `VuiCheckbox`

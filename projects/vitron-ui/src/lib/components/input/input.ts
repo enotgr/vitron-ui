@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   ChangeDetectorRef,
@@ -14,6 +15,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { VuiGlassContentWrapper } from '../glass-content-wrapper';
 import { generateElementId } from '../../utils';
+
+export type VuiInputValue = string | number | null;
 
 @Component({
   selector: 'vui-input',
@@ -40,39 +43,41 @@ export class VuiInput implements ControlValueAccessor {
   readonly id = input<string>(generateElementId('vui-input'));
   readonly name = input<string>('');
   readonly label = input<string>('');
-  readonly floatingLabel = input(false);
+  readonly floatingLabel = input(false, { transform: booleanAttribute });
   readonly placeholder = input<string>('');
-  // TODO: check all types and create InputType type
   readonly type = input<string>('text');
-  readonly disabled = input<boolean>(false);
+  readonly valueMode = input<'auto' | 'string'>('auto');
+  readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly formDisabled = signal(false);
-  readonly readonly = input<boolean>(false);
+  readonly readonly = input(false, { transform: booleanAttribute });
   readonly size = input<string>('20');
   readonly maxlength = input<string>('');
-  readonly required = input<boolean>(false);
-  readonly autofocus = input<boolean>(false);
+  readonly required = input(false, { transform: booleanAttribute });
+  readonly autofocus = input(false, { transform: booleanAttribute });
   readonly autocomplete = input<string>('off');
-  // TODO: mask
-  // readonly mask = input<MaskOptions>(false);
 
-  readonly input = output<Event>();
-  readonly change = output<Event>();
+  readonly valueChange = output<VuiInputValue>();
+  // Keep the TypeScript subscriptions, but reserve bubbling event names for the DOM.
+  readonly input = output<Event>({ alias: 'fieldInput' });
+  readonly change = output<Event>({ alias: 'fieldChange' });
   readonly focus = output<void>();
   readonly blur = output<void>();
-  readonly click = output<Event>();
-  readonly keydown = output<KeyboardEvent>();
-  readonly keyup = output<KeyboardEvent>();
-  readonly keypress = output<KeyboardEvent>();
-  readonly paste = output<ClipboardEvent>();
-  readonly cut = output<ClipboardEvent>();
+  readonly click = output<Event>({ alias: 'fieldClick' });
+  readonly keydown = output<KeyboardEvent>({ alias: 'fieldKeyDown' });
+  readonly keyup = output<KeyboardEvent>({ alias: 'fieldKeyUp' });
+  readonly keypress = output<KeyboardEvent>({ alias: 'fieldKeyPress' });
+  readonly paste = output<ClipboardEvent>({ alias: 'fieldPaste' });
+  readonly cut = output<ClipboardEvent>({ alias: 'fieldCut' });
 
   value = '';
   focused = false;
 
-  onChange = (_: any) => {};
+  onChange: (value: VuiInputValue) => void = () => {};
   onTouched = () => {};
 
-  writeValue(val: string | number | null): void {
+  writeValue(val: VuiInputValue): void {
+    this.composing = false;
+    this.compositionEcho = null;
     this.value = val == null ? '' : String(val);
     // A synchronous rollback may leave Angular's previous binding unchanged.
     const input = this.control()?.nativeElement;
@@ -86,19 +91,41 @@ export class VuiInput implements ControlValueAccessor {
     this.formDisabled.set(disabled);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: VuiInputValue) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  handleInput(event: Event) {
-    const target = event.target as HTMLInputElement;
-    this.value = target.value;
-    this.onChange(this.value);
+  protected composing = false;
+  private compositionEcho: string | null = null;
+
+  handleInput(event: Event): void {
+    const field = event.target as HTMLInputElement;
+    // Some browsers send the committed text once more after compositionend.
+    const echo = this.compositionEcho;
+    this.compositionEcho = null;
+    if (!this.composing && field.value !== echo) this.commitValue(field);
     this.input.emit(event);
+  }
+
+  protected endComposition(field: HTMLInputElement): void {
+    if (!this.composing) return;
+    this.composing = false;
+    if (field.value !== this.value) this.commitValue(field);
+    this.compositionEcho = field.value;
+  }
+
+  private commitValue(field: HTMLInputElement): void {
+    if (field.disabled || field.readOnly) return;
+    this.value = field.value;
+    const value = field.type === 'number' && this.valueMode() === 'auto'
+      ? (Number.isFinite(field.valueAsNumber) ? field.valueAsNumber : null)
+      : field.value;
+    this.onChange(value);
+    this.valueChange.emit(value);
   }
 
   handleFocus() {
@@ -107,6 +134,8 @@ export class VuiInput implements ControlValueAccessor {
   }
 
   handleBlur() {
+    const field = this.control()?.nativeElement;
+    if (field) this.endComposition(field);
     this.focused = false;
     this.onTouched();
     this.blur.emit();

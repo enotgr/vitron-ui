@@ -8,12 +8,12 @@
     (change)="toggle()"
     (blur)="onTouched()"
   />
-  <label [for]="id()">
+  <label [for]="id()" (click)="$event.stopPropagation()">
     <svg viewBox="0,0,50,50">
       <path d="M5 30 L 20 45 L 45 5"></path>
     </svg>
   </label>
   @if (label()) {
-    <label class="label" [for]="id()">{{ label() }}</label>
+    <label class="label" [for]="id()" (click)="$event.stopPropagation()">{{ label() }}</label>
   }
 </div>
