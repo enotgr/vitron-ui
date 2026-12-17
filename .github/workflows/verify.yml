@@ -1,0 +1,22 @@
+name: Verify Vitron UI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Use the portable sandbox on clean checkouts
+        run: |
+          if [ ! -d projects/sandbox ]; then cp -R tools/ci-sandbox projects/sandbox; fi
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: npm run verify

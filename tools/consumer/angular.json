@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "projects": {
+    "consumer": {
+      "projectType": "application",
+      "root": "",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "main.ts",
+            "index": "index.html",
+            "outputPath": "dist",
+            "tsConfig": "tsconfig.json",
+            "styles": ["styles.scss"],
+            "optimization": { "styles": { "inlineCritical": false } }
+          }
+        }
+      }
+    }
+  }
+}

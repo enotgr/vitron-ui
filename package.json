@@ -7,10 +7,11 @@
     "demo": "ng serve demo",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "publish": "node ./tools/publish.js",
     "test": "ng test",
     "storybook": "ng run vitron-ui:storybook",
-    "build-storybook": "ng run vitron-ui:build-storybook"
+    "build-storybook": "ng run vitron-ui:build-storybook",
+    "verify": "node tools/verify.js",
+    "release": "node tools/publish.js"
   },
   "private": true,
   "dependencies": {
@@ -39,6 +40,8 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "ng-packagr": "^20.0.0",
+    "playwright-core": "1.66.0",
+    "semver": "7.7.2",
     "storybook": "^9.0.9",
     "typescript": "~5.8.2",
     "zone.js": "^0.15.1"
