@@ -21,8 +21,8 @@ import {
 class Preview {
   readonly version = version;
   title = new FormControl('Customer dashboard');
-  readonly email = new FormControl('alex@example.com');
-  readonly password = new FormControl('demo-placeholder');
+  readonly email = new FormControl('');
+  readonly password = new FormControl('');
   readonly defaultAccent = '#2453d4';
   readonly accent = signal(this.defaultAccent);
   dark = signal(true);

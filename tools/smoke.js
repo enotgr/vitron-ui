@@ -3,6 +3,64 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 
+async function testFloatingLabels(page) {
+  const email = page.getByLabel('Email', { exact: true });
+  const password = page.getByLabel('Password', { exact: true });
+  async function check(field, raised, hintVisible) {
+    const result = await field.evaluate(async el => {
+      const label = el.labels[0];
+      // Finish actual CSS transitions, including the delayed placeholder fade.
+      await Promise.all(el.closest('.vui-input-wrapper').getAnimations({ subtree: true })
+        .filter(animation => animation instanceof CSSTransition).map(animation => animation.finished));
+      const box = el.getBoundingClientRect();
+      const rect = label.getBoundingClientRect();
+      return {
+        center: (rect.top + rect.height / 2 - box.top) / box.height,
+        hint: el.matches(':placeholder-shown') && getComputedStyle(el, '::placeholder').opacity === '1',
+      };
+    });
+    assert(Math.abs(result.center - (raised ? 0 : 0.5)) < 0.04, JSON.stringify(result));
+    assert.equal(result.hint, hintVisible);
+  }
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await check(email, false, false);
+  await check(password, false, false);
+  assert.equal(await email.getAttribute('placeholder'), 'alex@example.com');
+  await page.locator('.login label').first().click();
+  await check(email, true, true);
+  await email.fill('test@example.com');
+  await email.press('Tab');
+  await check(email, true, false);
+  await check(password, true, true);
+  await email.fill('');
+  await check(email, true, true);
+  await email.blur();
+  await check(email, false, false);
+  // Type before the label finishes moving. The first character must never sit under it.
+  assert(await email.evaluate(el => {
+    el.focus();
+    const label = el.labels[0];
+    const slide = label.getAnimations().find(a => a.transitionProperty === 'transform');
+    if (!slide) return false;
+    slide.pause();
+    slide.currentTime = 20;
+    el.value = 'a';
+    el.dispatchEvent(new InputEvent('input', { bubbles: true, data: 'a' }));
+    const rect = label.getBoundingClientRect();
+    return rect.top + rect.height / 2 <= el.getBoundingClientRect().top + 1;
+  }), 'Typing during the transition must lift the label immediately');
+  await email.fill('');
+  await email.blur();
+  await check(email, false, false);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await password.focus();
+  await check(password, true, true);
+  await password.blur();
+  await check(password, false, false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+}
+
 async function testControls(page) {
   const name = page.getByLabel('Project name');
   await page.getByText('Project name', { exact: true }).click();
@@ -94,6 +152,7 @@ module.exports = async function smoke(file, version) {
         return ring.outlineStyle !== 'none' && parseFloat(ring.outlineWidth) > 0;
       }), 'Missing keyboard focus ring on ' + id);
     }
+    await testFloatingLabels(page);
     await page.getByRole('button', { name: 'Sign In' }).click();
     await testProgress(page);
     await testControls(page);

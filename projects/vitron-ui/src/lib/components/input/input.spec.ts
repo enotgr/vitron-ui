@@ -78,6 +78,62 @@ describe('Vitron form controls', () => {
     expect(getComputedStyle(label).position).toBe('static');
   });
 
+  it('floats above focused or populated fields and returns after an empty blur', () => {
+    const fixture = TestBed.createComponent(VuiInput);
+    fixture.componentRef.setInput('label', 'Name');
+    fixture.componentRef.setInput('floatingLabel', true);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const field = root.querySelector('input')!;
+    const label = field.labels![0];
+    label.style.transition = 'none';
+    function position(raised: boolean) {
+      const rect = field.getBoundingClientRect();
+      const caption = label.getBoundingClientRect();
+      const expected = rect.top + (raised ? 0 : rect.height / 2);
+      expect(Math.abs(caption.top + caption.height / 2 - expected)).toBeLessThan(1.5);
+    }
+
+    position(false);
+    field.focus();
+    position(true);
+    field.value = 'Ada';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.blur();
+    position(true);
+    fixture.componentInstance.writeValue(null);
+    fixture.detectChanges();
+    position(false);
+    fixture.componentInstance.writeValue(0);
+    fixture.detectChanges();
+    position(true);
+    fixture.componentInstance.writeValue('');
+    fixture.detectChanges();
+    field.focus();
+    position(true);
+    field.blur();
+    position(false);
+  });
+
+  it('preserves placeholders with a floating label, a static label or no label', () => {
+    const fixture = TestBed.createComponent(VuiInput);
+    fixture.componentRef.setInput('label', 'Email');
+    fixture.componentRef.setInput('placeholder', 'alex@example.com');
+    fixture.detectChanges();
+    const field: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    const opacity = () => getComputedStyle(field, '::placeholder').opacity;
+    expect(field.placeholder).toBe('alex@example.com');
+    expect(opacity()).toBe('1');
+    fixture.componentRef.setInput('floatingLabel', true);
+    fixture.detectChanges();
+    expect(field.placeholder).toBe('alex@example.com');
+    expect(opacity()).toBe('0');
+    fixture.componentRef.setInput('label', '');
+    fixture.detectChanges();
+    expect(opacity()).toBe('1');
+    expect(field.placeholder).toBe('alex@example.com');
+  });
+
   it('leaves a gap in the focus ring for the floating label', () => {
     const fixture = TestBed.createComponent(VuiInput);
     fixture.componentRef.setInput('floatingLabel', true);

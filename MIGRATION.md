@@ -2,7 +2,9 @@
 
 ## 0.0.87
 
-No migration required. The progress indicator keeps the same inputs and timing.
+Floating labels now rest inside empty, unfocused text fields. Keep space above the input for focus and filled values. Static labels are unchanged.
+
+The progress indicator keeps the same inputs and timing.
 For value changes use FormControl.valueChanges. Avoid side effects in template listeners
 that share a name with a bubbling native event until the event migration in 0.1.0.
 

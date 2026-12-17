@@ -12,7 +12,7 @@
       [name]="name()"
       [type]="type()"
       [value]="type() === 'file' ? '' : value"
-      [placeholder]="placeholder()"
+      [placeholder]="placeholder() || (floatingLabel() && label() ? ' ' : '')"
       [disabled]="disabled() || formDisabled()"
       [readonly]="readonly()"
       [size]="size()"

@@ -89,6 +89,8 @@
       inset-inline: var(--vitron-offset-sm-s);
       top: 0;
       transform: translateY(-50%);
+      // Cancel an in-flight transition if text arrives before the label clears it.
+      transition-property: none;
       overflow: hidden;
       text-overflow: ellipsis;
       text-align: start;
@@ -97,8 +99,25 @@
       font-size: var(--vitron-font-size-sm);
     }
 
+    // Use the native value so resets and browser autofill work even without an input event.
+    &:has(input:placeholder-shown:not(:focus)) label {
+      transform: translateY(var(--vitron-offset-sm-s));
+      font-size: inherit;
+    }
+
     input {
       padding-block: var(--vitron-offset-sm-s);
+
+      &:not(:focus)::placeholder { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:has(input:placeholder-shown) label {
+        transition: transform 200ms ease, font-size 200ms ease;
+      }
+
+      // Show the hint only once the label is clear of the text line.
+      input:focus::placeholder { transition: opacity 60ms ease 140ms; }
     }
   }
 

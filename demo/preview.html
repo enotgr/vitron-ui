@@ -4,8 +4,8 @@
     <vui-card class="login">
       <div class="login-content">
         <h1>Sign In</h1>
-        <vui-input label="Email" type="email" [floatingLabel]="true" [formControl]="email" />
-        <vui-input label="Password" type="password" [floatingLabel]="true" [formControl]="password" />
+        <vui-input label="Email" type="email" placeholder="alex@example.com" [floatingLabel]="true" [formControl]="email" />
+        <vui-input label="Password" type="password" placeholder="Enter a demo password" [floatingLabel]="true" [formControl]="password" />
         <vui-button (click)="gallery.scrollIntoView()">Sign In</vui-button>
       </div>
     </vui-card>
@@ -42,7 +42,7 @@
           </div>
           <div class="field">
             <label for="project-name">Project name</label>
-            <vui-input id="project-name" name="name" [formControl]="title" />
+            <vui-input id="project-name" name="name" placeholder="Enter a project name" [formControl]="title" />
           </div>
           <label class="field">Category
             <select vuiSelect>

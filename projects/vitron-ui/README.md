@@ -74,8 +74,14 @@ export class App {}
 
 ## Floating labels
 
-Use `<vui-input label="Email" [floatingLabel]="true" />` to place the label on the top edge.
-Leave space above the control for the label. The default label stays inside the field.
+```html
+<vui-input label="Email" type="email" placeholder="alex@example.com" [floatingLabel]="true" />
+```
+
+The label starts inside an empty field, rises on focus and stays up while the field has a value.
+When the field is empty, blurring it brings the label back down. Leave space above the field.
+The placeholder appears on focus while the field is empty. Without a floating label, the
+placeholder is visible in an empty field even before focus. Reduced motion disables the transition.
 
 ## Multiline text
 
