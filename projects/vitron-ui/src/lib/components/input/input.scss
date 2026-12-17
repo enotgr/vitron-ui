@@ -34,7 +34,7 @@
   }
 
   &:not(.floating):has(input:enabled:focus)::after {
-    outline: 2px solid var(--vitron-focus);
+    outline: 2px solid var(--vitron-focus, var(--vitron-accent));
     outline-offset: 2px;
   }
 
@@ -61,7 +61,7 @@
       min-inline-size: 0;
       margin: 0;
       padding: 0 calc(var(--vitron-offset-sm-s) - 2px);
-      border: 2px solid var(--vitron-focus);
+      border: 2px solid var(--vitron-focus, var(--vitron-accent));
       border-radius: calc(var(--vitron-border-radius) + 4px);
       font-size: var(--vitron-font-size-sm);
     }

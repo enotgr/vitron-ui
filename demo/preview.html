@@ -1,5 +1,5 @@
 <vui-glass-filter />
-<main [class.flat]="!distortion()">
+<main [class.flat]="!distortion()" [style.--vitron-accent]="accent()">
   <div class="hero vui-dark">
     <vui-card class="login">
       <div class="login-content">
@@ -14,6 +14,21 @@
     <header>
       <div class="brand"><span class="mark" aria-hidden="true"></span> Vitron UI <small>{{ version }}</small></div>
       <div class="tools">
+        <div class="accent">
+          <label>
+            <input #color type="color" [value]="accent()" (input)="accent.set(color.value)" aria-label="Accent color" />
+            <span class="swatch"></span>
+            Accent
+            <code>{{ accent() }}</code>
+          </label>
+          <button type="button" aria-label="Reset accent color" title="Reset accent color"
+                  [disabled]="accent() === defaultAccent" (click)="accent.set(defaultAccent)">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7" />
+            </svg>
+          </button>
+        </div>
         <vui-switch label="Refraction" [(checked)]="distortion" />
         <vui-button size="sm" (click)="dark.set(!dark())">{{ dark() ? 'Light mode' : 'Dark mode' }}</vui-button>
       </div>

@@ -6,6 +6,7 @@
 
 Run `npm run demo` from the workspace root after installing dependencies.
 The sign-in example uses local demo values and never sends credentials. Scroll down or click **Sign In** to see the component gallery.
+Choose **Accent** to preview a custom color. The reset button restores the default blue.
 Toggle **Refraction** to compare the same photo with and without glass distortion.
 Switch between **Light mode** and **Dark mode** to compare the controls.
 
@@ -28,6 +29,42 @@ Add the theme to your application's global `src/styles.scss`:
 
 ```scss
 @use '@enotgr/vitron-ui/theme.scss';
+```
+
+## Accent color
+
+Set the default once in your global stylesheet. Use this import in place of the plain theme import above.
+
+```scss
+@use '@enotgr/vitron-ui/theme.scss' with (
+  $accent: #0f766e
+);
+```
+
+To change the accent at runtime, set `--vitron-accent` on `:root` or any container.
+Both themes inherit it. Angular can bind it directly.
+
+```html
+<section [style.--vitron-accent]="brandColor">
+  <vui-button variant="solid">Save</vui-button>
+</section>
+```
+
+The default is `#2453d4`. Solid buttons, active tabs, checked controls, progress bars
+and informational messages and badges use the accent. Status colors stay independent.
+Light mode uses the accent for focus. Dark mode keeps a white focus ring.
+
+Browsers supporting `contrast-color()` choose black or white for text and marks over
+an opaque accent. Older browsers default to white. For a light brand color, you can
+set the foreground explicitly and give focus rings and progress bars a darker shade.
+
+```scss
+.citrus {
+  --vitron-accent: #facc15;
+  --vitron-on-accent: #171717;
+  --vitron-focus: #854d0e;
+  --vitron-fill: #a16207;
+}
 ```
 
 ## Standalone component

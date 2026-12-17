@@ -17,6 +17,8 @@
 :host([data-tone='warning']) { --marker-color: var(--vitron-warning, #985400); }
 :host([data-tone='error']) { --marker-color: var(--vitron-error, #bb283e); }
 
+:host([data-tone='info']) .marker { color: var(--_vitron-on-accent); }
+
 .marker {
   flex: none;
   width: 1.5em;

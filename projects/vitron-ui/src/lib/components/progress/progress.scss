@@ -22,7 +22,7 @@
 
 .fill {
   height: 100%;
-  background: var(--vitron-fill);
+  background: var(--vitron-fill, var(--vitron-accent));
   border-radius: inherit;
 }
 
@@ -40,7 +40,7 @@
     animation: none;
     width: 100%;
     background: repeating-linear-gradient(
-      120deg, var(--vitron-fill) 0 6px, transparent 6px 12px
+      120deg, var(--vitron-fill, var(--vitron-accent)) 0 6px, transparent 6px 12px
     );
   }
 }

@@ -16,6 +16,42 @@ Add the theme to your application's global `src/styles.scss`:
 @use '@enotgr/vitron-ui/theme.scss';
 ```
 
+## Accent color
+
+Set the default once in your global stylesheet. Use this import in place of the plain theme import above.
+
+```scss
+@use '@enotgr/vitron-ui/theme.scss' with (
+  $accent: #0f766e
+);
+```
+
+To change the accent at runtime, set `--vitron-accent` on `:root` or any container.
+Both themes inherit it. Angular can bind it directly.
+
+```html
+<section [style.--vitron-accent]="brandColor">
+  <vui-button variant="solid">Save</vui-button>
+</section>
+```
+
+The default is `#2453d4`. Solid buttons, active tabs, checked controls, progress bars
+and informational messages and badges use the accent. Status colors stay independent.
+Light mode uses the accent for focus. Dark mode keeps a white focus ring.
+
+Browsers supporting `contrast-color()` choose black or white for text and marks over
+an opaque accent. Older browsers default to white. For a light brand color, you can
+set the foreground explicitly and give focus rings and progress bars a darker shade.
+
+```scss
+.citrus {
+  --vitron-accent: #facc15;
+  --vitron-on-accent: #171717;
+  --vitron-focus: #854d0e;
+  --vitron-fill: #a16207;
+}
+```
+
 ## Standalone component
 
 Render the SVG filter once in the application root so glass components can reference `#glass-distortion`.

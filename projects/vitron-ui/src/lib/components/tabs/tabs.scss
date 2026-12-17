@@ -36,7 +36,7 @@ button {
 
   &[aria-selected='true'] {
     background: var(--vitron-accent);
-    color: var(--vitron-white);
+    color: var(--_vitron-on-accent);
   }
 }
 

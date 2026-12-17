@@ -30,7 +30,7 @@
     }
 
     &:focus-visible + label {
-      outline: 2px solid var(--vitron-focus);
+      outline: 2px solid var(--vitron-focus, var(--vitron-accent));
       outline-offset: 3px;
     }
   }
@@ -55,13 +55,13 @@
 
       path {
         fill: none;
-        stroke: var(--vitron-white);
+        stroke: var(--_vitron-on-accent);
         stroke-width: 8px;
         stroke-linecap: round;
         stroke-linejoin: round;
         stroke-dasharray: 100;
         stroke-dashoffset: 101;
-        transition: all 250ms cubic-bezier(1,0,.37,.91);
+        transition: stroke-dashoffset 250ms cubic-bezier(1,0,.37,.91);
       }
     }
   }

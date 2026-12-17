@@ -15,13 +15,16 @@
   overflow-wrap: anywhere;
 }
 
-:host([data-tone='info']) { --tone: var(--vitron-accent); }
+:host([data-tone='info']) {
+  --tone: var(--vitron-accent);
+  --_vitron-badge-text: var(--_vitron-on-accent);
+}
 :host([data-tone='success']) { --tone: var(--vitron-success, #167548); }
 :host([data-tone='warning']) { --tone: var(--vitron-warning, #985400); }
 :host([data-tone='error']) { --tone: var(--vitron-error, #bb283e); }
 
 :host(:not([data-tone='neutral'])) {
   border-color: transparent;
-  color: var(--vitron-white);
+  color: var(--_vitron-badge-text, var(--vitron-white));
   background: var(--tone);
 }

@@ -45,11 +45,12 @@ input {
   }
 
   &:checked::before {
+    background: var(--_vitron-on-accent);
     margin-inline-start: 20px;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--vitron-focus);
+    outline: 2px solid var(--vitron-focus, var(--vitron-accent));
     outline-offset: 3px;
   }
 

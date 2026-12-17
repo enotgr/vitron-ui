@@ -23,6 +23,8 @@ class Preview {
   title = new FormControl('Customer dashboard');
   readonly email = new FormControl('alex@example.com');
   readonly password = new FormControl('demo-placeholder');
+  readonly defaultAccent = '#2453d4';
+  readonly accent = signal(this.defaultAccent);
   dark = signal(true);
   distortion = signal(true);
   readonly syncing = signal(false);

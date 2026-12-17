@@ -10,7 +10,7 @@
 
   &.solid:enabled {
     --vitron-overlay-color: var(--vitron-accent);
-    color: var(--vitron-white);
+    color: var(--_vitron-on-accent);
   }
 
   &.vui-button-size--xs {
@@ -59,7 +59,7 @@
   }
 
   &:focus-visible {
-    outline: var(--vitron-border-width) solid var(--vitron-focus);
+    outline: var(--vitron-border-width) solid var(--vitron-focus, var(--vitron-accent));
     outline-offset: 2px;
   }
 
