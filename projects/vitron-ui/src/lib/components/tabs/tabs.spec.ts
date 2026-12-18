@@ -32,6 +32,36 @@ describe('VuiTabs', () => {
     return { fixture, buttons, panels, press };
   }
 
+  it('insets tab corners by the list padding as the theme changes', () => {
+    const { buttons, press } = setup();
+    const list = buttons[0].parentElement!;
+    const radius = (tab: HTMLButtonElement) => getComputedStyle(tab).borderTopLeftRadius;
+    expect(radius(buttons[0])).toBe('8px');
+    list.style.setProperty('--vitron-border-radius', '24px');
+    expect(radius(buttons[0])).toBe('20px');
+    press(0, 'End');
+    expect(buttons[2].getAttribute('aria-selected')).toBe('true');
+    expect(radius(buttons[2])).toBe('20px');
+    list.style.setProperty('--vitron-offset-xs-s', '6px');
+    expect(radius(buttons[2])).toBe('18px');
+    list.style.setProperty('--vitron-border-radius', '2px');
+    expect(radius(buttons[2])).toBe('0px');
+  });
+
+  it('reveals the whole selected tab in a scrolling list', () => {
+    const { buttons, press } = setup();
+    const list = buttons[0].parentElement!;
+    list.style.width = '155px';
+    const inset = () => list.getBoundingClientRect().right - buttons[2].getBoundingClientRect().right;
+    expect(inset()).toBeLessThan(0);
+    press(0, 'End');
+    expect(inset()).toBeGreaterThanOrEqual(3);
+    press(2, 'Home');
+    expect(list.scrollLeft).toBe(0);
+    buttons[2].click();
+    expect(inset()).toBeGreaterThanOrEqual(3);
+  });
+
   it('keeps the eager default and mounts lazy panels only once on first activation', () => {
     expect(setup().panels[2].textContent).toContain('History');
     const fixture = TestBed.createComponent(Profile);

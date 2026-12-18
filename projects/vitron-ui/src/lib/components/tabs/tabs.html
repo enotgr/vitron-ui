@@ -9,7 +9,7 @@
       [attr.aria-selected]="active() === i"
       [tabIndex]="active() === i ? 0 : -1"
       [disabled]="tab.disabled()"
-      (click)="selectedIndex.set(i)"
+      (click)="selectedIndex.set(i); tabButton.scrollIntoView({ block: 'nearest', inline: 'nearest' })"
       (keydown)="navigate($event, i)"
     >{{ tab.label() }}</button>
   }

@@ -23,11 +23,19 @@ module.exports = async function appearance(file, dir) {
     assert(await size() > regular);
     await panel.getByRole('slider').press('End');
     const radius = () => panel.locator('.vitron-card').evaluate(el => getComputedStyle(el).borderTopLeftRadius);
+    const tabs = page.getByRole('tablist');
+    const selectedRadius = () => tabs.getByRole('tab', { selected: true })
+      .evaluate(el => getComputedStyle(el).borderTopLeftRadius);
     assert.equal(await radius(), '24px');
+    assert.equal(await selectedRadius(), '20px');
     await save('spacious');
+    await tabs.screenshot({ path: dir + '/tabs-rounded.png' });
+    await panel.getByRole('slider').press('Home');
+    assert.equal(await selectedRadius(), '0px');
     await panel.getByRole('button', { name: 'Reset appearance' }).click();
     assert.equal(await size(), regular);
     assert.equal(await radius(), '12px');
+    assert.equal(await selectedRadius(), '8px');
     assert.equal(await sample.inputValue(), 'Draft 01');
     await sample.fill('');
     await sample.blur();

@@ -11,6 +11,7 @@
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: auto;
+  scroll-padding-inline: var(--vitron-offset-xs-s);
   padding: var(--vitron-offset-xs-s);
   border-radius: var(--vitron-border-radius);
   background: var(--_vitron-fill, var(--vitron-overlay-color));
@@ -22,7 +23,7 @@ button {
   background: transparent;
   color: inherit;
   border: 0;
-  border-radius: var(--vitron-offset-xs);
+  border-radius: max(0px, var(--vitron-border-radius) - var(--vitron-offset-xs-s));
   font: inherit;
   white-space: nowrap;
   cursor: pointer;

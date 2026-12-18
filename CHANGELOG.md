@@ -2,6 +2,7 @@
 
 ## 1.0.0-rc.1
 
+- Keep selected and hovered tab corners aligned with the tab list when the theme radius or padding changes. Reveal the selected tab on click or keyboard navigation in narrow lists.
 - Freeze the component API, entry points, Angular 20 peer requirements, theme and defaults from 1.0.0-beta.1. See the [upgrade and rollback guide](./MIGRATION.md#100-rc1).
 - Build the server-rendered application with the published beta and the packed release candidate. Compare installed declarations, Sass and package metadata before running browser checks.
 - Add a local contrast check for text over the demo photographs in each rendering mode.

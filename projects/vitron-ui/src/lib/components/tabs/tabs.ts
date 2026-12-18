@@ -83,6 +83,8 @@ export class VuiTabs {
     }
     event.preventDefault();
     this.selectedIndex.set(next);
-    this.buttons()[next].nativeElement.focus();
+    const button = this.buttons()[next].nativeElement;
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 }
