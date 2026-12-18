@@ -28,6 +28,22 @@ npm install @enotgr/vitron-ui
 
 The default install follows `latest`. Use `npm install @enotgr/vitron-ui@next` for the preview line and check the installed version before using preview APIs.
 
+## Compatibility and server rendering
+
+Vitron UI 0.5 targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
+
+| What we test | Environment |
+| --- | --- |
+| Production builds and reactive forms | Angular 20.0.3 with Node 22.16.0 |
+| Keyboard, focus and accessibility checks | Chromium, Firefox and WebKit via Playwright |
+| Server rendering and hydration | Angular 20.0.0 and 20.3.36 in Chromium |
+
+These checks cover selected flows. Test your target devices and assistive technologies separately. Select menus use the native browser picker where customizable selects are unavailable. The rendering modes section describes glass fallbacks.
+
+Use Angular's `provideClientHydration()` from `@angular/platform-browser` in the shared app providers. Keep the initial view and creation order identical on the server and client. Vitron generates field IDs and accordion group names per application. If several Angular apps share a document, provide a distinct `APP_ID` for each app, matching its server and browser values. Include the glass filter once per document.
+
+Supply an explicit, unique field `id` for external labels, deep links or controls that may initialize in a different order. Generated IDs, DOM structure and private selectors can change. Open dialogs from browser interactions after rendering.
+
 ## Global theme
 
 Add the theme to your application's global `src/styles.scss`:
@@ -271,7 +287,7 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
 
 ## Forms in 0.1.0
 
-[Upgrade from 0.0.85–0.0.87](./MIGRATION.md) before switching. Number fields now send numbers or null to Angular Forms. Use `valueMode="string"` for the previous format. For the selected radio string, bind `(valueChange)` instead of `(change)`.
+See the [migration guide from 0.0.85 toward 1.0](./MIGRATION.md) before switching. Number fields now send numbers or null to Angular Forms. Use `valueMode="string"` for the previous format. For the selected radio string, bind `(valueChange)` instead of `(change)`.
 
 In the demo, scroll to **Form events**. Clear **Seats** to see null, type a display name and press Tab to commit it, then change the digest frequency. **Reset examples** resets the counters.
 

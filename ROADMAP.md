@@ -74,10 +74,11 @@ References for [Semantic Versioning](https://semver.org/spec/v2.0.0.html), [npm 
 
 ### 0.5.0 · Compatibility and API review
 
-- [ ] Verify SSR and hydration with stable IDs and no server-only DOM errors. Test select enhancement, dialog focus, multiple forms and navigation.
-- [ ] Test the minimum and current supported Angular 20 versions. Add other majors to peer ranges only after separate full consumer builds and runtime tests pass. Document browser and Angular support explicitly.
-- [ ] Publish component examples, token reference, accessible usage, known limitations and a single 0.0.85 to 1.0 migration guide. Review the public API snapshot and resolve remaining breaking decisions before beta.
-- [ ] If another incompatible change is needed, use an additional 0.x milestone with migration notes.
+- [x] Verify SSR and hydration with stable IDs and no server-only DOM errors. Test select enhancement, dialog focus, multiple forms and navigation.
+- [x] Test the minimum and current supported Angular 20 versions. Add other majors to peer ranges only after separate full consumer builds and runtime tests pass. Document browser and Angular support explicitly.
+- [x] Publish component examples, token reference, accessible usage, known limitations and a single 0.0.85 to 1.0 migration guide. Review the public API snapshot and resolve remaining breaking decisions before beta.
+
+The 0.5.0 declaration snapshot matches 0.4.0. No further breaking change is planned before beta. If one becomes necessary, add a 0.x milestone with migration notes.
 
 ### 1.0.0-beta.1 → 1.0.0-rc.1 → 1.0.0
 

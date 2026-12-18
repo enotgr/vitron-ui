@@ -22,6 +22,13 @@ class ProjectForm {
 }
 
 describe('Vitron form controls', () => {
+  function createInput() {
+    const fixture = TestBed.createComponent(VuiInput);
+    // FieldBase clears the host ID, so TestBed cannot find its root by ID at teardown.
+    fixture.componentRef.onDestroy(() => fixture.nativeElement.remove());
+    return fixture;
+  }
+
   function setup() {
     const fixture = TestBed.createComponent(ProjectForm);
     fixture.detectChanges();
@@ -63,7 +70,7 @@ describe('Vitron form controls', () => {
   });
 
   it('aligns floating labels with the text and preserves the native label', () => {
-    const fixture = TestBed.createComponent(VuiInput);
+    const fixture = createInput();
     fixture.componentRef.setInput('label', 'Email');
     fixture.componentRef.setInput('floatingLabel', true);
     fixture.detectChanges();
@@ -79,7 +86,7 @@ describe('Vitron form controls', () => {
   });
 
   it('floats above focused or populated fields and returns after an empty blur', () => {
-    const fixture = TestBed.createComponent(VuiInput);
+    const fixture = createInput();
     fixture.componentRef.setInput('label', 'Name');
     fixture.componentRef.setInput('floatingLabel', true);
     fixture.detectChanges();
@@ -116,7 +123,7 @@ describe('Vitron form controls', () => {
   });
 
   it('preserves placeholders with a floating label, a static label or no label', () => {
-    const fixture = TestBed.createComponent(VuiInput);
+    const fixture = createInput();
     fixture.componentRef.setInput('label', 'Email');
     fixture.componentRef.setInput('placeholder', 'alex@example.com');
     fixture.detectChanges();
@@ -135,7 +142,7 @@ describe('Vitron form controls', () => {
   });
 
   it('leaves a gap in the focus ring for the floating label', () => {
-    const fixture = TestBed.createComponent(VuiInput);
+    const fixture = createInput();
     fixture.componentRef.setInput('floatingLabel', true);
     fixture.componentRef.setInput('label', 'Email address');
     fixture.detectChanges();

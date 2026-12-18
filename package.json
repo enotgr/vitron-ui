@@ -11,6 +11,7 @@
     "storybook": "ng run vitron-ui:storybook",
     "build-storybook": "ng run vitron-ui:build-storybook",
     "benchmark": "node tools/benchmark.js",
+    "preview": "node tools/preview.js",
     "verify": "node tools/verify.js",
     "release": "node tools/publish.js"
   },

@@ -1,23 +1,18 @@
-# Upgrade guide
+# From 0.0.85 to 1.0
 
-## Upgrading to 0.2.0
+This guide covers changes through 0.5.0. Beta, release candidate and stable 1.0 are future checkpoints. Check their release notes before upgrading.
 
-Follow the 0.1.0 changes below when upgrading from 0.0.x. Rebuild the global theme to include `--vitron-error`. Existing form value types and event bindings are unchanged.
+Test in a branch. Choose the exact target version, for example `npm install @enotgr/vitron-ui@0.5.0` once published. A range of `^0.0.85` stays below 0.0.86. You can upgrade directly by applying all relevant changes below and rebuilding your global Sass.
 
-A switch ID now identifies the native input. If you used a switch ID to style the wrapper, put a class on the wrapper instead. Replace host attribute bindings such as `[attr.aria-describedby]="ids"` on Vitron fields with `[aria-describedby]="ids"` to describe the actual control.
+## 0.0.86 and 0.0.87
 
-```html
-<!-- Before -->
-<vui-switch id="alerts" label="Alerts" [attr.aria-describedby]="ids" />
-<!-- After -->
-<vui-switch class="alerts-field" id="alerts" label="Alerts" [aria-describedby]="ids" />
-```
+Keep using `id` or `[id]` on VuiInput, VuiCheckbox and VuiRadio. The ID now identifies only the native control. Move wrapper styles to a class on the component.
 
-If the application already displays validation feedback, keep one source of each message. Use `[invalid]="false"` to suppress built-in invalid state when managing it externally.
+Floating labels rest inside empty, unfocused text fields. Leave space above the field for focus and filled values. Static labels are unchanged.
 
 ## Upgrading to 0.1.0
 
-The changes below apply to 0.0.85–0.0.87 applications. Test in a branch and install the exact release with `npm install @enotgr/vitron-ui@0.1.0`.
+The changes below apply to 0.0.85–0.0.87 applications.
 
 ### Number fields
 
@@ -55,27 +50,31 @@ For the selected radio string, change the template binding.
 - For explicit Angular output bindings on `VuiInput`, use `fieldInput`, `fieldChange`, `fieldClick`, `fieldKeyDown`, `fieldKeyUp`, `fieldKeyPress`, `fieldPaste` and `fieldCut`. The existing TypeScript properties such as `inputInstance.input.subscribe(...)` retain their names and event payloads. Pick one binding per action to avoid handling the same edit twice.
 - Boolean attributes such as `disabled`, `required`, `readonly` and `floatingLabel` support bare syntax on controls exposing them. For reactive forms, prefer `control.disable()` and `control.enable()`.
 
-## 0.0.87
+## Upgrading to 0.2.0
 
-Floating labels now rest inside empty, unfocused text fields. Keep space above the input for focus and filled values. Static labels are unchanged.
+Follow the 0.1.0 changes above when upgrading from 0.0.x. Rebuild the global theme to include `--vitron-error`. Existing form value types and event bindings are unchanged.
 
-The progress indicator keeps the same inputs and timing.
-For value changes use FormControl.valueChanges. Avoid side effects in template listeners
-that share a name with a bubbling native event until the event migration in 0.1.0.
+A switch ID now identifies the native input. If you used a switch ID to style the wrapper, put a class on the wrapper instead. Replace host attribute bindings such as `[attr.aria-describedby]="ids"` on Vitron fields with `[aria-describedby]="ids"` to describe the actual control.
 
-## 0.0.86
+```html
+<!-- Before -->
+<vui-switch id="alerts" label="Alerts" [attr.aria-describedby]="ids" />
+<!-- After -->
+<vui-switch class="alerts-field" id="alerts" label="Alerts" [aria-describedby]="ids" />
+```
 
-Keep using id or [id] on VuiInput, VuiCheckbox and VuiRadio. Each ID now exists only
-on the inner native control. If you styled the wrapper with an ID selector, use a
-class on the component instead. No inputs, outputs or form value types changed.
+If the application already displays validation feedback, keep one source of each message. Use `[invalid]="false"` to suppress built-in invalid state when managing it externally.
 
-## Baseline 0.0.85
+## 0.3.0 and 0.4.0
 
-Use an explicit target version. A dependency on `^0.0.85` stays below 0.0.86.
+Liquid remains the default. Keep one `<vui-glass-filter />` per document for refraction. Check fallback surfaces without SVG displacement and use `data-vui-mode="solid"` for unpredictable backgrounds. Lazy tab content is opt-in.
 
-Before migrating forms, check template event handlers and direct programmatic subscriptions.
-In 0.0.85, VuiInput exposes input, change, focus, blur, click, keydown, keyup, keypress,
-paste and cut outputs. VuiRadio emits a string through change. Template handlers can
-also receive a bubbling native event of the same name. VuiCheckbox emits a boolean
-through checkedChange. VuiInput reports strings even for number inputs.
-See the 0.1.0 section above for the migration.
+Rebuild `@use '@enotgr/vitron-ui/theme.scss';` in global styles. Existing accent and spacing overrides still work. Review dense forms, focus rings and status contrast when overriding density or colors.
+
+## 0.5.0
+
+Generated field IDs and accordion group names are now scoped to an Angular application. Replace selectors that assume a generated ID format with explicit field IDs or queries by accessible name. Give each Angular app on the page a distinct `APP_ID` that stays the same across server rendering and hydration.
+
+## Before adopting 1.0
+
+Check the final API and environment requirements when available. Build with strict templates. Test clearing numeric fields, radio events, validation after submission, focus after closing dialogs, both themes and any server-rendered routes. Verify an upgrade of a real application before rolling out widely.

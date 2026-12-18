@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Keep field IDs, accessible descriptions and accordion group names stable during hydration when the initial view order matches. Generated values are private. See the [upgrade guide](./MIGRATION.md) for applications sharing a document.
+- Verify upgrades from 0.0.85 and 0.4.0 with server rendering, browser hydration and router navigation. Public declarations and Angular peer ranges are unchanged.
+
 ## 0.4.0
 
 - Add density, motion, elevation and status tokens. Keep existing accent and spacing names. Adjust gallery density and radius from Appearance.

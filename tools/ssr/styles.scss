@@ -1,0 +1,16 @@
+@use '@enotgr/vitron-ui/theme.scss';
+
+body { margin: 0; background: #101312; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 57rem; margin: 3vw auto; padding: 12px; }
+section { padding: clamp(16px, 5vw, 40px); }
+h1, h2 { margin: 0; }
+h2 { font-size: 18px; }
+a { color: inherit; margin-inline-end: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.status { font-size: 14px; color: #a9e8ce; }
+.status::after { content: ' · Server render'; }
+html[data-ready] .status::after { content: ' · Interactive'; }
+nav { margin-block: 14px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--vitron-stroke); }
+.forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 36px; }
+form { display: grid; gap: 18px; align-content: start; min-width: 0; }
+select { display: block; width: 100%; margin-top: 6px; }

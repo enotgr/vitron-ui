@@ -10,6 +10,22 @@ npm install @enotgr/vitron-ui
 
 The default install follows `latest`. Use `npm install @enotgr/vitron-ui@next` for the preview line and check the installed version before using preview APIs.
 
+## Compatibility and server rendering
+
+Vitron UI 0.5 targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
+
+| What we test | Environment |
+| --- | --- |
+| Production builds and reactive forms | Angular 20.0.3 with Node 22.16.0 |
+| Keyboard, focus and accessibility checks | Chromium, Firefox and WebKit via Playwright |
+| Server rendering and hydration | Angular 20.0.0 and 20.3.36 in Chromium |
+
+These checks cover selected flows. Test your target devices and assistive technologies separately. Select menus use the native browser picker where customizable selects are unavailable. The rendering modes section describes glass fallbacks.
+
+Use Angular's `provideClientHydration()` from `@angular/platform-browser` in the shared app providers. Keep the initial view and creation order identical on the server and client. Vitron generates field IDs and accordion group names per application. If several Angular apps share a document, provide a distinct `APP_ID` for each app, matching its server and browser values. Include the glass filter once per document.
+
+Supply an explicit, unique field `id` for external labels, deep links or controls that may initialize in a different order. Generated IDs, DOM structure and private selectors can change. Open dialogs from browser interactions after rendering.
+
 ## Global theme
 
 Add the theme to your application's global `src/styles.scss`:
@@ -251,26 +267,23 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
 </div>
 ```
 
-## Upgrading to 0.2.0
+## From 0.0.85 to 1.0
 
-Follow the 0.1.0 changes below when upgrading from 0.0.x. Rebuild the global theme to include `--vitron-error`. Existing form value types and event bindings are unchanged.
+This guide covers changes through 0.5.0. Beta, release candidate and stable 1.0 are future checkpoints. Check their release notes before upgrading.
 
-A switch ID now identifies the native input. If you used a switch ID to style the wrapper, put a class on the wrapper instead. Replace host attribute bindings such as `[attr.aria-describedby]="ids"` on Vitron fields with `[aria-describedby]="ids"` to describe the actual control.
+Test in a branch. Choose the exact target version, for example `npm install @enotgr/vitron-ui@0.5.0` once published. A range of `^0.0.85` stays below 0.0.86. You can upgrade directly by applying all relevant changes below and rebuilding your global Sass.
 
-```html
-<!-- Before -->
-<vui-switch id="alerts" label="Alerts" [attr.aria-describedby]="ids" />
-<!-- After -->
-<vui-switch class="alerts-field" id="alerts" label="Alerts" [aria-describedby]="ids" />
-```
+### 0.0.86 and 0.0.87
 
-If the application already displays validation feedback, keep one source of each message. Use `[invalid]="false"` to suppress built-in invalid state when managing it externally.
+Keep using `id` or `[id]` on VuiInput, VuiCheckbox and VuiRadio. The ID now identifies only the native control. Move wrapper styles to a class on the component.
 
-## Upgrading to 0.1.0
+Floating labels rest inside empty, unfocused text fields. Leave space above the field for focus and filled values. Static labels are unchanged.
 
-The changes below apply to 0.0.85–0.0.87 applications. Test in a branch and install the exact release with `npm install @enotgr/vitron-ui@0.1.0`.
+### Upgrading to 0.1.0
 
-### Number fields
+The changes below apply to 0.0.85–0.0.87 applications.
+
+#### Number fields
 
 A user edit in `type="number"` now sends a number to Angular Forms or `null` when cleared. Text fields still send strings. Update the model and handle zero separately from null.
 
@@ -288,7 +301,7 @@ For a backend that expects numeric strings, keep the old string control and add 
 <vui-input type="number" valueMode="string" label="Code" [formControl]="code" />
 ```
 
-### Events
+#### Events
 
 For the selected radio string, change the template binding.
 
@@ -305,6 +318,35 @@ For the selected radio string, change the template binding.
 - Native `(input)`, `(change)`, `(click)`, keyboard and clipboard listeners receive bubbling DOM events once. A click on a built-in label forwards the activation to the field. Listen on the field for that click. Focus and blur outputs remain available.
 - For explicit Angular output bindings on `VuiInput`, use `fieldInput`, `fieldChange`, `fieldClick`, `fieldKeyDown`, `fieldKeyUp`, `fieldKeyPress`, `fieldPaste` and `fieldCut`. The existing TypeScript properties such as `inputInstance.input.subscribe(...)` retain their names and event payloads. Pick one binding per action to avoid handling the same edit twice.
 - Boolean attributes such as `disabled`, `required`, `readonly` and `floatingLabel` support bare syntax on controls exposing them. For reactive forms, prefer `control.disable()` and `control.enable()`.
+
+### Upgrading to 0.2.0
+
+Follow the 0.1.0 changes above when upgrading from 0.0.x. Rebuild the global theme to include `--vitron-error`. Existing form value types and event bindings are unchanged.
+
+A switch ID now identifies the native input. If you used a switch ID to style the wrapper, put a class on the wrapper instead. Replace host attribute bindings such as `[attr.aria-describedby]="ids"` on Vitron fields with `[aria-describedby]="ids"` to describe the actual control.
+
+```html
+<!-- Before -->
+<vui-switch id="alerts" label="Alerts" [attr.aria-describedby]="ids" />
+<!-- After -->
+<vui-switch class="alerts-field" id="alerts" label="Alerts" [aria-describedby]="ids" />
+```
+
+If the application already displays validation feedback, keep one source of each message. Use `[invalid]="false"` to suppress built-in invalid state when managing it externally.
+
+### 0.3.0 and 0.4.0
+
+Liquid remains the default. Keep one `<vui-glass-filter />` per document for refraction. Check fallback surfaces without SVG displacement and use `data-vui-mode="solid"` for unpredictable backgrounds. Lazy tab content is opt-in.
+
+Rebuild `@use '@enotgr/vitron-ui/theme.scss';` in global styles. Existing accent and spacing overrides still work. Review dense forms, focus rings and status contrast when overriding density or colors.
+
+### 0.5.0
+
+Generated field IDs and accordion group names are now scoped to an Angular application. Replace selectors that assume a generated ID format with explicit field IDs or queries by accessible name. Give each Angular app on the page a distinct `APP_ID` that stays the same across server rendering and hydration.
+
+### Before adopting 1.0
+
+Check the final API and environment requirements when available. Build with strict templates. Test clearing numeric fields, radio events, validation after submission, focus after closing dialogs, both themes and any server-rendered routes. Verify an upgrade of a real application before rolling out widely.
 
 ## Accessible fields in 0.2.0
 

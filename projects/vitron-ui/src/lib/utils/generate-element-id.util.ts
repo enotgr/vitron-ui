@@ -1,3 +1,15 @@
-export function generateElementId(prefix: string = 'vui'): string {
-  return `${prefix}-${Math.random().toString(36).substring(2, 10)}`;
+import { APP_ID, inject, InjectionToken } from '@angular/core';
+
+// One counter per application injector. Server requests and the hydrating
+// client start at the same point, even when a process renders multiple pages.
+const nextId = new InjectionToken<() => number>('Vitron ID sequence', {
+  providedIn: 'root',
+  factory: () => {
+    let index = 0;
+    return () => ++index;
+  },
+});
+
+export function generateElementId(prefix = 'vui'): string {
+  return `${prefix}-${inject(APP_ID)}-${inject(nextId)()}`;
 }

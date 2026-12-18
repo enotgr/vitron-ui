@@ -8,6 +8,7 @@ const smoke = require('./smoke');
 const frames = require('./frames');
 const appearance = require('./appearance');
 const catalog = require('./catalog');
+const hydration = require('./hydration');
 const { gzipSync } = require('node:zlib');
 const accessibility = require('./accessibility');
 
@@ -46,6 +47,7 @@ async function verify() {
   process.env.STORYBOOK_DISABLE_TELEMETRY = '1';
   ng('run', 'vitron-ui:build-storybook');
   await catalog(dir + '/stories');
+  await hydration(archive, version, dir);
   assert.equal('sha512-' + sha(archive), pkg.integrity);
   console.log('Review', demo, 'before publishing', archive);
   if (!clean || git('status', '--porcelain') || git('rev-parse', 'HEAD') !== commit) {
