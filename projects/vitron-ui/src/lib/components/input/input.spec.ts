@@ -133,12 +133,39 @@ describe('Vitron form controls', () => {
     expect(opacity()).toBe('1');
     fixture.componentRef.setInput('floatingLabel', true);
     fixture.detectChanges();
-    expect(field.placeholder).toBe('alex@example.com');
+    expect(field.placeholder.trim()).toBe('');
+    expect(field.matches(':placeholder-shown')).toBeTrue();
     expect(opacity()).toBe('0');
     fixture.componentRef.setInput('label', '');
     fixture.detectChanges();
     expect(opacity()).toBe('1');
     expect(field.placeholder).toBe('alex@example.com');
+  });
+
+  it('exposes the floating hint on focus and removes it on blur, including after reset', () => {
+    const fixture = createInput();
+    const set = (name: string, value: string | boolean) => fixture.componentRef.setInput(name, value);
+    set('label', 'Email');
+    set('floatingLabel', true);
+    set('placeholder', 'alex@example.com');
+    fixture.detectChanges();
+    const field: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(field.placeholder.trim()).toBe('');
+    field.focus();
+    fixture.detectChanges();
+    expect(field.placeholder).toBe('alex@example.com');
+    fixture.componentInstance.writeValue('Ada');
+    fixture.detectChanges();
+    expect(field.matches(':placeholder-shown')).toBeFalse();
+    fixture.componentInstance.writeValue(null);
+    set('placeholder', 'name@example.com');
+    fixture.detectChanges();
+    expect(field.matches(':placeholder-shown')).toBeTrue();
+    expect(field.placeholder).toBe('name@example.com');
+    field.blur();
+    fixture.detectChanges();
+    expect(field.placeholder.trim()).toBe('');
+    expect(field.labels![0].textContent).toBe('Email');
   });
 
   it('leaves a gap in the focus ring for the floating label', () => {

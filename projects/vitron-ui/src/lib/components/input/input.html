@@ -1,5 +1,8 @@
-<div class="vui-input-wrapper" [class.floating]="floatingLabel() && label()">
-  @if (floatingLabel() && label()) {
+@let floating = floatingLabel() && !!label();
+<!-- Keep :placeholder-shown available for resets and autofill without exposing the hint at rest. -->
+@let hintText = floating ? (focused && placeholder()) || ' ' : placeholder();
+<div class="vui-input-wrapper" [class.floating]="floating">
+  @if (floating) {
     <fieldset aria-hidden="true"><legend>{{ label() }}</legend></fieldset>
   }
   <vui-glass-content-wrapper>
@@ -17,7 +20,7 @@
       [name]="name()"
       [type]="type()"
       [value]="type() === 'file' ? '' : value"
-      [placeholder]="placeholder() || (floatingLabel() && label() ? ' ' : '')"
+      [placeholder]="hintText"
       [disabled]="disabled() || formDisabled()"
       [readonly]="readonly()"
       [size]="size()"

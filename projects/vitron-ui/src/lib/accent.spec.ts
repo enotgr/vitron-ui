@@ -67,6 +67,15 @@ describe('Accent color', () => {
     if (CSS.supports('color: contrast-color(white)')) {
       expect(style('button.solid').color).toBe('rgb(0, 0, 0)');
     }
+    scope.className = 'vui-dark';
+    fixture.componentInstance.accent = '#290000';
+    fixture.detectChanges();
+    const tab = style('[role="tab"][aria-selected="true"]');
+    expect(tab.backgroundColor).toBe('rgb(41, 0, 0)');
+    expect(tab.color).toBe('rgb(255, 255, 255)');
+
+    fixture.componentInstance.accent = '#ffff00';
+    fixture.detectChanges();
     scope.style.setProperty('--vitron-on-accent', '#171717');
     const ink = 'rgb(23, 23, 23)';
     for (const selector of ['button.solid', '[role="tab"]', '.marker', 'vui-badge[data-tone="info"]']) {

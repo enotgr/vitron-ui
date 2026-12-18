@@ -26,8 +26,9 @@ async function testFloatingLabels(page) {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await check(email, false, false);
   await check(password, false, false);
-  assert.equal(await email.getAttribute('placeholder'), 'alex@example.com');
+  assert.equal((await email.getAttribute('placeholder')).trim(), '');
   await page.locator('.login label').first().click();
+  await page.waitForFunction(() => document.activeElement.placeholder === 'alex@example.com');
   await check(email, true, true);
   await email.fill('test@example.com');
   await email.press('Tab');

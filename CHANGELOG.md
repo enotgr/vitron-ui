@@ -2,7 +2,8 @@
 
 ## 1.0.0-beta.1
 
-- Keep the component API, runtime, theme and Angular 20 peer range from 0.5.0. See the [upgrade and rollback steps](./MIGRATION.md#100-beta1).
+- Show the placeholder of an empty floating field only while focused, even when external styles override placeholder opacity.
+- Keep the component API, theme defaults and Angular 20 peer range from 0.5.0. See the [upgrade and rollback steps](./MIGRATION.md#100-beta1).
 - Verify the archive integrity in a fresh consumer lockfile and reinstall with npm ci before building the gallery.
 - Test server rendering and hydration in Chromium, Firefox and WebKit after upgrades from 0.0.85 and 0.5.0. Show the installed version on the server-rendered demo.
 

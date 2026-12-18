@@ -17,6 +17,34 @@ async function scan(page, state) {
   assert.deepEqual(failures, []);
 }
 
+async function floatingHints(page) {
+  // A user stylesheet can override placeholder opacity. Check the native text too.
+  const override = await page.addStyleTag({ content: '.login input::placeholder { opacity: 1 !important }' });
+  try {
+    for (const [name, hint] of [['Email', 'alex@example.com'], ['Password', 'Enter a demo password']]) {
+      const field = page.locator('.login').getByLabel(name, { exact: true });
+      const expectHint = async expected => {
+        await page.waitForFunction(([el, text]) =>
+          (el.matches(':placeholder-shown') ? el.placeholder.trim() : '') === text,
+          [await field.elementHandle(), expected]);
+      };
+      assert.equal(await field.inputValue(), '');
+      assert.equal((await field.getAttribute('placeholder')).trim(), '', name + ' at rest');
+      await field.focus();
+      await expectHint(hint);
+      await field.fill('sample');
+      await expectHint('');
+      await field.fill('');
+      await expectHint(hint);
+      await field.blur();
+      await expectHint('');
+      assert.equal((await field.getAttribute('placeholder')).trim(), '', name + ' after blur');
+    }
+  } finally {
+    await override.evaluate(el => el.remove());
+  }
+}
+
 async function rendering(page) {
   const modes = page.getByRole('combobox', { name: 'Surface' });
   const title = page.getByLabel('Project name');
@@ -186,6 +214,7 @@ module.exports = async function accessibility(file) {
       page.setDefaultTimeout(7000);
       await page.goto(pathToFileURL(file).href);
       await page.locator('.invite-card').waitFor();
+      await floatingHints(page);
       await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
       await scan(page, 'dark theme');
       await interactions(page);
