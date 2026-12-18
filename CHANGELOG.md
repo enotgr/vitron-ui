@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- Establish the stable Angular 20 API. The runtime, theme defaults and declarations are unchanged from 1.0.0-rc.1.
+- When moving from 0.0.87 or earlier, review [form values, events and migration steps](./MIGRATION.md#100) before updating.
+- Verify upgrades from 0.0.85, 0.0.87 and RC1 in isolated applications. Sample photo contrast at three viewport widths.
+
 ## 1.0.0-rc.1
 
 - Keep selected and hovered tab corners aligned with the tab list when the theme radius or padding changes. Reveal the selected tab on click or keyboard navigation in narrow lists.

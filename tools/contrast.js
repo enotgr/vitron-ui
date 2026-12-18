@@ -50,24 +50,27 @@ async function run() {
   const browser = await chromium.launch(process.env.CHROME_BIN
     ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
     page.setDefaultTimeout(6000);
-    await page.goto(pathToFileURL(dir + '/index.html').href);
-    await page.locator('.login input').first().waitFor();
     const report = [];
-    for (const theme of ['dark', 'light']) {
-      if (theme === 'light') await page.getByRole('button', { name: 'Light mode' }).click();
-      for (const mode of ['liquid', 'glass', 'translucent', 'solid']) {
-        await page.getByRole('combobox', { name: 'Surface' }).selectOption(mode);
-        await page.locator('main[data-vui-mode="' + mode + '"]').waitFor();
-        const key = theme + '-' + mode;
-        const row = { key };
-        if (theme === 'dark') row.email = await sample(page, '.login label');
-        row.label = await sample(page, 'label[for="project-name"]');
-        row.tab = await sample(page, '[role="tab"][aria-selected="true"]', dir + '/contrast-' + key + '.png');
-        row.hint = await sample(page, '#invite-email-hint');
-        report.push(row);
-        console.log(key, Object.entries(row).slice(1).map(([k, n]) => k + ' ' + n.toFixed(2)).join(', '));
+    for (const width of [1280, 640, 320]) {
+      await page.setViewportSize({ width, height: Math.round(width * 900 / 1280) });
+      await page.goto(pathToFileURL(dir + '/index.html').href);
+      await page.locator('.login input').first().waitFor();
+      for (const theme of ['dark', 'light']) {
+        if (theme === 'light') await page.getByRole('button', { name: 'Light mode' }).click();
+        for (const mode of ['liquid', 'glass', 'translucent', 'solid']) {
+          await page.getByRole('combobox', { name: 'Surface' }).selectOption(mode);
+          await page.locator('main[data-vui-mode="' + mode + '"]').waitFor();
+          const key = theme + '-' + mode + (width === 1280 ? '' : '-' + width);
+          const row = { key };
+          if (theme === 'dark') row.email = await sample(page, '.login label');
+          row.label = await sample(page, 'label[for="project-name"]');
+          row.tab = await sample(page, '[role="tab"][aria-selected="true"]', dir + '/contrast-' + key + '.png');
+          row.hint = await sample(page, '#invite-email-hint');
+          report.push(row);
+          console.log(key, Object.entries(row).slice(1).map(([k, n]) => k + ' ' + n.toFixed(2)).join(', '));
+        }
       }
     }
     fs.writeFileSync(dir + '/contrast.json', JSON.stringify({ version, browser: browser.version(), report }, null, 2));

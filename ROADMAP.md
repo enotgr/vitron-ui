@@ -85,7 +85,8 @@ The 0.5.0 declaration snapshot matches 0.4.0. No further breaking change is plan
 - [x] **Beta package** — test a fresh Angular consumer and an isolated copy of an existing Angular 20 application. Check the packed version, a clean lockfile reinstall, production builds and runtime interaction.
 - [x] **Beta review** — verified that `@next` installed 1.0.0-beta.1. The floating label regression was fixed before publication. No open GitHub issues were found during RC preparation.
 - [x] **RC contract** — freeze the public API, defaults and supported environments from 1.0.0-beta.1. Compare the actual installed packages during the upgrade. Changes to the contract return to beta.
-- [ ] **RC sign-off** — require green CI, reviewed visual diffs, accessibility evidence, performance budgets, a successful upgrade and maintainer demo approval. Resolve critical and high-severity defects before publication.
+- [x] **RC package** — [CI](https://github.com/enotgr/vitron-ui/actions/runs/50311490670), maintainer review, contrast samples and performance checks passed. Verified the published archive and [Git tag](https://github.com/enotgr/vitron-ui/tree/v1.0.0-rc.1) against commit `7814574`.
+- [ ] **RC sign-off** — require green CI, reviewed visual diffs, accessibility evidence, performance budgets, a successful upgrade and maintainer demo approval. Resolve critical and high-severity defects before publication. Track remaining manual checks in [ACCESSIBILITY.md](./ACCESSIBILITY.md#manual-checks-before-10).
 - [ ] **Stable** — rebuild with the final manifest, repeat all checks on that exact tarball and publish it as `latest`. Verify the registry archive, Git tag and clean consumer install. Document rollback by restoring the previous npm tag and pinning the known-good version in affected apps.
 
 ## After 1.0

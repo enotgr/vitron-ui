@@ -26,11 +26,11 @@ Use Angular 20 with matching versions of `@angular/common`, `@angular/core` and 
 npm install @enotgr/vitron-ui
 ```
 
-The default install follows `latest`. This page describes **1.0.0-rc.1**. Use `npm install @enotgr/vitron-ui@next` to try the current preview and `npm ls @enotgr/vitron-ui` to check the installed version. RC1 preserves the public API, rendering defaults and peer ranges of 1.0.0-beta.1.
+This page describes **1.0.0**. The default install follows `latest`. Check the installed version with `npm ls @enotgr/vitron-ui`. When upgrading from 0.x, follow the [migration guide](./MIGRATION.md) before changing your lockfile.
 
 ## Compatibility and server rendering
 
-The 1.0 release candidate targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
+Vitron UI 1.0 targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
 
 | What we test | Environment |
 | --- | --- |

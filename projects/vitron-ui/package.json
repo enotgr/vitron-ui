@@ -1,6 +1,6 @@
 {
   "name": "@enotgr/vitron-ui",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "description": "Vitron UI — modern glassy Angular 20 component library",
   "author": {
     "name": "Mikhail Krotov",
