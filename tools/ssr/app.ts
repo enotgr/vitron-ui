@@ -1,3 +1,4 @@
+import { version } from '@enotgr/vitron-ui/package.json';
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { provideClientHydration } from '@angular/platform-browser';
@@ -68,7 +69,7 @@ export const providers = [
     <main class="vui-dark" data-vui-mode="solid">
       <vui-card>
         <section>
-          <header><h1>Workspace</h1><span class="status">Vitron UI</span></header>
+          <header><h1>Workspace</h1><span class="status">Vitron UI {{ version }}</span></header>
           <nav><a routerLink="/">Settings</a><a routerLink="/overview">Overview</a></nav>
           <router-outlet />
         </section>
@@ -76,4 +77,6 @@ export const providers = [
     </main>
   `,
 })
-export class App {}
+export class App {
+  readonly version = version;
+}

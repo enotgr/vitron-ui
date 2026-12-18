@@ -82,7 +82,8 @@ The 0.5.0 declaration snapshot matches 0.4.0. No further breaking change is plan
 
 ### 1.0.0-beta.1 → 1.0.0-rc.1 → 1.0.0
 
-- [ ] **Beta** — install via `npm install @enotgr/vitron-ui@next`. Test a fresh app and an upgraded real application. Collect feedback and repeat beta versions as needed.
+- [x] **Beta package** — test a fresh Angular consumer and an isolated copy of an existing Angular 20 application. Check the packed version, a clean lockfile reinstall, production builds and runtime interaction.
+- [ ] **Beta feedback** — after publishing, confirm `npm install @enotgr/vitron-ui@next` selects the beta. Collect feedback from upgrades and repeat beta versions as needed.
 - [ ] **RC** — freeze the API, defaults and supported environments. Resolve critical and high-severity defects. Require green CI, reviewed visual diffs, accessibility evidence, performance budgets and a successful upgrade. Changes to the contract return to beta.
 - [ ] **Stable** — rebuild with the final manifest, repeat all checks on that exact tarball and publish it as `latest`. Verify the registry archive, Git tag and clean consumer install. Document rollback by restoring the previous npm tag and pinning the known-good version in affected apps.
 

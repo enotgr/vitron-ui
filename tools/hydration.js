@@ -3,11 +3,11 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright-core');
+const { chromium, firefox, webkit } = require('playwright-core');
 
 const matrix = [
   { angular: '20.0.0', cli: '20.0.0', from: '0.0.85' },
-  { angular: '20.3.36', cli: '20.3.43', from: '0.4.0' },
+  { angular: '20.3.36', cli: '20.3.43', from: '0.5.0' },
 ];
 
 function build(archive, version, output, { angular, cli, from }) {
@@ -48,7 +48,7 @@ function build(archive, version, output, { angular, cli, from }) {
   }
 }
 
-async function exercise(browser, root) {
+async function exercise(browser, root, version) {
   const page = await browser.newPage();
   try {
     page.setDefaultTimeout(9000);
@@ -63,6 +63,7 @@ async function exercise(browser, root) {
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
       const file = path.join(root, path.basename(url.pathname) || 'index.html');
+      if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204 });
       if (url.origin !== 'http://localhost' || !fs.existsSync(file)) return route.abort();
       if (file.endsWith('.js')) await gate;
       return route.fulfill({ path: file });
@@ -82,6 +83,7 @@ async function exercise(browser, root) {
       });
       return { fields, groups: [...document.querySelectorAll('details')].map(el => el.getAttribute('name')) };
     });
+    assert.equal(await page.locator('.status').textContent(), 'Vitron UI ' + version);
     const before = await state();
     assert.equal(before.fields.length, 6);
     assert(before.fields[0][1] && before.groups[0] && before.groups[0] === before.groups[1]);
@@ -89,6 +91,7 @@ async function exercise(browser, root) {
     assert.equal(await trigger.count(), 0);
     resume();
     await page.locator('html[data-ready=true]').waitFor();
+    assert.equal(await page.locator('.status').textContent(), 'Vitron UI ' + version);
     assert.deepEqual(errors, []);
     assert(await native.evaluate(el => el === document.querySelector('form input')), 'Field was recreated');
     assert.deepEqual(await state(), before, 'IDs should survive hydration');
@@ -131,22 +134,25 @@ async function exercise(browser, root) {
 }
 
 module.exports = async function hydration(archive, version, dir) {
-  const browser = await chromium.launch(process.env.CHROME_BIN
-    ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
-  try {
-    for (const target of matrix) {
-      const { angular, cli, from } = target;
-      const output = path.join(dir, 'ssr-' + angular);
-      console.log('Testing Angular', angular, 'CLI', cli, 'upgrading from', from);
-      build(archive, version, output, target);
-      await exercise(browser, output);
-      const ids = file => [...fs.readFileSync(path.join(output, file), 'utf8')
-        .matchAll(/\s(?:id|name)="(vui-[^"]+)"/g)].map(match => match[1]);
-      assert(ids('index.html').length >= 8);
-      assert.deepEqual(ids('index.html'), ids('second.html'), 'The second request must have its own ID sequence');
-      console.log('Passed SSR, hydration and navigation on Angular', angular);
+  const chrome = process.env.CHROME_BIN
+    ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' };
+  for (const target of matrix) {
+    const { angular, cli, from } = target;
+    const output = path.join(dir, 'ssr-' + angular);
+    console.log('Testing Angular', angular, 'CLI', cli, 'upgrading from', from);
+    build(archive, version, output, target);
+    const ids = file => [...fs.readFileSync(path.join(output, file), 'utf8')
+      .matchAll(/\s(?:id|name)="(vui-[^"]+)"/g)].map(match => match[1]);
+    assert(ids('index.html').length >= 8);
+    assert.deepEqual(ids('index.html'), ids('second.html'), 'The second request must have its own ID sequence');
+    for (const engine of [chromium, firefox, webkit]) {
+      const browser = await engine.launch(engine === chromium ? chrome : {});
+      try {
+        await exercise(browser, output, version);
+        console.log('Passed SSR, hydration and navigation on Angular', angular, engine.name());
+      } finally {
+        await browser.close();
+      }
     }
-  } finally {
-    await browser.close();
   }
 };

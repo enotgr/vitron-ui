@@ -26,17 +26,17 @@ Use Angular 20 with matching versions of `@angular/common`, `@angular/core` and 
 npm install @enotgr/vitron-ui
 ```
 
-The default install follows `latest`. Use `npm install @enotgr/vitron-ui@next` for the preview line and check the installed version before using preview APIs.
+The default install follows `latest`. This page describes **1.0.0-beta.1**. For the current preview, run `npm install @enotgr/vitron-ui@next`, then `npm ls @enotgr/vitron-ui` to check which version the tag selected. Pin the exact version when testing an upgrade. The first beta preserves the public API and defaults of 0.5.0.
 
 ## Compatibility and server rendering
 
-Vitron UI 0.5 targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
+The first 1.0 beta targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
 
 | What we test | Environment |
 | --- | --- |
 | Production builds and reactive forms | Angular 20.0.3 with Node 22.16.0 |
 | Keyboard, focus and accessibility checks | Chromium, Firefox and WebKit via Playwright |
-| Server rendering and hydration | Angular 20.0.0 and 20.3.36 in Chromium |
+| Server rendering and hydration | Angular 20.0.0 and 20.3.36 in Chromium, Firefox and WebKit |
 
 These checks cover selected flows. Test your target devices and assistive technologies separately. Select menus use the native browser picker where customizable selects are unavailable. The rendering modes section describes glass fallbacks.
 

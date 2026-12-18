@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const os = require('node:os');
 const { execFileSync } = require('node:child_process');
@@ -35,6 +36,13 @@ module.exports = function buildConsumer(archive, version, output, entry = 'demo/
       [name, require('../node_modules/' + name + '/package.json').version]));
     fs.writeFileSync(dest('package.json'), JSON.stringify({ name: 'vitron-consumer', private: true, dependencies }));
     run('npm', ['install', '--prefer-offline', '--no-audit', '--no-fund', '--ignore-scripts', path.resolve(archive)]);
+    const lock = JSON.parse(fs.readFileSync(dest('package-lock.json')));
+    const candidate = lock.packages['node_modules/@enotgr/vitron-ui'];
+    const integrity = 'sha512-' + createHash('sha512').update(fs.readFileSync(archive)).digest('base64');
+    assert.equal(candidate.version, version);
+    assert.equal(candidate.integrity, integrity, 'The lockfile must pin the reviewed archive');
+    run('npm', ['ci', '--offline', '--no-audit', '--no-fund', '--ignore-scripts']);
+    console.log('Clean install from the verified lockfile', version);
     const pkg = JSON.parse(fs.readFileSync(dest('node_modules/@enotgr/vitron-ui/package.json')));
     assert.equal(pkg.version, version);
     assert.equal(pkg.exports['./theme.scss'].sass, './theme.scss');
