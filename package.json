@@ -10,6 +10,7 @@
     "test": "ng test",
     "storybook": "ng run vitron-ui:storybook",
     "build-storybook": "ng run vitron-ui:build-storybook",
+    "contrast": "node tools/contrast.js",
     "benchmark": "node tools/benchmark.js",
     "preview": "node tools/preview.js",
     "verify": "node tools/verify.js",

@@ -20,7 +20,7 @@ module.exports = async function frames(file, dir) {
       const top = await page.evaluate(() => scrollY);
       const output = dir + '/frames/' + name;
       fs.mkdirSync(output, { recursive: true });
-      const shot = suffix => page.screenshot({ path: output + '/' + suffix + '.jpg', quality: 78 });
+      const shot = suffix => page.screenshot({ path: output + '/' + suffix + '.jpg', quality: 78, caret: 'initial' });
       await shot('01-rest');
       await field.fill('Sample');
       await shot('02-edit');
@@ -33,18 +33,27 @@ module.exports = async function frames(file, dir) {
       const box = await field.boundingBox();
       const clip = { x: Math.floor(box.x + box.width - 116), y: Math.floor(box.y + box.height / 2 - 6),
         width: 88, height: 12 };
-      const crop = () => page.screenshot({ clip });
+      // Leave the caret alone. Toggling its style for every screenshot repaints
+      // the focused control. The sampled strip is well beyond the typed text.
+      const crop = () => page.screenshot({ clip, caret: 'initial' });
       const reference = await crop();
+      const compare = async phase => {
+        const actual = await crop();
+        if (reference.equals(actual)) return;
+        fs.writeFileSync(output + '/reference.png', reference);
+        fs.writeFileSync(output + '/changed.png', actual);
+        assert.fail(name + ' field backdrop changed ' + phase + ' (see ' + output + ')');
+      };
       for (let i = 0; i < 3; i++) {
         await field.pressSequentially('x');
         await shot('0' + (3 + i) + '-spin');
-        assert(reference.equals(await crop()), name + ' field backdrop changed at rest');
+        await compare('during typing, frame ' + (i + 1));
       }
       await page.evaluate(y => scrollTo(0, y + 48), top);
       await shot('06-scroll');
       await page.evaluate(y => scrollTo(0, y), top);
       await shot('07-return');
-      assert(reference.equals(await crop()), name + ' field backdrop changed on return');
+      await compare('on return');
       await page.locator('.feedback .spin vui-spinner').waitFor({ state: 'detached' });
       await field.blur();
     }

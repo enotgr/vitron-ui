@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.1
+
+- Freeze the component API, entry points, Angular 20 peer requirements, theme and defaults from 1.0.0-beta.1. See the [upgrade and rollback guide](./MIGRATION.md#100-rc1).
+- Build the server-rendered application with the published beta and the packed release candidate. Compare installed declarations, Sass and package metadata before running browser checks.
+- Add a local contrast check for text over the demo photographs in each rendering mode.
+
 ## 1.0.0-beta.1
 
 - Show the placeholder of an empty floating field only while focused, even when external styles override placeholder opacity.

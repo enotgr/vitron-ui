@@ -8,11 +8,11 @@ Use Angular 20 with matching versions of `@angular/common`, `@angular/core` and 
 npm install @enotgr/vitron-ui
 ```
 
-The default install follows `latest`. This page describes **1.0.0-beta.1**. For the current preview, run `npm install @enotgr/vitron-ui@next`, then `npm ls @enotgr/vitron-ui` to check which version the tag selected. Pin the exact version when testing an upgrade. The first beta preserves the public API and defaults of 0.5.0.
+The default install follows `latest`. This page describes **1.0.0-rc.1**. Use `npm install @enotgr/vitron-ui@next` to try the current preview and `npm ls @enotgr/vitron-ui` to check the installed version. RC1 preserves the public API, rendering defaults and peer ranges of 1.0.0-beta.1.
 
 ## Compatibility and server rendering
 
-The first 1.0 beta targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
+The 1.0 release candidate targets Angular 20. Use a maintained patch release. The minimum version is a compatibility test target. Angular 21 and 22 are outside the peer range.
 
 | What we test | Environment |
 | --- | --- |
@@ -269,7 +269,7 @@ Buttons default to glass. Use `variant="solid"` for the primary action and
 
 ## From 0.0.85 to 1.0
 
-This guide covers changes through 1.0.0-beta.1. The release candidate and stable 1.0 are still ahead.
+This guide covers changes through 1.0.0-rc.1. Stable 1.0 is still ahead.
 
 Test in a branch. Commit your existing manifest and lockfile first. Choose an exact target version. A range of `^0.0.85` stays below 0.0.86. You can upgrade directly by applying all relevant changes below and rebuilding your global Sass.
 
@@ -348,9 +348,24 @@ Generated field IDs and accordion group names are now scoped to an Angular appli
 
 The first beta keeps the 0.5.0 Angular APIs, Sass entry point and defaults. Applications on 0.5.0 need no template changes. For older versions, apply the steps above first.
 
-After publication, install the exact beta with `npm install --save-exact @enotgr/vitron-ui@1.0.0-beta.1`. Check the installed version with `npm ls @enotgr/vitron-ui`. Run `npm ci` and a production build. Exercise form submission, keyboard focus and navigation in your application. Include the Angular version, browser, theme, surface and a minimal reproduction with any feedback.
+Install the exact beta with `npm install --save-exact @enotgr/vitron-ui@1.0.0-beta.1`. Check the installed version with `npm ls @enotgr/vitron-ui`. Run `npm ci` and a production build. Exercise form submission, keyboard focus and navigation in your application. Include the Angular version, browser, theme, surface and a minimal reproduction with any feedback.
 
 To return to your previous release, restore the application's previous manifest, lockfile and any template changes together, then run `npm ci`. If your starting point was 0.5.0, you can pin it with `npm install --save-exact @enotgr/vitron-ui@0.5.0`.
+
+### 1.0.0-rc.1
+
+No template, form model or theme changes are required when moving from 1.0.0-beta.1. The release candidate keeps the same public declarations, package entry points, Angular 20 dependencies and theme defaults. If you are upgrading from 0.0.x, apply the earlier form and event migrations first.
+
+Once RC1 is published, pin it in a branch and rebuild from the lockfile.
+
+```sh
+npm install --save-exact @enotgr/vitron-ui@1.0.0-rc.1
+npm ls @enotgr/vitron-ui
+npm ci
+npx ng build --configuration production
+```
+
+Check empty and filled form fields, keyboard focus after closing dialogs, both color schemes and server-rendered routes. Include your Angular and browser versions, surface mode and reproduction steps in a report. To return to the beta, restore the previous manifest and lockfile and run `npm ci`, or install `@enotgr/vitron-ui@1.0.0-beta.1` with `--save-exact`.
 
 ### Before adopting 1.0
 
